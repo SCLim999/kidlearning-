@@ -1,0 +1,40 @@
+/* Player data, saved on this device in localStorage 'brain-island.v1'. Only a nickname is stored (no real name, no birthday:
+   just an age band). Everything read back goes through normalize(), so an old or edited save can never break the app.
+   Phase 4 adds accounts (parent / teacher / admin) on a server; this shape is what gets uploaded then. */
+const SAVE_KEY = 'brain-island.v1';
+const AVATARS = ['🐼', '🦊', '🐯', '🐨', '🐰', '🐸', '🐧', '🦁', '🐙', '🦄', '🐢', '🐬'];
+const AGES = ['6-8', '9-10', '11-12'];
+const NICK_RE = /^[\p{L}\p{N} _-]{1,12}$/u;
+function blankSave() {
+  return { v: 1, player: null, xp: 0, stars: 0, gems: 0, energy: { day: '', pts: 0 }, games: {}, badges: [], goal: { day: '', played: 0 }, created: Date.now(), updated: Date.now() };
+}
+function normalize(o) {
+  const b = blankSave(); if (!o || typeof o !== 'object') return b;
+  const p = o.player && typeof o.player === 'object' ? o.player : null;
+  b.player = p && typeof p.nick === 'string' && NICK_RE.test(p.nick.trim()) ? { nick: p.nick.trim(), avatar: AVATARS.includes(p.avatar) ? p.avatar : AVATARS[0], age: AGES.includes(p.age) ? p.age : AGES[0] } : null;
+  b.xp = Math.max(0, Math.floor(num(o.xp))); b.stars = Math.max(0, Math.floor(num(o.stars))); b.gems = Math.max(0, Math.floor(num(o.gems)));
+  if (o.energy && typeof o.energy === 'object') b.energy = { day: typeof o.energy.day === 'string' ? o.energy.day.slice(0, 10) : '', pts: clamp(Math.floor(num(o.energy.pts)), 0, 100) };
+  if (o.goal && typeof o.goal === 'object') b.goal = { day: typeof o.goal.day === 'string' ? o.goal.day.slice(0, 10) : '', played: clamp(Math.floor(num(o.goal.played)), 0, 99) };
+  // games: { gameId: { best: {easy,medium,hard} stars 0–3, plays } } — only ids that exist
+  if (o.games && typeof o.games === 'object') for (const id of Object.keys(o.games)) {
+    if (!GAMES.some(g => g.id === id)) continue; const g = o.games[id] || {}, best = g.best || {};
+    b.games[id] = { plays: Math.max(0, Math.floor(num(g.plays))), best: { easy: clamp(Math.floor(num(best.easy)), 0, 3), medium: clamp(Math.floor(num(best.medium)), 0, 3), hard: clamp(Math.floor(num(best.hard)), 0, 3) } };
+  }
+  if (Array.isArray(o.badges)) b.badges = o.badges.filter(x => typeof x === 'string' && BADGES.some(bd => bd.id === x)).slice(0, 100);
+  b.created = num(o.created, Date.now()); b.updated = num(o.updated, Date.now());
+  return b;
+}
+function loadSave() { let o = null; try { o = JSON.parse(lsGet(SAVE_KEY) || 'null'); } catch (e) { o = null; } return normalize(o); }
+function save() { BI.save.updated = Date.now(); lsSet(SAVE_KEY, JSON.stringify(BI.save)); }
+/* ---- derived values ---- */
+/* level n needs 60·n·(n−1)/2 XP in total: 0, 60, 180, 360, … (each level a little longer than the last) */
+function levelOf(xp) { let n = 1; while (60 * n * (n + 1) / 2 <= xp) n++; return n; }
+function levelSpan(n) { const lo = 60 * n * (n - 1) / 2, hi = 60 * n * (n + 1) / 2; return { lo, hi }; }
+function rankKey(age) { return age === '11-12' ? 'rank.master' : age === '9-10' ? 'rank.adventurer' : 'rank.beginner'; }
+/* Brain Energy is a daily practice meter (0–100). It fills as you play and never stops you from playing. */
+function energyToday() { const e = BI.save.energy; return e.day === todayKey() ? e.pts : 0; }
+function goalToday() { const g = BI.save.goal; return g.day === todayKey() ? g.played : 0; }
+function gameStars(id) { const g = BI.save.games[id]; return g ? g.best.easy + g.best.medium + g.best.hard : 0; }
+function islandStars(is) { return is.games.reduce((a, id) => a + gameStars(id), 0); }
+function islandMax(is) { return is.games.length * 9; }
+function islandOpen(is) { return BI.save.stars >= is.unlock; }

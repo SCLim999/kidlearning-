@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#4CC3E6">
+<title>Brain Island</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app" aria-live="polite"><p class="boot">Brain Island…</p></div>
+<!-- plain scripts, loaded in order; no build step (same architecture as Momo) -->
+<script src="js/core/util.js"></script>
+<script src="js/core/i18n.js"></script>
+<script src="js/core/store.js"></script>
+<script src="js/data/islands.js"></script>
+<script src="js/views/art.js"></script>
+<script src="js/views/common.js"></script>
+<script src="js/views/onboard.js"></script>
+<script src="js/views/dashboard.js"></script>
+<script src="js/views/map.js"></script>
+<script src="js/views/island.js"></script>
+<script src="js/views/profile.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
