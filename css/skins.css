@@ -25,14 +25,14 @@
   --bg:#211F3D; --dot:#2A2850; --surface:#302E58; --ink:#F4F0FF; --muted:#B9B3DE; --edge:#4A4680;
   --sun:#E6C25E; --pink:#DB8AA0; --mint:#6FC49E; --sky:#5E97D2; --line:#3D3A6A; --good:#4FC98A; --bad:#F08A8A; --soft:#2A2850;
   --s-en:#6FA6DA; --s-ms:#DB8AA0; --s-math:#E6C25E; --s-sci:#6FC49E; --s-cn:#E99A79; --s-world:#9F8EE0;
-  --w-sea:#2E5F86; --w-land:#5E9A55; --w-sand:#B89D63; --w-side:#8D7647; --w-landside:#467A40; --w-path:#A88C5E;
+  --w-sea:#2E5F86; --w-land:#5E9A55; --w-sand:#B89D63; --w-side:#8D7647; --w-landside:#467A40; --w-path:#A88C5E; --hib:#D9677A; --hib-deep:#A4495C; --hib-vein:#B85869;
   --clay-drop:rgba(0,0,0,.5); --clay-dark:rgba(0,0,0,.24); --clay-light:rgba(255,255,255,.2);
   --paper:radial-gradient(ellipse 60% 40% at 0% 0%,#2E2B58,transparent 70%), var(--bg); color-scheme:dark}}
 :root[data-theme="dark"][data-skin="story"]{
   --bg:#211F3D; --dot:#2A2850; --surface:#302E58; --ink:#F4F0FF; --muted:#B9B3DE; --edge:#4A4680;
   --sun:#E6C25E; --pink:#DB8AA0; --mint:#6FC49E; --sky:#5E97D2; --line:#3D3A6A; --good:#4FC98A; --bad:#F08A8A; --soft:#2A2850;
   --s-en:#6FA6DA; --s-ms:#DB8AA0; --s-math:#E6C25E; --s-sci:#6FC49E; --s-cn:#E99A79; --s-world:#9F8EE0;
-  --w-sea:#2E5F86; --w-land:#5E9A55; --w-sand:#B89D63; --w-side:#8D7647; --w-landside:#467A40; --w-path:#A88C5E;
+  --w-sea:#2E5F86; --w-land:#5E9A55; --w-sand:#B89D63; --w-side:#8D7647; --w-landside:#467A40; --w-path:#A88C5E; --hib:#D9677A; --hib-deep:#A4495C; --hib-vein:#B85869;
   --clay-drop:rgba(0,0,0,.5); --clay-dark:rgba(0,0,0,.24); --clay-light:rgba(255,255,255,.2);
   --paper:radial-gradient(ellipse 60% 40% at 0% 0%,#2E2B58,transparent 70%), var(--bg); color-scheme:dark}
 /* clay pieces: pills, chips, question cards and the Momo bubble get a soft body instead of an ink outline */
