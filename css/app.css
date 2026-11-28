@@ -523,3 +523,51 @@ h2{font-size:26px;margin-bottom:12px}
 @keyframes moHop{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-9%) scale(1.04)}70%{transform:translateY(0) scale(.98,1.02)}}
 @keyframes moBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
 @media (prefers-reduced-motion: reduce){.momo[class*="mo-"]>svg{animation:none}}
+/* ===== 🎨 填色画画 art corner (js/games/art.js) ===== */
+.artmodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.artmode{display:flex;flex-direction:column;align-items:flex-start;gap:6px;cursor:default;text-align:left}
+.artmode .ic{font-size:44px;line-height:1}.artmode h3{margin:0}.artmode .t2{white-space:normal;font-size:15px}
+.askill{font-size:14px;padding:2px 10px}
+.alv{gap:6px;margin-top:4px}.alv .btn{min-height:46px;padding:6px 12px;font-size:16px}
+.artbar{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto 12px}.artbar b{font-size:22px}
+.artwrap{display:flex;gap:16px;justify-content:center;align-items:flex-start;flex-wrap:wrap;max-width:760px;margin:0 auto}
+.artwrap.two figure,.artwrap.dirw figure{margin:0;text-align:center;flex:1 1 220px;max-width:340px}
+.artwrap figcaption{font-weight:800;color:var(--muted);margin-top:4px}
+.artsvg{width:100%;max-width:400px;display:block;margin:0 auto;background:var(--surface);border-radius:var(--rp);box-shadow:var(--shp);border:var(--bw) solid var(--edge)}
+.artwrap>.artsvg{flex:1 1 300px}.artone{flex:1 1 320px;max-width:420px}.artsvg.big{max-width:420px}
+.artsvg .ar.can{cursor:pointer}.artsvg .ar.can:hover{filter:brightness(1.06)}.artsvg .ar:focus{outline:none}.artsvg .ar:focus-visible{stroke:var(--sky);stroke-width:5}
+.artsvg .adecor{pointer-events:none}
+.apal{display:grid;grid-template-columns:repeat(4,56px);gap:8px;align-content:start}
+.acol{width:56px;height:56px;border-radius:50%;border:3px solid var(--edge);box-shadow:var(--shb);font:800 15px var(--font);cursor:pointer;display:grid;place-items:center;padding:0}
+.acol.on{outline:4px solid var(--ink);outline-offset:3px;transform:scale(1.06)}.acol.er{background:var(--soft);font-size:24px}
+.acol:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+.cdot{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--edge);vertical-align:-2px;margin:0 2px}
+.artpics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;max-width:900px;margin:0 auto}
+.artpick{background:var(--surface);border:var(--bw) solid var(--edge);border-radius:var(--rp);box-shadow:var(--shb);padding:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:800 17px var(--font);color:var(--ink)}
+.artpick .artsvg{box-shadow:none;border:0}
+.artpick:active{transform:var(--press);box-shadow:var(--shpress)}
+.artcanvas{width:100%;flex:1 1 320px;max-width:600px;background:#FFFFFF;border-radius:var(--rp);box-shadow:var(--shp);border:var(--bw) solid var(--edge);touch-action:none;cursor:crosshair;display:block}
+.dotsz{display:inline-block;border-radius:50%;background:var(--ink)}
+/* 跟着箭头画 */
+.dchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:640px;margin:0 auto 12px}
+.dchip{display:inline-flex;align-items:center;gap:2px;min-width:44px;height:44px;justify-content:center;padding:0 8px;border-radius:14px;background:var(--surface);box-shadow:var(--shb);font-size:24px;font-weight:800;border:var(--bw) solid var(--edge)}
+.dchip b{font-size:18px}.dchip.done{opacity:.35}.dchip.now{background:var(--sun);color:#2A2F6B;transform:scale(1.1)}
+.artgrid{width:100%;max-width:340px;background:var(--surface);border-radius:var(--rp);box-shadow:var(--shp);border:var(--bw) solid var(--edge)}
+.artgrid .gdot{fill:var(--muted);opacity:.5}.artgrid .gline{fill:none;stroke:var(--sky);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.artgrid.tgt .gline{stroke:var(--pink)}.artgrid.won .gline{stroke:var(--good)}
+.artgrid .gstart{fill:var(--good)}.artgrid .gpos{fill:var(--sun);stroke:#2A2F6B;stroke-width:3}
+.dpad{display:grid;grid-template-columns:repeat(3,84px);grid-template-areas:". u ." "l d r";gap:8px;justify-content:center;margin:14px auto 0}
+.dpad .dir{min-height:76px;font-size:30px;flex-direction:column;gap:0;padding:4px}.dpad .dir small{font-size:12px;font-weight:700}
+.dpad .dU{grid-area:u}.dpad .dD{grid-area:d}.dpad .dL{grid-area:l}.dpad .dR{grid-area:r}
+.dpad .dir.glow{outline:5px solid var(--sun);outline-offset:3px;animation:pulse2 1s ease-in-out infinite}
+/* 对称画 */
+.mirror{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:5px;width:100%;max-width:min(520px,100%);background:var(--surface);padding:10px;border-radius:var(--rp);box-shadow:var(--shp);position:relative}
+.mirror::after{content:"";position:absolute;top:4px;bottom:4px;left:50%;border-left:4px dashed var(--pink);transform:translateX(-50%)}
+.mcell{aspect-ratio:1;border-radius:10px;border:2px solid var(--line);padding:0;min-width:0}
+.mcell.l{opacity:.95}.mcell.r{cursor:pointer;border-style:dashed;border-color:var(--muted)}
+.mcell.r.bad{outline:4px solid var(--bad);outline-offset:-2px}.mcell.r.hint{outline:4px dashed;outline-offset:-4px}
+@media (max-width:560px){.apal{grid-template-columns:repeat(5,48px);gap:6px}.acol{width:48px;height:48px;font-size:13px}.artwrap{gap:10px}
+  .dpad{grid-template-columns:repeat(3,76px)}.dpad .dir{min-height:68px}.artbar b{font-size:19px}}
+@media (prefers-reduced-motion: reduce){.dpad .dir.glow{animation:none}.acol.on{transform:none}}
+.artwrap.dirw figure{max-width:300px}
+@media (max-width:560px){.artwrap.dirw figure{max-width:250px;flex-basis:160px}.dchip{min-width:38px;height:40px;font-size:20px}.dpad{margin-top:10px}}
