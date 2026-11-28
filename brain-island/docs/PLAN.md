@@ -17,7 +17,7 @@ If cPanel with PHP/MySQL is preferred later, only the storage layer (`js/core/st
 ## Phases
 
 1. **Foundation (done).** Project structure, design system, i18n with a language selector, local player profile (nickname, avatar, age band), student dashboard, interactive world map, island detail pages, badge gallery, profile page, validator.
-2. **Core games.** A shared game shell (instructions, a demo round, easy/medium/hard, feedback, sound with a mute button, completion screen with stars, saving), then six games:
+2. **Core games (done).** A shared game shell (instructions, a demo round, easy/medium/hard, feedback, sound with a mute button, completion screen with stars, saving), then six games:
    - Number Quest
    - Math Adventure
    - Memory Flip

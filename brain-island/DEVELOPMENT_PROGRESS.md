@@ -1,5 +1,70 @@
 # Brain Island: development progress
 
+## Phase 2: Core games ✅ (branch `feature/brain-island-games`)
+
+### Done
+
+- **Game shell** (`js/games/shell.js`, route `#/play/<game>`).
+  - Intro screen: the island guide explains how to play, plus the skills practised.
+  - A practice round that is never scored.
+  - Easy, Medium and Hard: Medium opens after Easy is finished once, Hard after Medium. Each level shows its best stars.
+  - Question engine:
+    - The first wrong pick shows a hint.
+    - The second shows the answer with the reason.
+    - Every answer gets a short explanation.
+  - Keys 1–4 choose an answer.
+  - Progress bar, first-try counter, a language switch inside the game, and a 🔊/🔇 mute button (remembered).
+  - No countdown clocks anywhere.
+  - Leaving mid-round asks first.
+- **Result screen.**
+  - 1–3 stars: finishing always earns 1, 70% first-try earns 2, 90% earns 3. Memory Flip goes by moves.
+  - First-try score, accuracy and time.
+  - XP, gems and "new best".
+  - Level-up, newly opened islands and new badges.
+  - Buttons to play again, go to the next level, or go back to the island.
+- **Rewards** (`js/core/progress.js`).
+  - Total stars = the sum of the best stars per game and level, so replaying cannot farm stars. Islands open on this total.
+  - XP: 10 per round + 2 per first-try answer.
+  - Gems: 1 per new best star.
+  - Brain Energy: +15 a round, a daily meter that never blocks play.
+  - Daily goal: counts the rounds played today.
+  - Badges are checked after every round.
+  - The last 200 rounds are kept in `history` for the Phase 4 reports.
+- **Sound** (`js/core/sound.js`). Web Audio tones, so there are no sound files and it works offline.
+- **Content kept apart from logic.**
+  - `content/items.json`: 30 animals, fruits and things with zh/en/ms names and measure words (量词 / penjodoh bilangan).
+  - `content/word-problems.json`: story templates in three languages.
+  - `js/core/numwords.js`: numbers as words in zh, en and ms.
+- **The six games** (all questions are made fresh each round; ranges follow the age band and level):
+
+  | Game | What it asks |
+  |---|---|
+  | 🔢 Number Quest | count pictures, read numbers written as words, what comes next, biggest/smallest, place value |
+  | ➕ Math Adventure | + − × ÷ by age and level, plus story problems (two-step ones for older players) |
+  | 🃏 Memory Flip | 4–12 pairs; found pairs show their name in the chosen language; moves counted, not timed |
+  | 🔁 Sequence Hero | numbers and pictures light up in turn, then the child repeats them; the pad has 4 / 6 / 9 tiles; the sequence grows; one replay after a slip |
+  | 🕵️ Pattern Detective | picture patterns (AB, ABB, ABC, AABB…) and number rules (+n, −n, ×2, alternating, squares); the gap moves on harder levels |
+  | 🌉 Logic Bridge | cross a bridge plank by plank; each bridge has a rule (even, odd, animals, bigger than n, multiples, between, combined rules, digit sums); a wrong plank wobbles and shows the rule again |
+- **Text.** 240 keys, the same in zh, en and ms.
+
+### Tested
+
+- **Playwright run:** every game was played as a practice round and at all three levels, mixing the three languages, with deliberate wrong answers. It ran three times:
+  - age 6–8 on a 390 × 844 phone
+  - age 9–10 on an 820 × 1180 tablet
+  - age 11–12 on a 1280 × 800 desktop
+- **Results:** stars, XP, gems, energy, the daily goal, badges, history and island unlocking were all checked. There were no page errors, no horizontal scrolling and no untranslated keys.
+- **Bugs fixed during testing:**
+  - Start-up could redraw before the save had loaded.
+  - The first moment of each Sequence Hero round showed the wrong message.
+
+### Next (Phase 3)
+
+- Avatar accessories and island decoration bought with gems.
+- Trophies for finishing islands.
+- An animated level-up and island-unlock moment on the map.
+- More badges, with a badge detail view.
+
 ## Phase 1: Foundation ✅ (branch `feature/brain-island`)
 
 ### Done

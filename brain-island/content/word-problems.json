@@ -1,0 +1,48 @@
+{
+ "_about": "Word-problem templates for Math Adventure. {name} child, {a} {b} numbers, {item}/{items} the thing (en singular/plural), {m} measure word. Answers are worked out in code.",
+ "add": [
+  {
+   "zh": "{name}有 {a} {m}{item}，又得到 {b} {m}。现在一共有几{m}？",
+   "en": "{name} has {a} {items}. {name} gets {b} more. How many {items} are there now?",
+   "ms": "{name} ada {a} {m} {item}. {name} dapat {b} {m} lagi. Berapakah jumlah {item} sekarang?"
+  },
+  {
+   "zh": "篮子里有 {a} {m}{item}，妈妈再放进 {b} {m}。篮子里一共有几{m}{item}？",
+   "en": "There are {a} {items} in a basket. Mum puts in {b} more. How many {items} are in the basket?",
+   "ms": "Ada {a} {m} {item} di dalam bakul. Ibu masukkan {b} {m} lagi. Berapakah jumlah {item} di dalam bakul?"
+  }
+ ],
+ "sub": [
+  {
+   "zh": "{name}有 {a} {m}{item}，送给朋友 {b} {m}。还剩几{m}？",
+   "en": "{name} has {a} {items} and gives {b} to a friend. How many are left?",
+   "ms": "{name} ada {a} {m} {item}. Dia beri {b} {m} kepada kawan. Berapakah {item} yang tinggal?"
+  },
+  {
+   "zh": "桌上有 {a} {m}{item}，吃掉了 {b} {m}。桌上还有几{m}？",
+   "en": "There are {a} {items} on the table. {b} are eaten. How many are still on the table?",
+   "ms": "Ada {a} {m} {item} di atas meja. {b} {m} sudah dimakan. Berapakah yang masih ada di atas meja?"
+  }
+ ],
+ "mul": [
+  {
+   "zh": "有 {a} 个盒子，每个盒子里有 {b} {m}{item}。一共有几{m}{item}？",
+   "en": "There are {a} boxes. Each box has {b} {items}. How many {items} are there altogether?",
+   "ms": "Ada {a} kotak. Setiap kotak ada {b} {m} {item}. Berapakah jumlah semua {item}?"
+  }
+ ],
+ "div": [
+  {
+   "zh": "{a} {m}{item}平均分给 {b} 个小朋友。每个小朋友分到几{m}？",
+   "en": "{a} {items} are shared equally among {b} children. How many does each child get?",
+   "ms": "{a} {m} {item} dibahagi sama rata kepada {b} orang kanak-kanak. Berapakah yang setiap orang dapat?"
+  }
+ ],
+ "two": [
+  {
+   "zh": "{name}有 {a} {m}{item}，买了 {b} {m}，又送出 {c} {m}。现在有几{m}？",
+   "en": "{name} has {a} {items}, buys {b} more and then gives away {c}. How many does {name} have now?",
+   "ms": "{name} ada {a} {m} {item}, beli {b} {m} lagi, kemudian beri {c} {m}. Berapakah yang {name} ada sekarang?"
+  }
+ ]
+}

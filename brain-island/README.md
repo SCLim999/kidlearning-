@@ -51,9 +51,11 @@ brain-island/
   js/data/islands.js    islands, games, bridges, badges (text is i18n keys only)
   js/views/             art.js (Ollie the owl, island drawings), common.js (top bar, language selector…),
                         onboard.js, dashboard.js (+ badge gallery), map.js, island.js, profile.js
-  js/app.js             router (#/dashboard, #/map, #/island/<id>, #/badges, #/profile), click handler, start-up
+  js/core/              … also sound.js (Web Audio effects + mute), numwords.js (numbers as words), progress.js (stars, XP, gems, badges)
+  js/games/             shell.js (intro, practice, levels, question engine, results) + one file per game
+  js/app.js             router (… #/play/<game>), (#/dashboard, #/map, #/island/<id>, #/badges, #/profile), click handler, start-up
   languages/            zh.json, en.json, ms.json: every piece of interface text
-  content/              (Phase 2) question banks in three languages, kept apart from game logic
+  content/              items.json (pictures + names in 3 languages), word-problems.json (story templates)
   assets/               (later) images and sounds
   tools/check.mjs       validator
   docs/                 PLAN.md, DESIGN.md
