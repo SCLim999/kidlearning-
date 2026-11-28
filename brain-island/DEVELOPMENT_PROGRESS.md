@@ -1,5 +1,55 @@
 # Brain Island: development progress
 
+## Phase 3: Gamification ✅ (branch `feature/brain-island-rewards`)
+
+### Done
+
+- **Gem shop** (`#/myisland`, `js/views/shop.js`, data in `js/data/rewards.js`).
+  - 9 avatar accessories: hat, face and hand slots, 2–9 💎.
+  - 12 island decorations, 2–10 💎.
+  - Gems are only earned by playing (new best stars, trophies, badges). There is no money and no random boxes, and nothing bought can be lost.
+  - Tapping an accessory you own puts it on or takes it off.
+- **Avatar.** The explorer wears their accessories everywhere: top bar, dashboard, My Island, and the map pin (hat).
+- **My Island.**
+  - The child's own 2.5D island with 9 spots.
+  - Tap a spot, choose a decoration you own, or empty the spot. Placing is free.
+  - Works with the keyboard.
+- **Island trophies.** Bronze, silver and gold, for finishing every game of an island on easy, medium and hard.
+  - Each new trophy gives 💎 +3 / +5 / +8, once.
+  - Shown on the island page with the next goal, on the map sign and in the achievement gallery.
+- **Badges.** 13 in total (7 new): all six games, first Hard, first trophy, gold trophy, first accessory, first decoration, level 5.
+  - Each new badge gives 💎 +2.
+  - Tapping a badge opens its details.
+- **Achievement gallery.** Trophies per island plus all badges.
+- **Celebrations.**
+  - Confetti on the result screen for 3 stars, a level-up, a new island or a new trophy (off with reduced motion).
+  - A bouncing "NEW!" sign on a newly opened island until it is visited.
+  - Stacked toasts for badges and purchases.
+- **Save.** New fields `owned`, `wear`, `myIsland`, `trophies` and `seen`, all rebuilt by `normalize()`.
+  - You can only wear and place things you own.
+  - A remembered trophy can never be higher than the results that earn it.
+- **Text.** 310 keys in zh, en and ms.
+
+### Tested
+
+Tested at 390 × 844 (zh), 820 × 1180 (ms) and 1280 × 800 (en):
+
+- Earning a trophy and badges through real rounds.
+- Buying, wearing and placing.
+- Keyboard placement.
+- Badge details.
+- A tampered save.
+
+There were no page errors, no horizontal scrolling and no untranslated keys.
+
+### Next (Phase 4)
+
+- Accounts: parent sign-in, linked children, teacher classes and assignments.
+- Admin pages.
+- Reports with charts.
+
+The data model is in `docs/PLAN.md`.
+
 ## Phase 2: Core games ✅ (branch `feature/brain-island-games`)
 
 ### Done

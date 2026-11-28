@@ -14,16 +14,22 @@ function recordResult(id, lvl, r) {
   const openBefore = ISLANDS.filter(islandOpen).map(i => i.id), badgesBefore = s.badges.slice();
   g.plays++; if (stars > before) g.best[lvl] = stars;
   s.stars = Object.values(s.games).reduce((a, x) => a + x.best.easy + x.best.medium + x.best.hard, 0);
-  const xp = 10 + 2 * (r.correct || 0), gems = Math.max(0, stars - before);
-  s.xp += xp; s.gems += gems;
+  const xp = 10 + 2 * (r.correct || 0), gemsBefore = s.gems;
+  s.xp += xp; s.gems += Math.max(0, stars - before);
   const today = todayKey();
   if (s.energy.day !== today) s.energy = { day: today, pts: 0 }; s.energy.pts = Math.min(100, s.energy.pts + 15);
   if (s.goal.day !== today) s.goal = { day: today, played: 0 }; s.goal.played = Math.min(99, s.goal.played + 1);
   s.history.push({ g: id, l: lvl, c: r.correct || 0, n: r.total || 0, sec: Math.round((r.ms || 0) / 1000), d: today, st: stars });
   if (s.history.length > 200) s.history = s.history.slice(-200);
-  for (const b of BADGES) if (!s.badges.includes(b.id) && b.rule(s)) s.badges.push(b.id);
+  const newTrophies = [];
+  for (const is of ISLANDS) { const tr = islandTrophy(is, s), had = s.trophies[is.id] || 0; if (tr > had) { for (let k = had + 1; k <= tr; k++) s.gems += TROPHY[k].gems; s.trophies[is.id] = tr; newTrophies.push({ id: is.id, t: tr }); } }
+  checkBadges();
   save();
-  return { stars, best: Math.max(before, stars), newBest: stars > before, xp, gems, starGain: s.stars - beforeTotal,
-    newIslands: ISLANDS.filter(i => islandOpen(i) && !openBefore.includes(i.id)).map(i => i.id), newBadges: s.badges.filter(b => !badgesBefore.includes(b)),
+  return { stars, best: Math.max(before, stars), newBest: stars > before, xp, gems: s.gems - gemsBefore, starGain: s.stars - beforeTotal,
+    newIslands: ISLANDS.filter(i => islandOpen(i) && !openBefore.includes(i.id)).map(i => i.id), newBadges: s.badges.filter(b => !badgesBefore.includes(b)), newTrophies,
     levelUp: levelOf(s.xp) > levelOf(s.xp - xp) ? levelOf(s.xp) : 0 };
 }
+/* badges are checked after every round and after buying or placing things; each new badge gives BADGE_GEMS gems once */
+function checkBadges() { const s = BI.save, got = []; for (const b of BADGES) if (!s.badges.includes(b.id) && b.rule(s)) { s.badges.push(b.id); s.gems += BADGE_GEMS; got.push(b.id); } return got; }
+/* buying: only with gems already earned; things are kept for ever */
+function buyThing(id) { const s = BI.save, it = ACCESSORIES.find(a => a.id === id) || DECOR.find(d => d.id === id); if (!it || s.owned.includes(id) || s.gems < it.price) return null; s.gems -= it.price; s.owned.push(id); const got = checkBadges(); save(); return got; }

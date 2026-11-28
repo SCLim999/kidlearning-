@@ -6,13 +6,13 @@ function vDashboard() {
   const earned = BADGES.filter(b => s.badges.includes(b.id)).length;
   return topBar('dashboard') + `<main class="page dash">
     <section class="card hero-card" aria-label="${T('dash.me')}">
-      <div class="big-ava" aria-hidden="true">${esc(p.avatar)}</div>
+      <a class="big-ava" href="#/myisland" aria-label="${T('nav.myisland')}">${avatarHtml(78)}</a>
       <div class="hero-txt"><h1>${T('dash.hello', { nick: esc(p.nick) })}</h1>
         <p class="rank"><span class="pill rank-pill">${T(rankKey(p.age))}</span> <span class="pill lv-pill">${T('dash.level', { n: lv })}</span></p>
         <div class="xp"><span>${T('dash.xp')}</span>${bar(100 * (s.xp - span.lo) / (span.hi - span.lo), 'xpbar', t('dash.xpLabel', { a: s.xp - span.lo, b: span.hi - span.lo }))}<small>${T('dash.toNext', { n: span.hi - s.xp })}</small></div></div>
     </section>
     <section class="chips" aria-label="${T('dash.rewards')}">
-      ${statChip('⭐', s.stars, t('rew.stars'), 'c-star')}${statChip('💎', s.gems, t('rew.gems'), 'c-gem')}
+      ${statChip('⭐', s.stars, t('rew.stars'), 'c-star')}<a class="chip c-gem" href="#/myisland"><span class="ci" aria-hidden="true">💎</span><b>${s.gems}</b><small>${T('dash.spend')}</small></a>
       <div class="chip c-energy"><span class="ci" aria-hidden="true">⚡</span><b>${en}</b><small>${T('rew.energy')}</small>${bar(en, 'enbar', t('rew.energy'))}</div>
       ${statChip('🏅', earned + ' / ' + BADGES.length, t('rew.badges'), 'c-badge')}
     </section>
@@ -37,7 +37,20 @@ function vDashboard() {
       <div class="badge-row">${BADGES.map(b => badgeTile(b)).join('')}</div><a class="more" href="#/badges">${T('dash.allBadges')} ▶</a></section>
   </main>`;
 }
-function badgeTile(b) { const got = BI.save.badges.includes(b.id); return `<div class="badge${got ? ' got' : ''}"><span aria-hidden="true">${got ? b.icon : '❔'}</span><b>${T('badge.' + b.id + '.name')}</b><small>${T('badge.' + b.id + '.how')}</small></div>`; }
+function badgeTile(b) { const got = BI.save.badges.includes(b.id); return `<button class="badge${got ? ' got' : ''}" data-act="badge" data-v="${b.id}" aria-label="${T('badge.' + b.id + '.name')}${got ? '' : ' — ' + T('ach.notYet')}"><span aria-hidden="true">${got ? b.icon : '❔'}</span><b>${T('badge.' + b.id + '.name')}</b><small>${T('badge.' + b.id + '.how')}</small></button>`; }
+function trophyCard(is) {
+  const tr = islandTrophy(is), next = tr < 3 ? LEVELS[tr] : null;
+  return `<div class="trophy-card${tr ? ' got' : ''}" style="--ic:var(--is-${is.id});--ics:var(--is-${is.id}-soft)"><span class="tr-ic" aria-hidden="true">${tr ? TROPHY[tr].e : '🏆'}</span>
+    <b>${T('island.' + is.id + '.name')}</b><small>${tr ? T('trophy.' + tr) : T('ach.noTrophy')}</small>
+    ${next ? `<small class="next">${T('ach.nextTrophy', { level: t('level.' + next), gems: TROPHY[tr + 1].gems })}</small>` : `<small class="next">${T('ach.allGold')}</small>`}</div>`;
+}
 function vBadges() {
-  return topBar('badges') + `<main class="page"><h1 class="page-h">🏅 ${T('nav.badges')}</h1>${speech(T('badges.say'))}<div class="badge-grid">${BADGES.map(badgeTile).join('')}</div></main>`;
+  const s = BI.save, open = BI.badgeOpen && BADGES.find(b => b.id === BI.badgeOpen), got = open && s.badges.includes(open.id);
+  const playIs = ISLANDS.filter(is => is.games.every(id => gameById(id).phase <= 2));
+  return topBar('badges') + `<main class="page"><h1 class="page-h">🏅 ${T('nav.badges')}</h1>${speech(T('badges.say'))}
+    <section aria-labelledby="tr-h"><h2 id="tr-h" class="sec-h">🏆 ${T('ach.trophies')}</h2><div class="trophy-grid">${playIs.map(trophyCard).join('')}</div></section>
+    <section aria-labelledby="bg-h"><h2 id="bg-h" class="sec-h">🎖️ ${T('ach.badges', { a: s.badges.length, b: BADGES.length })}</h2><div class="badge-grid">${BADGES.map(badgeTile).join('')}</div></section>
+    ${open ? `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="bd-name"><div class="card badge-detail" tabindex="-1"><span class="bd-ic" aria-hidden="true">${got ? open.icon : '❔'}</span>
+      <h2 id="bd-name">${T('badge.' + open.id + '.name')}</h2><p>${T('badge.' + open.id + '.how')}</p><p class="pill">${got ? '✅ ' + T('ach.have') : '💎 +' + BADGE_GEMS + ' · ' + T('ach.notYet')}</p>
+      <button class="btn brand" data-act="badgeclose">${T('my.done')}</button></div></div>` : ''}</main>`;
 }

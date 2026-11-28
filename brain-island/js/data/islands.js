@@ -33,7 +33,14 @@ const BADGES = [
   { id: 'star50', icon: '🌟', rule: s => s.stars >= 50 },
   { id: 'logicOpen', icon: '🦉', rule: s => s.stars >= 6 },
   { id: 'allIslands', icon: '🗺️', rule: s => s.stars >= 24 },
-  { id: 'perfect', icon: '💯', rule: s => Object.values(s.games).some(g => g.best.easy === 3 || g.best.medium === 3 || g.best.hard === 3) }
+  { id: 'perfect', icon: '💯', rule: s => Object.values(s.games).some(g => g.best.easy === 3 || g.best.medium === 3 || g.best.hard === 3) },
+  { id: 'allSix', icon: '🎮', rule: s => GAMES.filter(g => g.phase <= 2).every(g => s.games[g.id] && s.games[g.id].plays > 0) },
+  { id: 'hardOne', icon: '🏔️', rule: s => Object.values(s.games).some(g => g.best.hard > 0) },
+  { id: 'trophy', icon: '🏆', rule: s => ISLANDS.some(is => islandTrophy(is, s) > 0) },
+  { id: 'gold', icon: '🥇', rule: s => ISLANDS.some(is => islandTrophy(is, s) === 3) },
+  { id: 'stylish', icon: '🎩', rule: s => s.owned.some(id => ACCESSORIES.some(a => a.id === id)) },
+  { id: 'builder', icon: '🏝️', rule: s => s.myIsland.some(Boolean) },
+  { id: 'level5', icon: '🚀', rule: s => levelOf(s.xp) >= 5 }
 ];
 const islandById = id => ISLANDS.find(x => x.id === id);
 const gameById = id => GAMES.find(x => x.id === id);

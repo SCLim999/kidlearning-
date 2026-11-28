@@ -2,12 +2,15 @@
    and what the island still has to give. Games of later phases are shown as "coming soon" and cannot be pressed. */
 function vIsland(id) {
   const is = islandById(id); if (!is) return vMap();
+  if (islandOpen(is) && !BI.save.seen.includes(is.id)) { BI.save.seen.push(is.id); save(); }
+  const tr = islandTrophy(is);
   const open = islandOpen(is), st = islandStars(is), mx = islandMax(is), name = esc(t('island.' + is.id + '.name'));
   return topBar('map') + `<main class="page island-page" style="--ic:var(--is-${is.id});--ics:var(--is-${is.id}-soft)">
     <a class="back" href="#/map">⬅ ${T('nav.map')}</a>
     <section class="card isl-hero"><div class="isl-art" aria-hidden="true"><svg viewBox="-150 -120 300 230">${islandSvg(is, 0, 0, { open: true }).replace('data-act="island"', '').replace('role="button" tabindex="0"', '')}</svg></div>
       <div class="isl-txt"><h1>${is.icon} ${name}</h1><p class="pill skill-pill">${T(is.skill)}</p>
         ${speech(T('island.' + is.id + '.intro'), `<span class="guide" aria-hidden="true">${is.guide}</span>`)}
+        ${open && is.games.every(id => gameById(id).phase <= 2) ? `<p class="trophy-line">${tr ? TROPHY[tr].e + ' ' + T('trophy.' + tr) : '🏆'}${tr < 3 ? ' · ' + T('ach.nextTrophy', { level: t('level.' + LEVELS[tr]), gems: TROPHY[tr + 1].gems }) : ''}</p>` : ''}
         ${open ? `<div class="isl-prog">${bar(100 * st / mx, 'isbar', t('map.progress', { a: st, b: mx }))}<b>⭐ ${st} / ${mx}</b></div>` : `<p class="lockmsg">🔒 ${T('island.locked', { n: is.unlock, have: BI.save.stars })}</p>`}</div></section>
     <h2 class="sec-h">🎮 ${T('island.games')}</h2>
     <div class="game-grid">${is.games.map(gid => { const g = gameById(gid), rec = BI.save.games[gid], ready = PLAYABLE(gid);

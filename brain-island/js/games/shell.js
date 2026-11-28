@@ -76,7 +76,7 @@ function vResult(g, is, st) {
     <div class="row-btns"><button class="btn big brand" data-act="pintro">▶ ${T('play.chooseLevel')}</button></div></section></main>`;
   const r = st.res, acc = st.total ? Math.round(100 * st.correct / st.total) : 0, mm = Math.floor(st.ms / 60000), ss = Math.round(st.ms / 1000) % 60;
   const nextL = LEVELS[LEVELS.indexOf(st.lvl) + 1];
-  return topBar('map') + `<main class="page" style="--ic:var(--is-${is.id});--ics:var(--is-${is.id}-soft)"><section class="card result">
+  return topBar('map') + `<main class="page" style="--ic:var(--is-${is.id});--ics:var(--is-${is.id}-soft)">${r.stars === 3 || r.levelUp || r.newIslands.length || (r.newTrophies || []).length ? confetti() : ''}<section class="card result">
     ${ollie(110, 'happy')}<h1>${T('res.title' + r.stars)}</h1>
     <div class="bigstars" aria-label="${T('res.stars', { n: r.stars })}">${[1, 2, 3].map(i => `<span class="${i <= r.stars ? 'on' : ''}" style="--d:${i * 0.15}s" aria-hidden="true">★</span>`).join('')}</div>
     <div class="res-tiles">
@@ -85,7 +85,8 @@ function vResult(g, is, st) {
       <div class="rt"><b>${mm}:${String(ss).padStart(2, '0')}</b><small>${T('res.time')}</small></div></div>
     <div class="rewards"><span class="pill">✨ +${r.xp} ${T('dash.xp')}</span>${r.gems ? `<span class="pill">💎 +${r.gems}</span>` : ''}${r.newBest ? `<span class="pill best">🏆 ${T('res.newBest')}</span>` : ''}${r.levelUp ? `<span class="pill best">⬆️ ${T('dash.level', { n: r.levelUp })}</span>` : ''}</div>
     ${r.newIslands.map(id => `<p class="unlock">🎉 ${T('res.islandOpen', { island: esc(t('island.' + id + '.name')) })}</p>`).join('')}
-    ${r.newBadges.map(id => { const b = BADGES.find(x => x.id === id); return `<p class="unlock">${b.icon} ${T('res.badge', { badge: esc(t('badge.' + id + '.name')) })}</p>`; }).join('')}
+    ${(r.newTrophies || []).map(x => `<p class="unlock">${TROPHY[x.t].e} ${T('res.trophy', { island: esc(t('island.' + x.id + '.name')), trophy: esc(t('trophy.' + x.t)), gems: TROPHY[x.t].gems })}</p>`).join('')}
+    ${r.newBadges.map(id => { const b = BADGES.find(x => x.id === id); return `<p class="unlock">${b.icon} ${T('res.badge', { badge: esc(t('badge.' + id + '.name')) })} · 💎 +${BADGE_GEMS}</p>`; }).join('')}
     <p class="note">${T('res.encourage' + r.stars)}</p>
     <div class="row-btns"><button class="btn big brand" data-act="pstart" data-v="${st.lvl}">🔁 ${T('res.again')}</button>
       ${nextL && levelOpen(g.id, nextL) ? `<button class="btn big" data-act="pstart" data-v="${nextL}">⬆️ ${T('level.' + nextL)}</button>` : ''}
@@ -129,3 +130,6 @@ function playAct(a, v) {
   if (st && st.phase === 'play' && GAME_IMPL[st.id] && GAME_IMPL[st.id].act) return GAME_IMPL[st.id].act(st, a, v) !== false;
   return false;
 }
+/* a short burst of paper confetti for big moments (3 stars, level up, a new island or trophy); hidden with reduced motion */
+function confetti() { const c = ['var(--is-math)', 'var(--is-memory)', 'var(--is-logic)', 'var(--is-visual)', 'var(--is-focus)', 'var(--is-creative)', 'var(--star)'];
+  return `<div class="confetti" aria-hidden="true">${Array.from({ length: 36 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${c[i % c.length]};--dl:${(i % 9) * 0.12}s;--dx:${((i * 53) % 120) - 60}px;--rot:${(i * 47) % 360}deg"></i>`).join('')}</div>`; }

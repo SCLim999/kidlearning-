@@ -22,8 +22,8 @@ function vMap() {
       ${waves}
       ${BRIDGES.map(([a, b]) => bridgeSvg(islandById(a), islandById(b), P, islandOpen(islandById(b)))).join('')}
       ${deco}
-      ${ISLANDS.map(is => islandSvg(is, is[P][0], is[P][1], { open: islandOpen(is), here: is === nx })).join('')}
-      <g class="me-pin" aria-hidden="true" transform="translate(${hx - 70},${hy - 80})"><circle r="24" fill="var(--card)" stroke="var(--brand)" stroke-width="5"/><text y="9" text-anchor="middle" font-size="26">${esc(BI.save.player.avatar)}</text><path d="M-8 22 L0 36 L8 22 Z" fill="var(--brand)"/></g>
+      ${ISLANDS.map(is => islandSvg(is, is[P][0], is[P][1], { open: islandOpen(is), here: is === nx, trophy: islandTrophy(is), fresh: islandOpen(is) && !BI.save.seen.includes(is.id) })).join('')}
+      <g class="me-pin" aria-hidden="true" transform="translate(${hx - 70},${hy - 80})"><circle r="24" fill="var(--card)" stroke="var(--brand)" stroke-width="5"/><text y="9" text-anchor="middle" font-size="26">${esc(BI.save.player.avatar)}</text>${(ACCESSORIES.find(a => a.id === BI.save.wear.hat) || {}).e ? `<text y="-14" text-anchor="middle" font-size="20">${ACCESSORIES.find(a => a.id === BI.save.wear.hat).e}</text>` : ''}<path d="M-8 22 L0 36 L8 22 Z" fill="var(--brand)"/></g>
     </svg></div>
     <div class="legend"><span>⭐ ${T('map.legendStars')}</span><span>🔒 ${T('map.legendLock')}</span><span>${esc(BI.save.player.avatar)} ${T('map.legendYou')}</span></div>
   </main>`;

@@ -6,7 +6,7 @@ const AVATARS = ['🐼', '🦊', '🐯', '🐨', '🐰', '🐸', '🐧', '🦁',
 const AGES = ['6-8', '9-10', '11-12'];
 const NICK_RE = /^[\p{L}\p{N} _-]{1,12}$/u;
 function blankSave() {
-  return { v: 1, player: null, xp: 0, stars: 0, gems: 0, energy: { day: '', pts: 0 }, games: {}, badges: [], goal: { day: '', played: 0 }, history: [], created: Date.now(), updated: Date.now() };
+  return { v: 1, player: null, xp: 0, stars: 0, gems: 0, energy: { day: '', pts: 0 }, games: {}, badges: [], goal: { day: '', played: 0 }, history: [], owned: [], wear: { hat: '', face: '', hand: '' }, myIsland: Array(MY_SLOTS).fill(''), trophies: {}, seen: ['math', 'memory'], created: Date.now(), updated: Date.now() };
 }
 function normalize(o) {
   const b = blankSave(); if (!o || typeof o !== 'object') return b;
@@ -23,6 +23,13 @@ function normalize(o) {
   if (Array.isArray(o.badges)) b.badges = o.badges.filter(x => typeof x === 'string' && BADGES.some(bd => bd.id === x)).slice(0, 100);
   if (Array.isArray(o.history)) b.history = o.history.filter(h => h && GAMES.some(g => g.id === h.g) && ['easy', 'medium', 'hard'].includes(h.l)).slice(-200)
     .map(h => ({ g: h.g, l: h.l, c: clamp(Math.floor(num(h.c)), 0, 99), n: clamp(Math.floor(num(h.n)), 0, 99), sec: clamp(Math.floor(num(h.sec)), 0, 36000), d: typeof h.d === 'string' ? h.d.slice(0, 10) : '', st: clamp(Math.floor(num(h.st)), 0, 3) }));
+  // Phase 3: bought things, what the avatar wears, the child's own island, trophies already rewarded, islands already seen open
+  const known = id => ACCESSORIES.some(a => a.id === id) || DECOR.some(d => d.id === id);
+  if (Array.isArray(o.owned)) b.owned = [...new Set(o.owned.filter(x => typeof x === 'string' && known(x)))];
+  if (o.wear && typeof o.wear === 'object') for (const sl of ACC_SLOTS) { const id = o.wear[sl], a = ACCESSORIES.find(x => x.id === id); b.wear[sl] = a && a.slot === sl && b.owned.includes(id) ? id : ''; }
+  if (Array.isArray(o.myIsland)) b.myIsland = Array.from({ length: MY_SLOTS }, (_, i) => { const id = o.myIsland[i]; return DECOR.some(d => d.id === id) && b.owned.includes(id) ? id : ''; });
+  if (o.trophies && typeof o.trophies === 'object') for (const is of ISLANDS) if (own(o.trophies, is.id)) b.trophies[is.id] = Math.min(clamp(Math.floor(num(o.trophies[is.id])), 0, 3), islandTrophy(is, b));
+  if (Array.isArray(o.seen)) b.seen = [...new Set(['math', 'memory', ...o.seen.filter(x => ISLANDS.some(i => i.id === x))])];
   // total stars always follow the best results (they cannot be edited up on their own)
   b.stars = Object.values(b.games).reduce((a, x) => a + x.best.easy + x.best.medium + x.best.hard, 0);
   b.created = num(o.created, Date.now()); b.updated = num(o.updated, Date.now());
