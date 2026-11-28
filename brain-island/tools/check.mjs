@@ -30,7 +30,8 @@ const need = [...ISLANDS.flatMap((i) => ["island." + i.id + ".name", "island." +
   ...BADGES.flatMap((b) => ["badge." + b.id + ".name", "badge." + b.id + ".how"]), ...["6-8", "9-10", "11-12"].map((a) => "age." + a), ...["easy", "medium", "hard"].map((l) => "level." + l),
   ...GAMES.filter((g) => g.phase <= 2).map((g) => "game." + g.id + ".how"), ...[1, 2, 3].flatMap((i) => ["fb.right" + i, "res.title" + i, "res.encourage" + i]),
   ...["ones", "tens", "hundreds", "thousands"].map((p) => "place." + p), ...["add", "sub", "mul", "div", "two"].map((o) => "ma.hint." + o),
-  ...["1", "2", "3"].map((n) => "trophy." + n), ...["decor", "acc"].map((k) => "my.tab." + k), ...["hat", "face", "hand"].map((k) => "my.slotName." + k), "my.wear", "my.wearing",
+  ...["1", "2", "3"].map((n) => "trophy." + n), ...["decor", "acc"].map((k) => "my.tab." + k), ...["hat", "face", "hand"].map((k) => "my.slotName." + k), "my.wear", "my.wearing", ...["parent", "teacher", "admin"].map((r) => "role." + r), "role.parent.what", "role.teacher.what",
+  ...["parents", "teachers", "admins", "students", "classes", "rounds", "rounds7"].map((k) => "adm." + k), "rep.perQ", "rep.minutes",
   ...["even", "odd", "animal", "fruit", "gt", "lt", "mult", "between", "evenGt", "notMult", "digitSum"].map((r) => "lb.rule." + r)];
 need.push(...ACCESSORIES.map((x) => "acc." + x.id), ...DECOR.map((x) => "decor." + x.id));
 for (const k of need) if (!keys.has(k)) fail("data needs a missing key " + k);

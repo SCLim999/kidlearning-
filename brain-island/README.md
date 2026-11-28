@@ -58,6 +58,9 @@ brain-island/
   languages/            zh.json, en.json, ms.json: every piece of interface text
   content/              items.json (pictures + names in 3 languages), word-problems.json (story templates)
   assets/               (later) images and sounds
+  js/core/cloud.js      Supabase sign-in, results outbox, save backup, homework, game switches
+  js/views/             … grownups.js (grown-up check, sign-in, parent), teach-admin.js (teacher, admin), reports.js (charts)
+  supabase/             schema.sql + seed.sql (run in Supabase SQL Editor) and SETUP.md
   tools/check.mjs       validator
   docs/                 PLAN.md, DESIGN.md
   DEVELOPMENT_PROGRESS.md
