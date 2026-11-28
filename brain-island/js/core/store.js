@@ -6,7 +6,7 @@ const AVATARS = ['🐼', '🦊', '🐯', '🐨', '🐰', '🐸', '🐧', '🦁',
 const AGES = ['6-8', '9-10', '11-12'];
 const NICK_RE = /^[\p{L}\p{N} _-]{1,12}$/u;
 function blankSave() {
-  return { v: 1, player: null, xp: 0, stars: 0, gems: 0, energy: { day: '', pts: 0 }, games: {}, badges: [], goal: { day: '', played: 0 }, history: [], owned: [], wear: { hat: '', face: '', hand: '' }, myIsland: Array(MY_SLOTS).fill(''), trophies: {}, seen: ['math', 'memory'], created: Date.now(), updated: Date.now() };
+  return { v: 1, player: null, xp: 0, stars: 0, gems: 0, energy: { day: '', pts: 0 }, games: {}, badges: [], goal: { day: '', played: 0 }, history: [], owned: [], wear: { hat: '', face: '', hand: '' }, myIsland: Array(MY_SLOTS).fill(''), trophies: {}, seen: ['math', 'memory'], hunts: {}, huntView: 'iso', created: Date.now(), updated: Date.now() };
 }
 function normalize(o) {
   const b = blankSave(); if (!o || typeof o !== 'object') return b;
@@ -30,6 +30,9 @@ function normalize(o) {
   if (Array.isArray(o.myIsland)) b.myIsland = Array.from({ length: MY_SLOTS }, (_, i) => { const id = o.myIsland[i]; return DECOR.some(d => d.id === id) && b.owned.includes(id) ? id : ''; });
   if (o.trophies && typeof o.trophies === 'object') for (const is of ISLANDS) if (own(o.trophies, is.id)) b.trophies[is.id] = Math.min(clamp(Math.floor(num(o.trophies[is.id])), 0, 3), islandTrophy(is, b));
   if (Array.isArray(o.seen)) b.seen = [...new Set(['math', 'memory', ...o.seen.filter(x => ISLANDS.some(i => i.id === x))])];
+  // 3D treasure hunts: today's opened chests per island, and the camera the child likes
+  if (o.hunts && typeof o.hunts === 'object') for (const is of ISLANDS) { const h = own(o.hunts, is.id) ? o.hunts[is.id] : null; if (h && typeof h.d === 'string' && Array.isArray(h.f)) b.hunts[is.id] = { d: h.d.slice(0, 10), f: [...new Set(h.f.filter(i => Number.isInteger(i) && i >= 0 && i < 3))] }; }
+  b.huntView = o.huntView === 'fp' ? 'fp' : 'iso';
   // bridge to Momo: which Momo child this save belongs to; nickOwn = the nickname was changed here, so Momo's name no longer overrides it
   if (typeof o.momoKid === 'string' && /^[\w-]{1,40}$/.test(o.momoKid)) b.momoKid = o.momoKid;
   if (o.nickOwn === true) b.nickOwn = true;

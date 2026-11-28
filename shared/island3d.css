@@ -1,0 +1,37 @@
+/* Island3D — shared by Momo and Brain Island. Uses each app's own colour tokens where they exist (with fallbacks). */
+.i3d{position:relative;width:100%;height:min(78vh,720px);min-height:420px;border-radius:24px;overflow:hidden;background:#7FD3F7;outline:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.i3d:focus-visible{box-shadow:0 0 0 4px #4FA3FF}
+.i3d-c{position:absolute;inset:0;display:block}
+.i3d-b,.i3d-act,.i3d-ok,.i3d-opt,.i3d-ghost{font:800 18px/1.1 inherit;font-family:inherit;color:#26324B;cursor:pointer;border:3px solid #26324B;box-shadow:0 4px 0 #26324B;background:#fff;border-radius:16px}
+.i3d-b:active,.i3d-act:active,.i3d-ok:active,.i3d-opt:active{transform:translateY(3px);box-shadow:0 1px 0 #26324B}
+.i3d-b:focus-visible,.i3d-act:focus-visible,.i3d-ok:focus-visible,.i3d-opt:focus-visible,.i3d-ghost:focus-visible{outline:4px solid #4FA3FF;outline-offset:2px}
+.i3d-top{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:8px;align-items:center}
+.i3d-top .i3d-b{min-width:48px;height:48px;padding:0 10px}
+.i3d-quest{flex:1;min-width:0;background:rgba(255,255,255,.92);border-radius:999px;padding:8px 14px;font-weight:800;color:#26324B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:3px solid #26324B}
+.i3d-pad{position:absolute;left:12px;bottom:12px;display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,52px);gap:4px;grid-template-areas:". u ." "l . r" ". d ."}
+.i3d-pad .i3d-b{font-size:22px}.i3d-pad .u{grid-area:u}.i3d-pad .l{grid-area:l}.i3d-pad .r{grid-area:r}.i3d-pad .d{grid-area:d}
+.i3d:not(.fp) .i3d-pad{transform:rotate(45deg);transform-origin:center;left:22px;bottom:22px}
+.i3d-rot{position:absolute;right:12px;top:70px;display:flex;flex-direction:column;gap:6px}.i3d-rot .i3d-b{width:48px;height:48px;font-size:22px}
+.i3d.fp .i3d-rot{display:none}
+.i3d-act{position:absolute;right:14px;bottom:16px;min-width:120px;height:72px;padding:0 16px;background:#FFC531;font-size:20px;border-radius:22px}
+.i3d-act[disabled]{opacity:.45;background:#fff;cursor:default;box-shadow:0 2px 0 #26324B}
+.i3d-act[data-ready="1"]{animation:i3dPulse 1.2s ease-in-out infinite}
+@keyframes i3dPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.i3d-bump{animation:i3dBump .25s}
+@keyframes i3dBump{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.i3d-modal{position:absolute;inset:0;background:rgba(20,26,46,.45);display:grid;place-items:center;padding:14px}
+.i3d-card{background:#fff;color:#26324B;border-radius:22px;border:3px solid #26324B;box-shadow:0 8px 0 #26324B;padding:16px;max-width:560px;width:100%;max-height:90%;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.i3d-card h3{margin:0;font-size:22px}
+.i3d-npc{display:flex;gap:12px;align-items:center}.i3d-face{font-size:56px;line-height:1}.i3d-npc p{margin:0;font-size:20px;font-weight:700;line-height:1.45}
+.i3d-q{font-size:20px;font-weight:700;text-align:center}.i3d-q img,.i3d-q svg{max-width:100%;height:auto}
+.i3d-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.i3d-opt{min-height:64px;padding:8px;font-size:22px}.i3d-opt[disabled]{opacity:.4;box-shadow:none;transform:translateY(3px)}
+.i3d-fb{min-height:24px;font-weight:700;text-align:center}
+.i3d-row{display:flex;justify-content:center;gap:10px}
+.i3d-ok{background:#FF8A3D;padding:12px 26px;font-size:20px}.i3d-ghost{padding:10px 18px;box-shadow:none;border-width:2px}
+.i3d-win{text-align:center;font-size:19px;font-weight:700}.i3d-win p{margin:6px 0}.i3d-big{font-size:64px;line-height:1}.i3d-rew{background:#FFF4CC;border-radius:14px;padding:8px}.i3d-rew.all{background:#DDF5E5}.i3d-small{font-size:15px;color:#66708A}
+@media (max-width:520px){.i3d{height:min(74vh,640px)}.i3d-pad{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,48px)}.i3d-act{min-width:96px;height:64px;font-size:17px}.i3d-top .i3d-b{min-width:44px;height:44px}}
+@media (prefers-reduced-motion:reduce){.i3d-act[data-ready="1"],.i3d-bump{animation:none}}
+.i3d-modal[hidden]{display:none}
+.i3d-view span{font-size:15px}
+@media (max-width:520px){.i3d-view span{display:none}}

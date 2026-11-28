@@ -12,6 +12,7 @@ function vIsland(id) {
         ${speech(T('island.' + is.id + '.intro'), `<span class="guide" aria-hidden="true">${is.guide}</span>`)}
         ${open && is.games.every(id => gameById(id).phase <= 2) ? `<p class="trophy-line">${tr ? TROPHY[tr].e + ' ' + T('trophy.' + tr) : '🏆'}${tr < 3 ? ' · ' + T('ach.nextTrophy', { level: t('level.' + LEVELS[tr]), gems: TROPHY[tr + 1].gems }) : ''}</p>` : ''}
         ${open ? `<div class="isl-prog">${bar(100 * st / mx, 'isbar', t('map.progress', { a: st, b: mx }))}<b>⭐ ${st} / ${mx}</b></div>` : `<p class="lockmsg">🔒 ${T('island.locked', { n: is.unlock, have: BI.save.stars })}</p>`}</div></section>
+    ${open ? `<a class="btn big brand hunt-btn" href="#/explore/${is.id}">🧭 ${T('hunt.enter')} <small>${T('hunt.today', { a: huntDay(is.id).f.length, b: 3 })}</small></a>` : ''}
     <h2 class="sec-h">🎮 ${T('island.games')}</h2>
     <div class="game-grid">${is.games.map(gid => { const g = gameById(gid), rec = BI.save.games[gid], ready = PLAYABLE(gid);
       return `<article class="card game-card${ready && open ? '' : ' soon'}">

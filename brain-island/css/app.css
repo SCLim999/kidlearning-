@@ -313,3 +313,6 @@ ul.plain{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;g
 .hb-v{min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
 .chart .ch-t{font-size:14px}
 .momo-note{background:var(--soft);border-radius:var(--r-m);padding:8px 14px;margin:0}
+.hunt-btn{align-self:flex-start;flex-direction:column;gap:2px}.hunt-btn small{font:700 var(--fs-xs) var(--body)}
+.explore-page{gap:var(--s3)}.ex-head{display:flex;flex-direction:column;gap:4px}
+.i3d .objs{font-size:44px}.i3d .seq span{min-width:44px;height:44px;font-size:22px}

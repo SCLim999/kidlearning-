@@ -16,5 +16,5 @@ insert into public.bi_game_levels (game_id, level) select g.id, l from public.bi
 
 insert into public.bi_achievements (id, icon) values
   ('firstStep', '👣'), ('star10', '⭐'), ('star50', '🌟'), ('logicOpen', '🦉'), ('allIslands', '🗺️'), ('perfect', '💯'),
-  ('allSix', '🎮'), ('hardOne', '🏔️'), ('trophy', '🏆'), ('gold', '🥇'), ('stylish', '🎩'), ('builder', '🏝️'), ('level5', '🚀')
+  ('allSix', '🎮'), ('hardOne', '🏔️'), ('trophy', '🏆'), ('gold', '🥇'), ('stylish', '🎩'), ('builder', '🏝️'), ('level5', '🚀'), ('treasure', '🗝️')
 on conflict (id) do update set icon = excluded.icon;
