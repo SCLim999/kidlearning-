@@ -46,8 +46,9 @@ function islandSvg(is, x, y, opts) {
     <g class="i-decor">${decorSvg(is.decor, x, y - 6, col)}</g>
     <g class="i-guide"><circle cx="${x + 92}" cy="${y - 52}" r="24" fill="var(--card)" stroke="${col}" stroke-width="4"/><text x="${x + 92}" y="${y - 43}" text-anchor="middle" font-size="26">${is.guide}</text></g>
     <g class="i-sign"><rect x="${x - 92}" y="${y + 44}" width="184" height="50" rx="14" fill="var(--card)" stroke="${col}" stroke-width="4"/>
-      <text x="${x}" y="${y + 68}" text-anchor="middle" class="i-name"${fitText(is.icon + ' ' + t('island.' + is.id + '.name'), 21, 168)}>${is.icon} ${esc(t('island.' + is.id + '.name'))}</text>
+      <text x="${x}" y="${y + 68}" text-anchor="middle" class="i-name"${fitText(is.icon + ' ' + t('island.' + is.id + '.name'), 21, 168)}>${is.icon} ${esc(t('island.' + is.id + '.name'))}</text>${opts.trophy ? `<text x="${x + 100}" y="${y + 76}" font-size="26" aria-hidden="true">${TROPHY[opts.trophy].e}</text>` : ''}
       ${open ? `<text x="${x}" y="${y + 87}" text-anchor="middle" class="i-prog">⭐ ${st} / ${mx}</text>` : ''}</g>
+    ${opts.fresh ? `<g class="i-new"><rect x="${x - 46}" y="${y - 118}" width="92" height="34" rx="17"/><text x="${x}" y="${y - 94}" text-anchor="middle">${esc(t('map.new'))}</text></g>` : ''}
     ${open ? '' : `<g class="i-lock"><circle cx="${x}" cy="${y - 24}" r="30" fill="var(--card)" stroke="var(--lock)" stroke-width="4"/><text x="${x}" y="${y - 14}" text-anchor="middle" font-size="28">🔒</text>
       <text x="${x}" y="${y + 86}" text-anchor="middle" class="i-need">${esc(t('map.needStars', { n: is.unlock }))}</text></g>`}
   </g>`;

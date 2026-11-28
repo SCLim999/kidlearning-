@@ -141,7 +141,8 @@ button{font:inherit;color:inherit}
 /* profile */
 .danger{display:flex;flex-direction:column;gap:var(--s2);border-color:#FFB3B3}
 /* toast */
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 22px;border-radius:999px;font-weight:800;z-index:50;transition:opacity .4s}
+#toasts{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;z-index:50;pointer-events:none;width:max-content;max-width:calc(100vw - 32px)}
+.toast{text-align:center;background:var(--ink);color:var(--paper);padding:12px 22px;border-radius:999px;font-weight:800;z-index:50;transition:opacity .4s}
 .toast.out{opacity:0}
 /* the tall phone map is drawn smaller, so its name signs grow a little */
 .worldmap.tall .i-sign,.worldmap.tall .i-lock{transform:scale(1.22);transform-box:fill-box;transform-origin:50% 0}
@@ -231,3 +232,52 @@ button{font:inherit;color:inherit}
 @keyframes wobble{0%,100%{rotate:0deg}25%{rotate:-6deg}75%{rotate:6deg}}
 .cards{max-width:calc(var(--cols) * 128px);margin:0 auto;width:100%}
 @media (max-width:560px){.cards{max-width:none}}
+/* ===== Phase 3: avatar accessories, My Island, shop, trophies, badge detail, celebrations ===== */
+.avx{position:relative;display:inline-block;width:var(--sz);height:var(--sz);line-height:1;flex:none}
+.avx .ave{display:grid;place-items:center;width:100%;height:100%;font-size:calc(var(--sz) * .8)}
+.avx .acc{position:absolute;font-size:calc(var(--sz) * .42);line-height:1}
+.avx .acc-hat{top:calc(var(--sz) * -.22);left:50%;transform:translateX(-50%)}
+.avx .acc-face{top:32%;left:50%;transform:translateX(-50%);font-size:calc(var(--sz) * .36)}
+.avx .acc-hand{right:calc(var(--sz) * -.18);bottom:0}
+.me .ava{display:inline-flex}
+.big-ava{text-decoration:none}
+a.chip{text-decoration:none;color:inherit}
+.my-head,.shop-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
+.pill.gems{font-size:var(--fs-m);background:var(--is-visual-soft)}
+.my-grid{display:grid;grid-template-columns:2fr 1fr;gap:var(--s4)}
+@media (max-width:760px){.my-grid{grid-template-columns:1fr}}
+.my-isle{background:linear-gradient(var(--ocean),var(--ocean-deep));border-color:var(--ocean-deep)}
+.my-isle .note{color:#fff}
+.myisle{width:100%;height:auto;display:block;max-width:560px;margin:0 auto}
+.myisle .i-shadow{fill:var(--ocean-deep);opacity:.5}.myisle .i-side{fill:var(--sand-side)}.myisle .i-sand{fill:var(--sand)}.myisle .i-grass-side{fill:var(--grass-side)}.myisle .i-grass{fill:var(--grass)}
+.slot{cursor:pointer}.slot .pad{fill:rgba(255,255,255,.35);stroke:rgba(255,255,255,.9);stroke-width:2;stroke-dasharray:5 4}
+.slot.full .pad{fill:rgba(0,0,0,.12);stroke:none}.slot .plus{fill:#fff;font-weight:800;font-family:var(--display)}
+.slot.on .pad{fill:var(--star);stroke:#26324B;stroke-dasharray:none}.slot:focus{outline:none}.slot:focus-visible .pad{stroke:var(--gem);stroke-width:4}
+.my-me{display:flex;flex-direction:column;align-items:center;gap:var(--s2);text-align:center}.me-big{padding:28px 20px 8px}
+.picker{border:3px solid var(--star)}
+.seg .lang{padding:0 14px;min-width:0}
+.slot-h{font-size:var(--fs-m);margin:var(--s3) 0 var(--s2)}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:var(--s3)}
+.shop-grid.small{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+.item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:var(--s3) var(--s2);border-radius:var(--r-m);border:var(--edge-w) solid var(--edge);background:var(--card);box-shadow:var(--lift);cursor:pointer;color:var(--ink);font:inherit;text-align:center}
+.item:active{transform:translateY(4px);box-shadow:var(--lift-press)}
+.item .ie{font-size:40px;line-height:1.1}.item b{font-family:var(--display);font-size:var(--fs-s)}.item small{font-size:var(--fs-xs);color:var(--muted)}
+.item.own{background:var(--is-memory-soft)}.item.wearing{background:var(--star);color:#26324B}.item.wearing small{color:#26324B}
+.item[aria-disabled="true"]{opacity:.6;box-shadow:0 5px 0 var(--lock);border-color:var(--lock)}
+/* achievements */
+.trophy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--s3)}
+.trophy-card{background:var(--card);border:2px dashed var(--lock);border-radius:var(--r-l);padding:var(--s3) var(--s4);display:flex;flex-direction:column;gap:2px}
+.trophy-card.got{border:var(--edge-w) solid var(--edge);background:var(--ics);box-shadow:var(--lift)}
+.trophy-card .tr-ic{font-size:44px;line-height:1.1}.trophy-card b{font:700 var(--fs-l) var(--display)}.trophy-card small{color:var(--muted);font-size:var(--fs-xs)}.trophy-card .next{color:var(--ink)}
+button.badge{font:inherit;color:inherit;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(20,26,46,.55);display:grid;place-items:center;padding:20px;z-index:40}
+.badge-detail{max-width:360px;width:100%;text-align:center;display:flex;flex-direction:column;gap:var(--s3);align-items:center}.bd-ic{font-size:72px;line-height:1}
+.trophy-line{font-weight:800}
+/* map: newly opened island */
+.isl .i-new rect{fill:var(--brand);stroke:#26324B;stroke-width:3}.isl .i-new text{font:700 18px var(--display);fill:#26324B}
+.isl .i-new{animation:bob 1.6s ease-in-out infinite}
+/* confetti */
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 2.6s var(--dl) ease-in forwards;opacity:.9}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot));opacity:.2}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}}

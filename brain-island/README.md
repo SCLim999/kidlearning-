@@ -49,8 +49,9 @@ brain-island/
   css/app.css           components and screens
   js/core/              util.js (helpers), i18n.js (languages), store.js (save + derived values)
   js/data/islands.js    islands, games, bridges, badges (text is i18n keys only)
+  js/data/rewards.js    gem shop (accessories, decorations), island trophies
   js/views/             art.js (Ollie the owl, island drawings), common.js (top bar, language selector…),
-                        onboard.js, dashboard.js (+ badge gallery), map.js, island.js, profile.js
+                        onboard.js, dashboard.js (+ achievement gallery), map.js, island.js, profile.js, shop.js (My Island + gem shop)
   js/core/              … also sound.js (Web Audio effects + mute), numwords.js (numbers as words), progress.js (stars, XP, gems, badges)
   js/games/             shell.js (intro, practice, levels, question engine, results) + one file per game
   js/app.js             router (… #/play/<game>), (#/dashboard, #/map, #/island/<id>, #/badges, #/profile), click handler, start-up
