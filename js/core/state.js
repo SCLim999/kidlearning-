@@ -29,7 +29,7 @@ function pinOk(pin){return hashOk(ALL.pin,pin)}
 function fixKid(k){const b=blank();
   k.name=str(k.name,16);k.avatar=AVAS.includes(k.avatar)?k.avatar:'🐼';k.lang=k.lang==='ms'?'ms':'en';k.subj=['lang','math','sci','cn','world'].includes(k.subj)?k.subj:'lang';
   k.showZh=k.showZh!==false;k.autoLook=k.autoLook!==false;k.sound=k.sound!==false;k.goal=[5,10,15,20].includes(+k.goal)?+k.goal:10;k.limit=[0,15,20,30].includes(+k.limit)?+k.limit:0;
-  k.stars=Math.max(0,num(k.stars));k.bamboo=Math.max(0,num(k.bamboo));k.updatedAt=num(k.updatedAt);k.skin=str(k.skin,20);k.letterWk=DATE_RE.test(k.letterWk)?k.letterWk:'';
+  k.stars=Math.max(0,num(k.stars));k.fromBI=Math.min(k.stars,Math.max(0,num(k.fromBI)));k.bamboo=Math.max(0,num(k.bamboo));k.updatedAt=num(k.updatedAt);k.skin=str(k.skin,20);k.letterWk=DATE_RE.test(k.letterWk)?k.letterWk:'';
   k.days=cleanMap(k.days,d=>{d=obj(d);const r={};['stars','correct','wrong','mins','secs','rec','mc','sc','cc','wc','extra','say','mh'].forEach(f=>{if(d[f]!=null)r[f]=num(d[f])});r.stars=r.stars||0;r.correct=r.correct||0;r.wrong=r.wrong||0;r.mins=r.mins||0;return r},DATE_RE);
   k.words=cleanMap(k.words,cw,WKEY_RE);k.lv=cleanMap(k.lv,cw,/^[A-Za-z0-9_]{1,30}:[123]$/);['math','sci','cn','world'].forEach(f=>{k[f]=cleanMap(k[f],cw,ID_RE)});
   k.sessions=(Array.isArray(k.sessions)?k.sessions:[]).filter(x=>x&&typeof x==='object').slice(-300).map(x=>{const r={t:num(x.t),topic:str(x.topic,60),mode:str(x.mode,20),lang:str(x.lang,4),score:x.score==null?null:num(x.score),total:num(x.total)};if(x.sec!=null)r.sec=num(x.sec);return r});
@@ -52,6 +52,18 @@ function normalize(o){
   const raw=o&&typeof o==='object'?o:{};const k=fixKid(Object.assign(blank(),raw));if(!raw.bambooInit)k.bamboo=Math.max(0,num(raw.stars));return {v:2,cur:'k1',kids:{k1:k},updatedAt:k.updatedAt||0}}
 function load(){try{const r=localStorage.getItem(KEY);if(r)return normalize(JSON.parse(r))}catch(e){}return normalize(null)}
 let ALL=load();let S=ALL.kids[ALL.cur];
+/* 🧠 Brain Island (brain-island/, same site) puts the stars of every finished round into localStorage 'momo-bridge.v1'
+   {inbox:[{id,kid,stars,t}]}. Here they become that child's stars and bamboo; kid.fromBI counts them, so Brain Island's
+   "Momo bonus" (1 island star per 10 Momo stars) only uses stars earned in Momo. Items for an unknown child wait 30 days. */
+function applyBridge(){let b=null;try{b=JSON.parse(localStorage.getItem('momo-bridge.v1')||'null')}catch(e){}
+  const inbox=b&&Array.isArray(b.inbox)?b.inbox:[];if(!inbox.length)return 0;const keep=[],today=dk();let got=0;
+  for(const x of inbox){if(!x||typeof x!=='object')continue;const n=Math.min(3,Math.max(0,Math.floor(+x.stars||0)));
+    const k=typeof x.kid==='string'&&Object.prototype.hasOwnProperty.call(ALL.kids,x.kid)?ALL.kids[x.kid]:null;
+    if(!k){if(Date.now()-(+x.t||0)<30*864e5)keep.push(x);continue}if(!n)continue;
+    k.stars+=n;k.bamboo=(k.bamboo||0)+n;k.fromBI=(k.fromBI||0)+n;const d=k.days[today]||(k.days[today]={stars:0,correct:0,wrong:0,mins:0});d.stars=(d.stars||0)+n;
+    k.updatedAt=ALL.updatedAt=Date.now();if(k===S)got+=n}
+  try{localStorage.setItem('momo-bridge.v1',JSON.stringify({inbox:keep.slice(-200)}))}catch(e){}saveLocal();return got}
+let BRIDGE_GOT=applyBridge();
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(ALL))}catch(e){}}
 // an old save still holding the plain 4-digit PIN: write the hashed version back straight away
 try{if(/"pin":"\d{4}"/.test(localStorage.getItem(KEY)||''))saveLocal()}catch(e){}

@@ -12,14 +12,14 @@
 const SB_KEY='momo-sb',SNAP_KEY='momo-snaps';
 const syncReady=()=>typeof SYNC_CFG==='object'&&/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(SYNC_CFG.url||'')&&typeof SYNC_CFG.key==='string'&&SYNC_CFG.key.length>20;
 let SB=null,sbTimer=null,sbBusy=false,sbAgain=false,sbState={msg:'',at:0,err:''};
-function sbLoad(){try{const s=JSON.parse(localStorage.getItem(SB_KEY)||'null');if(s&&typeof s.rt==='string'&&typeof s.at==='string')SB=s}catch(e){}}
+function sbLoad(){try{const s=JSON.parse(localStorage.getItem(SB_KEY)||'null');SB=s&&typeof s.rt==='string'&&typeof s.at==='string'?s:null}catch(e){}}
 function sbSave(){try{SB?localStorage.setItem(SB_KEY,JSON.stringify(SB)):localStorage.removeItem(SB_KEY)}catch(e){}}
 async function sbFetch(path,opt={}){const h=Object.assign({apikey:SYNC_CFG.key,'Content-Type':'application/json'},opt.headers||{});
   if(opt.auth!==false&&SB){await sbFresh();h.Authorization='Bearer '+SB.at}
   const r=await fetch(SYNC_CFG.url+path,{method:opt.method||'GET',headers:h,body:opt.body==null?undefined:JSON.stringify(opt.body)});
   const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){}
   if(!r.ok){const m=(j&&(j.msg||j.message||j.error_description||j.error))||('HTTP '+r.status);throw new Error(String(m).slice(0,160))}return j}
-async function sbFresh(){if(!SB||Date.now()<SB.exp-60e3)return;
+async function sbFresh(){sbLoad();/* Brain Island shares this session and may have refreshed it */if(!SB||Date.now()<SB.exp-60e3)return;
   const r=await fetch(SYNC_CFG.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SYNC_CFG.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:SB.rt})});
   if(!r.ok){SB=null;sbSave();throw new Error('登入已过期，请重新登入')}sbTake(await r.json())}
 function sbTake(j){if(!j||!j.access_token)throw new Error('登入失败');SB={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(+j.expires_in||3600)*1000,email:String((j.user&&j.user.email)||(SB&&SB.email)||'').slice(0,120)};sbSave()}
@@ -40,7 +40,7 @@ function mergeRec(a,b){if(!a)return b;if(!b)return a;const r={c:mx(a.c,b.c),w:mx
   if(a.ro!=null||b.ro!=null)r.ro=mx(a.ro,b.ro);if(a.rm!=null||b.rm!=null)r.rm=mx(a.rm,b.rm);return r}
 const mergeMap=(a,b,f)=>{const o=Object.assign({},a||{});Object.entries(b||{}).forEach(([k,v])=>{o[k]=k in o?f(o[k],v):v});return o};
 function mergeKid(a,b){const newer=(b.updatedAt||0)>(a.updatedAt||0)?b:a,k=Object.assign({},newer);
-  k.stars=mx(a.stars,b.stars);k.words=mergeMap(a.words,b.words,mergeRec);k.lv=mergeMap(a.lv,b.lv,mergeRec);
+  k.stars=mx(a.stars,b.stars);k.fromBI=mx(a.fromBI,b.fromBI);k.words=mergeMap(a.words,b.words,mergeRec);k.lv=mergeMap(a.lv,b.lv,mergeRec);
   for(const s of ['math','sci','cn','world'])k[s]=mergeMap(a[s],b[s],mergeRec);
   k.days=mergeMap(a.days,b.days,(x,y)=>{const d=Object.assign({},x);Object.entries(y).forEach(([f,v])=>{d[f]=mx(d[f],v)});return d});
   const seen=new Set();k.sessions=[...(a.sessions||[]),...(b.sessions||[])].filter(r=>{const key=r.t+'|'+r.topic+'|'+r.mode;if(seen.has(key))return false;seen.add(key);return true}).sort((x,y)=>x.t-y.t).slice(-300);

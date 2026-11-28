@@ -16,5 +16,6 @@ function vProfile() {
 function profileSave() {
   const d = BI.pdraft, nick = ((document.getElementById('nick') || {}).value || '').trim();
   if (!NICK_RE.test(nick)) { d.nick = nick; d.err = t('ob.nickErr'); render(); return; }
+  if (BI.save.player && nick !== BI.save.player.nick) BI.save.nickOwn = true;
   BI.save.player = { nick, avatar: d.avatar, age: d.age }; save(); BI.pdraft = null; toast(t('profile.saved')); render();
 }

@@ -84,6 +84,7 @@ app.addEventListener('click',e=>{
     case 'mist':sTap();go({name:'mist'});break;
     case 'tutor':sTap();go({name:'tutor'});break;
     case 'worlds':sTap();go({name:'worlds'});break;
+    case 'brainisland':sTap();saveLocal();location.href='brain-island/';break;
     case 'world':sTap();if(WORLDS.some(x=>x.id===v))go({name:'world',w:v});break;
     case 'wch':sTap();view.ch=+v;render();break;
     case 'wnode':{const W=view.w,c=worldState(W).chs[view.ch!=null?view.ch:Math.max(0,worldState(W).chs.findIndex(x=>x.open&&!x.beaten))],n=c&&c.nodes[+v];if(!n)break;sTap();
@@ -183,6 +184,13 @@ document.addEventListener('keydown',e=>{
     if(q&&q.done&&e.key==='Enter'){const b=app.querySelector('[data-act="next"]');if(b){e.preventDefault();b.click()}return}}});
 
 render();
+/* stars won in Brain Island: show them now, and pick up new ones when coming back to this tab */
+function bridgeToast(n){if(n)setTimeout(()=>toast('🧠 Brain Island：⭐ +'+n+'　🎋 +'+n),500)}
+bridgeToast(BRIDGE_GOT);
+function bridgeCheck(){const n=applyBridge();if(n||ALL.kids[ALL.cur]!==S){S=ALL.kids[ALL.cur];touch();bridgeToast(n);if(!['game','duelplay'].includes(view.name))render()}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)bridgeCheck()});
+window.addEventListener('pageshow',e=>{if(e.persisted)bridgeCheck()});
+window.addEventListener('storage',e=>{if(e.key==='momo-bridge.v1'&&e.newValue&&e.newValue.length>12)bridgeCheck()});
 setTimeout(initCloud,0);
 setTimeout(initSync,0);
 /* offline: cache the app on GitHub Pages (needs https, or localhost for testing) */

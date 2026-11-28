@@ -431,5 +431,9 @@
  "adm.children": "Children",
  "adm.since": "Since",
  "hw.title": "Homework from your teacher",
- "hw.from": "From {name}"
+ "hw.from": "From {name}",
+ "momo.back": "Back to Momo",
+ "momo.bonus": "Stars (+ Momo bonus)",
+ "momo.switched": "Now playing as {nick} (same child as in Momo).",
+ "momo.linkNote": "Stars won here also feed Momo the panda, and every 10 stars from Momo help open islands here."
 }

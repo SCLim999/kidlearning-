@@ -42,10 +42,11 @@ document.addEventListener('keydown', e => {
 });
 window.addEventListener('hashchange', () => { BI.pdraft = null; BI.my = null; BI.badgeOpen = null; BI.g.msg = ''; BI.g.editAge = null; if (route().page !== 'play') BI.play = null; render(); window.scrollTo(0, 0); });
 window.addEventListener('resize', () => { if (route().page === 'map' && MAP_PORTRAIT() !== BI.lastPortrait) render(); });
-window.addEventListener('storage', e => { if (e.key === SAVE_KEY) { BI.save = loadSave(); render(); } });
+window.addEventListener('storage', e => { if (e.key === SAVE_KEY) { BI.save = loadSave(); render(); } else if (e.key === MOMO_KEY && followMomo()) { toast(t('momo.switched', { nick: BI.save.player.nick })); render(); } else if (e.key === MOMO_KEY || e.key === 'momo-sb') render(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && BI.save && followMomo()) { toast(t('momo.switched', { nick: BI.save.player.nick })); go('#/dashboard'); } });
 (async function boot() {
   try { await loadLanguages(); await loadContent(); }
   catch (e) { app.innerHTML = `<main class="page"><div class="card"><h1>Brain Island</h1><p>The language files could not be loaded (${esc(e.message)}). Open this folder through a web server, e.g. <code>python -m http.server</code>, not by double-clicking index.html.</p></div></main>`; return; }
-  BI.save = loadSave(); render();
+  BI.save = loadSave(); followMomo(); render();
   cloudStart();
 })();

@@ -30,6 +30,9 @@ function normalize(o) {
   if (Array.isArray(o.myIsland)) b.myIsland = Array.from({ length: MY_SLOTS }, (_, i) => { const id = o.myIsland[i]; return DECOR.some(d => d.id === id) && b.owned.includes(id) ? id : ''; });
   if (o.trophies && typeof o.trophies === 'object') for (const is of ISLANDS) if (own(o.trophies, is.id)) b.trophies[is.id] = Math.min(clamp(Math.floor(num(o.trophies[is.id])), 0, 3), islandTrophy(is, b));
   if (Array.isArray(o.seen)) b.seen = [...new Set(['math', 'memory', ...o.seen.filter(x => ISLANDS.some(i => i.id === x))])];
+  // bridge to Momo: which Momo child this save belongs to; nickOwn = the nickname was changed here, so Momo's name no longer overrides it
+  if (typeof o.momoKid === 'string' && /^[\w-]{1,40}$/.test(o.momoKid)) b.momoKid = o.momoKid;
+  if (o.nickOwn === true) b.nickOwn = true;
   // Phase 4: which child profile this device's explorer belongs to (set by a signed-in parent)
   if (o.link && typeof o.link === 'object' && UUID_RE.test(o.link.sid || '')) b.link = { sid: o.link.sid };
   // total stars always follow the best results (they cannot be edited up on their own)
@@ -50,4 +53,4 @@ function goalToday() { const g = BI.save.goal; return g.day === todayKey() ? g.p
 function gameStars(id) { const g = BI.save.games[id]; return g ? g.best.easy + g.best.medium + g.best.hard : 0; }
 function islandStars(is) { return is.games.reduce((a, id) => a + gameStars(id), 0); }
 function islandMax(is) { return is.games.length * 9; }
-function islandOpen(is) { return BI.save.stars >= is.unlock; }
+function islandOpen(is) { return BI.save.stars + momoBonus() >= is.unlock; }

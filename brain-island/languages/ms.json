@@ -431,5 +431,9 @@
  "adm.children": "Anak",
  "adm.since": "Sejak",
  "hw.title": "Kerja rumah daripada guru",
- "hw.from": "Daripada {name}"
+ "hw.from": "Daripada {name}",
+ "momo.back": "Kembali ke Momo",
+ "momo.bonus": "Bintang (+ bonus Momo)",
+ "momo.switched": "Kini bermain sebagai {nick} (anak yang sama seperti dalam Momo).",
+ "momo.linkNote": "Bintang yang dimenangi di sini juga menjadi buluh untuk panda Momo, dan setiap 10 bintang daripada Momo membantu membuka pulau di sini."
 }
