@@ -30,13 +30,15 @@ function normalize(o) {
   if (Array.isArray(o.myIsland)) b.myIsland = Array.from({ length: MY_SLOTS }, (_, i) => { const id = o.myIsland[i]; return DECOR.some(d => d.id === id) && b.owned.includes(id) ? id : ''; });
   if (o.trophies && typeof o.trophies === 'object') for (const is of ISLANDS) if (own(o.trophies, is.id)) b.trophies[is.id] = Math.min(clamp(Math.floor(num(o.trophies[is.id])), 0, 3), islandTrophy(is, b));
   if (Array.isArray(o.seen)) b.seen = [...new Set(['math', 'memory', ...o.seen.filter(x => ISLANDS.some(i => i.id === x))])];
+  // Phase 4: which child profile this device's explorer belongs to (set by a signed-in parent)
+  if (o.link && typeof o.link === 'object' && UUID_RE.test(o.link.sid || '')) b.link = { sid: o.link.sid };
   // total stars always follow the best results (they cannot be edited up on their own)
   b.stars = Object.values(b.games).reduce((a, x) => a + x.best.easy + x.best.medium + x.best.hard, 0);
   b.created = num(o.created, Date.now()); b.updated = num(o.updated, Date.now());
   return b;
 }
 function loadSave() { let o = null; try { o = JSON.parse(lsGet(SAVE_KEY) || 'null'); } catch (e) { o = null; } return normalize(o); }
-function save() { BI.save.updated = Date.now(); lsSet(SAVE_KEY, JSON.stringify(BI.save)); }
+function save() { BI.save.updated = Date.now(); lsSet(SAVE_KEY, JSON.stringify(BI.save)); if (BI.save.link && typeof flushSoon === 'function') flushSoon(4000); }
 /* ---- derived values ---- */
 /* level n needs 60·n·(n−1)/2 XP in total: 0, 60, 180, 360, … (each level a little longer than the last) */
 function levelOf(xp) { let n = 1; while (60 * n * (n + 1) / 2 <= xp) n++; return n; }

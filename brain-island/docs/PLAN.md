@@ -27,12 +27,12 @@ If cPanel with PHP/MySQL is preferred later, only the storage layer (`js/core/st
 
    Question banks go in `content/*.json` in three languages. Arithmetic and pattern questions are generated, with the difficulty set by the age band and level. There are no countdown timers by default.
 3. **Gamification (done).** Stars, XP and levels, gems, Brain Energy (a daily meter that never blocks play), badges and trophies, island unlocking by stars (already wired: `unlock` in `islands.js`), avatar accessories, and island decoration bought with gems. There are no paid items and no loot boxes.
-4. **Management and analytics** (Supabase):
+4. **Management and analytics (done)** (Supabase):
    - Parent sign-in by email code.
    - Child profiles linked to a parent.
    - Teacher classes and assignments.
    - An admin panel for games, questions, translations, islands and badges.
-   - Reports with Chart.js (vendored): accuracy, completion, attempts, response time, skills and trends.
+   - Reports as plain HTML/SVG charts (no library): accuracy, levels tried, attempts, response time, skills and trends.
 5. **Expansion.** The other six games, drawn guide characters, richer animation, adaptive difficulty, and question generation with review by an admin before use.
 
 ## Phase 4 data model (Postgres, row-level security on every table)

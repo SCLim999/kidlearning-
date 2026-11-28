@@ -1,5 +1,86 @@
 # Brain Island: development progress
 
+## Phase 4: Accounts, classes, reports ✅ (branch `feature/brain-island-accounts`)
+
+### Done
+
+- **Database** (`supabase/schema.sql` + `seed.sql`, set-up in `supabase/SETUP.md`).
+  - Lives in Momo's Supabase project; every table and function is prefixed `bi_`.
+  - Tables: islands, games, game levels, questions and their translations, profiles (role), students, progress, classes, class members, assignments, game sessions, game results, student progress, achievements, student rewards.
+  - Row-level security on every table.
+  - Functions:
+    - `bi_set_role` — parent or teacher only; never admin.
+    - `bi_submit_result` — server-side score check: the caller owns the child, the game is on, the numbers are possible, the time is plausible, at most 1 round every 3 s. It works out the stars itself.
+    - `bi_create_class`, which makes a 6-character code.
+    - `bi_join_class` — a parent's consent to that teacher.
+    - Admin: stats, users, set role.
+    - `bi_delete_me`.
+- **Cloud client** (`js/core/cloud.js`).
+  - Email-code or pasted-link sign-in, with the session in `bi-sb`.
+  - Finished rounds go into an offline outbox (`bi-outbox`) and are sent when online; "too fast" is retried and impossible rounds are dropped.
+  - The whole save is backed up to `bi_progress`.
+  - Games an admin switched off are paused on every device.
+  - Homework is loaded for the linked child.
+- **Grown-ups area** (🔐 in the top bar, `js/views/grownups.js`, `teach-admin.js`).
+  - **Grown-up check:** a times sum, valid for 10 minutes per browser tab.
+  - **Sign-in:** choose parent or teacher the first time.
+  - **Parent:**
+    - Link this device's explorer (with a consent tick) and unlink it.
+    - Child reports.
+    - Join a class by code, or leave it.
+    - Edit the nickname or age band, or delete the child.
+    - Continue as a child on another device.
+  - **Teacher:**
+    - Classes with a big join code.
+    - Children list with rounds, accuracy, levels tried and last played. Remove a child.
+    - Class report.
+    - Homework: game, level, optional due date and note, with ✅ done counts. Delete homework or the class.
+  - **Admin:**
+    - Totals, plus rounds per day and per game.
+    - Switch games on or off.
+    - Accounts table with role buttons.
+  - **Delete:** all my Brain Island data.
+- **Reports** (`js/views/reports.js`).
+  - Rounds, right-first-time accuracy, levels tried, seconds per question, and time played.
+  - Accuracy by game and by skill.
+  - The last 8 weeks (bars for rounds, a line for accuracy).
+  - The note that these are game indicators, not marks, IQ or a medical assessment.
+  - Plain HTML bars and an SVG line chart, with no chart library.
+- **Children on the dashboard** see the teacher's homework with a ▶ play button and ✅ when done.
+- **Text.** 433 keys in zh, en and ms.
+
+### Tested
+
+- **Database rules** on a local Postgres 16 with a stand-in `auth` schema. Checked:
+  - roles, and that nobody can make themselves an admin;
+  - parents cannot touch other children;
+  - teachers cannot add children and see only joined children;
+  - class codes;
+  - impossible, too fast and implausible scores are refused, and direct result writes are blocked;
+  - admin-only functions, and keeping at least one admin;
+  - signed-out access is refused;
+  - deleting cascades;
+  - schema and seed run twice without errors.
+- **End-to-end Playwright test.** A local stand-in for Supabase's REST and auth runs every request as that user on the same Postgres, so the real row-level security applies. Three browser contexts in three languages:
+  - A parent signs in (a wrong code is refused), links the child (blocked without consent), and plays. The results reach the server, with "too fast" retried. Then the report opens.
+  - A teacher creates a class. The parent joins with the code (a bad code is refused). The teacher sees the child and sets homework, and the child sees it on the dashboard.
+  - An admin sees the stats and pauses a game, which pauses on the child's device.
+  - Probes: a parent cannot use admin functions, self-promote or submit an impossible score; a teacher sees only the nickname, cannot read saves and cannot add children.
+  - A second device continues as the child.
+  - Deleting the child and then the account leaves nothing behind.
+  - No page errors, no horizontal scrolling and no untranslated keys.
+
+### To switch it on
+
+Run `supabase/schema.sql`, then `supabase/seed.sql`, in the Supabase SQL Editor. Then make yourself admin; see `supabase/SETUP.md`.
+
+### Next (Phase 5)
+
+- The remaining six games.
+- Drawn guide characters and richer animation.
+- Adaptive difficulty.
+- Authored questions in `bi_questions`, edited by an admin.
+
 ## Phase 3: Gamification ✅ (branch `feature/brain-island-rewards`)
 
 ### Done

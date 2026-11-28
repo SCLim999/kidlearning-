@@ -23,7 +23,7 @@ function numOpts(ans, spread, n = 4, min = 0) {
   for (let k = 1; s.size < n; k++) s.add(ans + spread + k);
   return shuffle([...s]).map(v => ({ v, label: () => esc(v.toLocaleString('en')) }));
 }
-const PLAYABLE = id => { const g = gameById(id); return !!g && g.phase <= 2 && !!GAME_IMPL[id]; };
+const PLAYABLE = id => { const g = gameById(id); return !!g && g.phase <= 2 && !!GAME_IMPL[id] && !CL.disabled.has(id); };
 
 /* ---- screens ---- */
 function vPlay(id) {
@@ -69,6 +69,7 @@ function startRound(id, lvl, demo) {
 function finishRound(st, correct, total, stars) {
   st.phase = 'done'; st.ms = Date.now() - st.t0; st.correct = correct; st.total = total;
   st.res = st.mode === 'demo' ? null : recordResult(st.id, st.lvl, { correct, total, ms: st.ms, stars });
+  if (st.res) queueResult(st.id, st.lvl, correct, total, st.ms);
   sfx('win'); render(); window.scrollTo(0, 0);
 }
 function vResult(g, is, st) {

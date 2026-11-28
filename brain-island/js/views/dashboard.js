@@ -28,6 +28,9 @@ function vDashboard() {
         <small class="note">${T('dash.energyNote')}</small>
       </section>
     </div>
+    ${CL.assignments && CL.assignments.length ? `<section class="card hw-card" aria-labelledby="hw-h"><h2 id="hw-h">📌 ${T('hw.title')}</h2><ul class="plain">${CL.assignments.slice(0, 6).map(x => { const g = gameById(x.game_id); if (!g) return '';
+      const done = BI.save.history.some(h => h.g === x.game_id && h.l === x.level && h.d >= String(x.created_at).slice(0, 10));
+      return `<li class="${done ? 'done' : ''}"><span aria-hidden="true">${done ? '✅' : g.icon}</span> <b>${T('game.' + g.id + '.name')}</b> · ${T('level.' + x.level)}${x.due_on ? ' · ' + T('tch.due', { d: esc(x.due_on) }) : ''}${x.note ? `<small>${esc(x.note)}</small>` : ''}${done ? '' : ` <a class="btn small brand" href="#/play/${g.id}">▶</a>`}</li>`; }).join('')}</ul><p class="note">${T('hw.from', { name: esc((CL.assignments[0].bi_classes || {}).name || '') })}</p></section>` : ''}
     <section aria-labelledby="isl-h"><h2 id="isl-h" class="sec-h">🏝️ ${T('dash.islands')}</h2>
       <div class="isl-grid">${ISLANDS.map(is => { const open = islandOpen(is), st = islandStars(is), mx = islandMax(is);
         return `<a class="isl-card${open ? '' : ' locked'}" href="#/island/${is.id}" style="--ic:var(--is-${is.id});--ics:var(--is-${is.id}-soft)">
