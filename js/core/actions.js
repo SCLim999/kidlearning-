@@ -1,6 +1,7 @@
 /* ---------------- actions ---------------- */
 app.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
+  if(/^art/.test(a)&&artAct(a,v))return;
   switch(a){
     case 'ava':view.ava=v;view.nm=(document.getElementById('nm')||{}).value;sTap();render();break;
     case 'start':{const n=(document.getElementById('nm').value||'').trim();if(!n){toast('先写下你的名字哦 ✏️');return}
@@ -174,7 +175,10 @@ app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nm'){app.q
   const t=e.target;if((e.key==='Enter'||e.key===' ')&&t.getAttribute&&t.getAttribute('role')==='button'&&t.dataset&&t.dataset.act&&t.tagName.toLowerCase()==='g'){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 
 /* keyboard: listened on document so it works when nothing in the app has focus */
-document.addEventListener('keydown',e=>{  if(view.name==='game'&&G&&G.mode!=='match'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(input|textarea|select|button)$/i.test(e.target.tagName||'')){
+document.addEventListener('keydown',e=>{
+  // 🧭 跟着箭头画: the arrow keys move the pencil
+  if(view.name==='art'&&view.m==='dir'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const d={ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R'}[e.key];if(d){e.preventDefault();artMove(d);return}}
+  if(view.name==='game'&&G&&G.mode!=='match'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(input|textarea|select|button)$/i.test(e.target.tagName||'')){
     const q=G.qs[G.i];if(q&&!q.done&&/^[1-9]$/.test(e.key)){const b=app.querySelector(`[data-act="ans"][data-v="${+e.key-1}"]:not([disabled])`);if(b){e.preventDefault();b.click()}return}
     if(q&&q.done&&e.key==='Enter'){const b=app.querySelector('[data-act="next"]');if(b){e.preventDefault();b.click()}return}}});
 
