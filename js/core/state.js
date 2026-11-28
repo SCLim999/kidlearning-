@@ -1,6 +1,6 @@
 /* ---------------- state ---------------- */
 const KEY='momo-learn.v1';
-function blank(){return{v:1,name:'',avatar:'🐼',lang:'en',showZh:true,sound:true,goal:10,stars:0,days:{},words:{},sessions:[],math:{},sci:{},cn:{},world:{},subj:'lang',bamboo:0,bambooInit:1,adv:{done:{}},missions:{date:'',done:[]},limit:0,custom:[],autoLook:true,mist:{w:{},m:{}},tests:[],letterWk:'',pet:{owned:[],wear:{},bg:'sky',fed:0,happy:60},skin:'toy',story:{done:{},bag:[]},lv:{},rpg:{boss:{},made:[],cdone:{}},updatedAt:0}}
+function blank(){return{v:1,name:'',avatar:'🐼',lang:'en',showZh:true,sound:true,goal:10,stars:0,days:{},words:{},sessions:[],math:{},sci:{},cn:{},world:{},subj:'lang',bamboo:0,bambooInit:1,adv:{done:{}},missions:{date:'',done:[]},limit:0,custom:[],autoLook:true,mist:{w:{},m:{}},tests:[],letterWk:'',pet:{owned:[],wear:{},bg:'sky',fed:0,happy:60},skin:'story',story:{done:{},bag:[]},lv:{},rpg:{boss:{},made:[],cdone:{}},updatedAt:0}}
 /* Saves can come from a backup file someone else made, so every field is checked and coerced here:
    numbers become numbers, ids/dates must match a pattern, text is length-limited (and still escaped when shown). */
 const num=(v,d)=>{v=+v;return Number.isFinite(v)?v:(d||0)},str=(v,n)=>typeof v==='string'?v.slice(0,n):'';

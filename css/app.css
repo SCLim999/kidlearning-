@@ -1,7 +1,7 @@
 :root{
   --bg:#DDF0FF; --dot:#C3E2FB; --surface:#FFFFFF; --ink:#2A2F6B; --muted:#6B70A8; --edge:#2A2F6B;
   --sun:#FFD23F; --pink:#FF8FB1; --mint:#6FD6A8; --sky:#5AB8FF; --line:#C9E2F7;
-  --good:#2FB36E; --bad:#FF6B6B; --soft:#F2F8FF; --custom:#FFE9A8; --s-en:#9FD3FF; --s-ms:#FFB3C7; --s-math:#FFE07A; --s-sci:#9BE3C0; --s-cn:#FFC29B; --s-world:#A8E6CF; --st-grey:#D9DCE6; --w-sea:#7FD3F7; --w-land:#9ADB7A; --w-sand:#F6E3A8; --ms-ns:#D9DCE6; --ms-learn:#FFB38A; --ms-prac:#7CC4FF; --ms-mast:#4CC98A; --hib:#E3263B; --hib-deep:#9E1028; --hib-vein:#B5122E; --stamen:#FFD23F;
+  --good:#2FB36E; --bad:#FF6B6B; --soft:#F2F8FF; --custom:#FFE9A8; --s-en:#9FD3FF; --s-ms:#FFB3C7; --s-math:#FFE07A; --s-sci:#9BE3C0; --s-cn:#FFC29B; --s-world:#A8E6CF; --st-grey:#D9DCE6; --w-sea:#7FD3F7; --w-land:#9ADB7A; --w-sand:#F6E3A8; --w-side:#D9BE7E; --w-landside:#78BE5E; --w-path:#F4DDA6; --ms-ns:#D9DCE6; --ms-learn:#FFB38A; --ms-prac:#7CC4FF; --ms-mast:#4CC98A; --hib:#E3263B; --hib-deep:#9E1028; --hib-vein:#B5122E; --stamen:#FFD23F;
   /* skin shape tokens: border width, button/panel radius, shadows, press motion, page paper, font */
   --bw:3px; --rb:18px; --rp:28px; --shb:0 5px 0 var(--edge); --shpress:0 1px 0 var(--edge); --press:translateY(4px); --shp:none;
   --paper:radial-gradient(var(--dot) 2px, transparent 2.5px) 0 0/28px 28px, var(--bg);
@@ -14,12 +14,12 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#1B1F45; --dot:#252A5A; --surface:#272C5E; --ink:#F3F4FF; --muted:#AEB3E8; --edge:#8C92E8;
-    --line:#3A407A; --soft:#22275A; --st-grey:#3A3F6A; --w-sea:#2F6F9A; --w-land:#4E8F45; --w-sand:#B9A56A; --ms-ns:#3A3F6A; --ms-learn:#B8683D; --ms-prac:#2F78B8; --ms-mast:#238A57; color-scheme:dark;
+    --line:#3A407A; --soft:#22275A; --st-grey:#3A3F6A; --w-sea:#2F6F9A; --w-land:#4E8F45; --w-sand:#B9A56A; --w-side:#8C7A48; --w-landside:#3B7236; --w-path:#9C8752; --ms-ns:#3A3F6A; --ms-learn:#B8683D; --ms-prac:#2F78B8; --ms-mast:#238A57; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#1B1F45; --dot:#252A5A; --surface:#272C5E; --ink:#F3F4FF; --muted:#AEB3E8; --edge:#8C92E8;
-  --line:#3A407A; --soft:#22275A; --st-grey:#3A3F6A; --w-sea:#2F6F9A; --w-land:#4E8F45; --w-sand:#B9A56A; --ms-ns:#3A3F6A; --ms-learn:#B8683D; --ms-prac:#2F78B8; --ms-mast:#238A57; color-scheme:dark;
+  --line:#3A407A; --soft:#22275A; --st-grey:#3A3F6A; --w-sea:#2F6F9A; --w-land:#4E8F45; --w-sand:#B9A56A; --w-side:#8C7A48; --w-landside:#3B7236; --w-path:#9C8752; --ms-ns:#3A3F6A; --ms-learn:#B8683D; --ms-prac:#2F78B8; --ms-mast:#238A57; color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
@@ -501,3 +501,25 @@ h2{font-size:26px;margin-bottom:12px}
   .fb.try,.rnext{border-color:color-mix(in srgb,var(--sun) 70%,var(--edge))}
 }
 .fb .ft,.fb.try .tm,.rnext{color:var(--ink)}
+/* adventure map, soft 2.5D: island top over a darker side band, sea shadow, wooden path, clay stops with stars, treasure chest */
+.wmap .ishadow{fill:#1E5A7A;opacity:.18}.wmap .side{fill:var(--w-side)}.wmap .landside{fill:var(--w-landside)}
+.wmap .route-b{fill:none;stroke:var(--w-path);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.wmap .route{stroke:#2A2F6B;stroke-width:2.5;stroke-dasharray:2 10;opacity:.5}
+.wmap .mnode .nsh{fill:#2A2F6B;opacity:.18}.wmap .mnode .nr{fill:#2A2F6B;opacity:.35}.wmap .mnode .nhl{fill:#fff;opacity:.55;pointer-events:none}
+.wmap .wstar{fill:var(--w-sand);stroke:#2A2F6B;stroke-width:5;stroke-linejoin:round}.wmap .wstar.on{fill:#FFD23F}
+.wmap .chest .box{fill:#C9874A;stroke:#2A2F6B;stroke-width:2}.wmap .chest .lid{fill:#E0A464;stroke:#2A2F6B;stroke-width:2}.wmap .chest .lock{fill:#FFD23F;stroke:#2A2F6B;stroke-width:1.5}
+.wmap .mnode:hover .nb,.wmap .mnode:hover .nhl{transform:translateY(-2px)}
+@media (prefers-reduced-motion: reduce){.wmap .mnode:hover .nb,.wmap .mnode:hover .nhl{transform:none}}
+/* Momo moves a little with each mood (on the inner drawing, so it never fights .bob/.dance on the wrapper) */
+.momo.mo-happy>svg{animation:moBob 2.6s ease-in-out infinite}
+.momo.mo-think>svg{animation:moTilt 3.2s ease-in-out infinite;transform-origin:50% 90%}
+.momo.mo-teach>svg{animation:moNod 2.2s ease-in-out infinite;transform-origin:50% 90%}
+.momo.mo-cheer>svg{animation:moBob 1.6s ease-in-out infinite}
+.momo.mo-party>svg{animation:moHop 1s ease-in-out infinite}
+.momo.mo-rest>svg{animation:moBreathe 4s ease-in-out infinite}
+@keyframes moBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4%)}}
+@keyframes moTilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes moNod{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}60%{transform:rotate(2deg)}}
+@keyframes moHop{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-9%) scale(1.04)}70%{transform:translateY(0) scale(.98,1.02)}}
+@keyframes moBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@media (prefers-reduced-motion: reduce){.momo[class*="mo-"]>svg{animation:none}}
