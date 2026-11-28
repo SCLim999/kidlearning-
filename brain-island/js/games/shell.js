@@ -11,6 +11,7 @@ async function loadContent() {
 }
 const ITEMS = () => CONTENT.items.items;
 const itemName = (it, plural) => esc(I18N.lang === 'zh' ? it.zh : I18N.lang === 'ms' ? it.ms : plural ? it.enp : it.en);
+const itemMeasure = it => esc(I18N.lang === 'zh' ? it.zhm : I18N.lang === 'ms' ? it.msm : '');
 const ageIx = () => AGES.indexOf(BI.save.player.age);
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];

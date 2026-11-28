@@ -229,3 +229,5 @@ button{font:inherit;color:inherit}
 .plank.tried{opacity:.45;cursor:not-allowed}.plank.wob{animation:wobble .5s}
 .brow.now .plank:not(.tried){outline:3px solid #fff;outline-offset:2px}
 @keyframes wobble{0%,100%{rotate:0deg}25%{rotate:-6deg}75%{rotate:6deg}}
+.cards{max-width:calc(var(--cols) * 128px);margin:0 auto;width:100%}
+@media (max-width:560px){.cards{max-width:none}}

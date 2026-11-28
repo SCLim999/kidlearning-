@@ -13,8 +13,8 @@ GAME_IMPL.numberQuest = {
 const NQ = {
   count(max) {
     const it = pick(ITEMS()), k = rnd(3, Math.min(max, 15));
-    return { ask: () => T('nq.count', { item: itemName(it, true) }), body: () => `<div class="objs" aria-label="${esc(k)}">${Array.from({ length: k }, () => `<span>${it.e}</span>`).join('')}</div>`,
-      opts: numOpts(k, 2, 4, 1), ans: k, hint: () => T('nq.countHint'), explain: () => T('nq.countEx', { n: k, item: itemName(it, k !== 1) }) };
+    return { ask: () => T('nq.count', { item: itemName(it, true), m: itemMeasure(it) }), body: () => `<div class="objs" aria-label="${esc(k)}">${Array.from({ length: k }, () => `<span>${it.e}</span>`).join('')}</div>`,
+      opts: numOpts(k, 2, 4, 1), ans: k, hint: () => T('nq.countHint'), explain: () => T('nq.countEx', { n: k, item: itemName(it, k !== 1), m: itemMeasure(it) }) };
   },
   read(max) {
     const k = rnd(Math.min(11, max), max);
