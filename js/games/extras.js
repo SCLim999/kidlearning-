@@ -12,7 +12,7 @@ function pet(){return S.pet||(S.pet={owned:[],wear:{},bg:'sky',fed:0,happy:60})}
 function happyNow(){const p=pet();const days=p.fed?(Date.now()-p.fed)/86400000:0;return Math.max(0,Math.min(100,Math.round(p.happy-days*25)))}
 function pandaDressed(size,mood,cls){const w=pet().wear||{};const it=id=>{const x=SHOP.find(s=>s.id===id);return x?x.e:''};
   const m=mood||(happyNow()<35?'oops':'happy');
-  return `<span class="momo ${cls||''}" style="width:${size}px;height:${size}px;font-size:${size}px">${panda(size,m)}${w.hat?`<span class="acc a-hat">${it(w.hat)}</span>`:''}${w.ear?`<span class="acc a-ear">${it(w.ear)}</span>`:''}${w.face?`<span class="acc a-face">${it(w.face)}</span>`:''}${w.hand?`<span class="acc a-hand">${it(w.hand)}</span>`:''}</span>`}
+  return `<span class="momo mo-${m} ${cls||''}" style="width:${size}px;height:${size}px;font-size:${size}px">${panda(size,m)}${w.hat?`<span class="acc a-hat">${it(w.hat)}</span>`:''}${w.ear?`<span class="acc a-ear">${it(w.ear)}</span>`:''}${w.face?`<span class="acc a-face">${it(w.face)}</span>`:''}${w.hand?`<span class="acc a-hand">${it(w.hand)}</span>`:''}</span>`}
 function vPet(){const p=pet(),h=happyNow(),bg=BGS[p.bg]||BGS.sky;
   const mood=h>=70?['Momo 好开心！谢谢你～','I’m so happy!']:h>=35?['Momo 有点饿了，喂我吃竹子好吗？','A little hungry…']:['Momo 肚子好饿……快去学习赚竹子吧 😢','So hungry…'];
   const slots=[['hat','🎩 帽子'],['ear','🎀 耳朵'],['face','👓 眼镜'],['hand','🎈 手上'],['bg','🏠 房间']];

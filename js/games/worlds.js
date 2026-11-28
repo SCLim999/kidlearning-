@@ -29,6 +29,9 @@ function worldState(w){const K=knowledge(S),kp=n=>(K[n.type==='w'?n.lang:w].kps.
 const ROUTE=[[105,285],[172,306],[242,290],[292,245],[236,205],[160,200],[108,152],[164,108],[244,104]],BOSSAT=[330,58];
 function islandPath(seed){const pts=[];for(let i=0;i<28;i++){const a=i/28*Math.PI*2,r=1+0.09*Math.sin(3*a+seed)+0.06*Math.sin(5*a+seed*2.3)+0.04*Math.sin(7*a+seed*0.7);pts.push([200+168*r*Math.cos(a),205+150*r*Math.sin(a)])}
   let d='';pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length],m=[(p[0]+q[0])/2,(p[1]+q[1])/2];d+=(i?'':'M'+((pts[27][0]+p[0])/2).toFixed(1)+' '+((pts[27][1]+p[1])/2).toFixed(1))+'Q'+p[0].toFixed(1)+' '+p[1].toFixed(1)+' '+m[0].toFixed(1)+' '+m[1].toFixed(1)});return d+'Z'}
+const NSTARS={ns:0,learn:1,prac:2,mast:3};
+/* three small stars under a map stop: how far along it is (same four states as NSTATE) */
+function mapStars(x,y,n){return [0,1,2].map(i=>`<path transform="translate(${x-15+i*10-4.5},${y-4.5}) scale(.18)" d="M25 4l6.5 13.3 14.6 2.1-10.6 10.3 2.5 14.6L25 37.4 12 44.3l2.5-14.6L3.9 19.4l14.6-2.1z" class="wstar${i<n?' on':''}"/>`).join('')}
 const NSTATE={ns:['○','未开始'],learn:['●','学习中'],prac:['★','练习中'],mast:['✓','已掌握']};
 function vWorlds(){
   return bar('home')+`<div class="panel row" style="background:var(--w-sea);color:#2A2F6B"><span style="font-size:60px">🗺️</span><div style="flex:1;min-width:200px"><h1 style="font-size:32px">学习世界</h1><div style="font-weight:700">每个科目是一个世界。走完一个章节的每一站，就可以挑战知识魔王！</div></div><button class="btn" data-act="home">⬅ 回家</button></div>
@@ -42,18 +45,21 @@ function vWorld(){const W=WORLDS.find(x=>x.id===view.w)||WORLDS[0],st=worldState
   const path='M'+[...pts,BOSSAT].map(p=>p.join(' ')).join('L');
   const D=[[58,214],[338,168],[196,252],[286,330],[118,345],[330,300]],SEA=[[34,48],[372,372],[30,372]];
   const node=(n,i)=>{const [x,y]=pts[i],s=NSTATE[n.st];return `<g class="mnode st-${n.st}" role="button" tabindex="0" data-act="wnode" data-v="${i}" aria-label="第 ${i+1} 站：${esc(n.name)}，${s[1]}">
-      <circle cx="${x}" cy="${y}" r="19" class="nb"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18">${esc(n.e)}</text>
+      <ellipse cx="${x}" cy="${y+9}" rx="20" ry="9" class="nsh"/><circle cx="${x}" cy="${y+4}" r="19" class="nr"/><circle cx="${x}" cy="${y}" r="19" class="nb"/><ellipse cx="${x-7}" cy="${y-9}" rx="7" ry="3.5" class="nhl"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18">${esc(n.e)}</text>
+      ${mapStars(x,y+28,NSTARS[n.st]||0)}
       ${n.st!=='ns'?`<circle cx="${x+14}" cy="${y-14}" r="8" class="nk"/><text x="${x+14}" y="${y-10}" text-anchor="middle" font-size="10" class="nkt">${s[0]}</text>`:''}
-      <text x="${x}" y="${y+33}" text-anchor="middle" font-size="11" class="nl">${esc(n.name)}</text></g>`};
+      <text x="${x}" y="${y+46}" text-anchor="middle" font-size="11" class="nl">${esc(n.name)}</text></g>`};
   const bossOpen=c.allStarted,bx=BOSSAT[0],by=BOSSAT[1];
   const map=`<svg class="wmap" viewBox="0 0 400 400" role="group" aria-label="${esc(W.zh)} 第 ${ci+1} 章地图">
     <rect width="400" height="400" class="sea"/>${[[60,120],[300,20],[330,390],[20,260],[380,240]].map(([x,y])=>`<path d="M${x} ${y} q6 -5 12 0 t12 0" class="wave"/>`).join('')}
-    <ellipse cx="${bx}" cy="${by+10}" rx="44" ry="34" class="sand"/><ellipse cx="${bx}" cy="${by+8}" rx="38" ry="28" class="land"/>
-    <path d="${islandPath(seed)}" class="sand" transform="translate(200 205) scale(1.05) translate(-200 -205)"/><path d="${islandPath(seed)}" class="land"/>
+    <ellipse cx="${bx+5}" cy="${by+30}" rx="48" ry="30" class="ishadow"/><ellipse cx="${bx}" cy="${by+22}" rx="44" ry="32" class="side"/><ellipse cx="${bx}" cy="${by+10}" rx="44" ry="34" class="sand"/><ellipse cx="${bx}" cy="${by+12}" rx="38" ry="28" class="landside"/><ellipse cx="${bx}" cy="${by+8}" rx="38" ry="28" class="land"/>
+    <path d="${islandPath(seed)}" class="ishadow" transform="translate(8 26)"/><path d="${islandPath(seed)}" class="side" transform="translate(0 14) translate(200 205) scale(1.05) translate(-200 -205)"/>
+    <path d="${islandPath(seed)}" class="sand" transform="translate(200 205) scale(1.05) translate(-200 -205)"/><path d="${islandPath(seed)}" class="landside" transform="translate(0 6)"/><path d="${islandPath(seed)}" class="land"/>
     ${D.map(([x,y],k)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="26" aria-hidden="true">${W.decor[k%W.decor.length]}</text>`).join('')}
     ${SEA.map(([x,y],k)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="24" aria-hidden="true">${W.sea[k%W.sea.length]}</text>`).join('')}
     <text x="368" y="36" font-size="20" aria-hidden="true">🧭</text>
-    <path d="${path}" class="route"/>
+    <path d="${path}" class="route-b"/><path d="${path}" class="route"/>
+    <g class="chest ${c.beaten?'open':''}" aria-hidden="true" transform="translate(372 104)">${c.beaten?'<text x="0" y="-22" text-anchor="middle" font-size="16">⭐</text><path d="M-15 -4 L-13 -18 L13 -18 L15 -4 Z" class="lid"/>':'<path d="M-15 -4 Q0 -20 15 -4 Z" class="lid"/>'}<rect x="-15" y="-5" width="30" height="20" rx="4" class="box"/><rect x="-4" y="-1" width="8" height="8" rx="2" class="lock"/></g>
     ${c.nodes.map(node).join('')}
     <g class="mnode boss ${c.beaten?'beaten':bossOpen?'open':'locked'}" role="button" tabindex="0" data-act="wboss" aria-label="知识魔王：${esc(W.bossZh)}，${c.beaten?'已经打败':bossOpen?'可以挑战':'每一站都开始以后才能挑战'}">
       <circle cx="${bx}" cy="${by}" r="25" class="nb"/><text x="${bx}" y="${by+9}" text-anchor="middle" font-size="26">${c.beaten?'👑':bossOpen?W.boss:'🔒'}</text>
