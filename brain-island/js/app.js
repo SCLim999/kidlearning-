@@ -2,14 +2,15 @@
 const app = document.getElementById('app');
 function route() { const h = (location.hash || '').replace(/^#\/?/, ''); const [page, arg] = h.split('/'); return { page: page || 'dashboard', arg }; }
 function render() {
-  if (!I18N.ready) return;
+  if (!I18N.ready || !BI.save) return;
   if (!BI.save.player) { app.innerHTML = vOnboard(); return; }
   const r = route(); BI.lastPortrait = MAP_PORTRAIT();
-  app.innerHTML = r.page === 'map' ? vMap() : r.page === 'island' ? vIsland(r.arg) : r.page === 'badges' ? vBadges() : r.page === 'profile' ? vProfile() : vDashboard();
+  app.innerHTML = r.page === 'play' ? vPlay(r.arg) : r.page === 'map' ? vMap() : r.page === 'island' ? vIsland(r.arg) : r.page === 'badges' ? vBadges() : r.page === 'profile' ? vProfile() : vDashboard();
 }
 function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
 app.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return; const a = b.dataset.act, v = b.dataset.v;
+  if (playAct(a, v)) return;
   switch (a) {
     case 'lang': setLang(v); render(); break;
     case 'obava': if (AVATARS.includes(v)) { keepNick(); BI.draft.avatar = v; render(); } break;
@@ -30,11 +31,16 @@ app.addEventListener('keydown', e => {
   if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
   if (e.key === 'Enter' && e.target.id === 'nick' && !BI.save.player) obStart();
 });
-window.addEventListener('hashchange', () => { BI.pdraft = null; render(); window.scrollTo(0, 0); });
+/* in a question game, keys 1–4 pick an answer (not while typing or with a button focused) */
+document.addEventListener('keydown', e => {
+  const st = BI.play; if (!st || st.phase !== 'play' || route().page !== 'play' || e.ctrlKey || e.metaKey || e.altKey || /^(input|textarea|select|button)$/i.test(e.target.tagName || '')) return;
+  if (/^[1-9]$/.test(e.key)) { const b = app.querySelector(`[data-act="ans"][data-v="${+e.key - 1}"]:not([disabled])`); if (b) { e.preventDefault(); b.click(); } }
+});
+window.addEventListener('hashchange', () => { BI.pdraft = null; if (route().page !== 'play') BI.play = null; render(); window.scrollTo(0, 0); });
 window.addEventListener('resize', () => { if (route().page === 'map' && MAP_PORTRAIT() !== BI.lastPortrait) render(); });
 window.addEventListener('storage', e => { if (e.key === SAVE_KEY) { BI.save = loadSave(); render(); } });
 (async function boot() {
-  try { await loadLanguages(); }
+  try { await loadLanguages(); await loadContent(); }
   catch (e) { app.innerHTML = `<main class="page"><div class="card"><h1>Brain Island</h1><p>The language files could not be loaded (${esc(e.message)}). Open this folder through a web server, e.g. <code>python -m http.server</code>, not by double-clicking index.html.</p></div></main>`; return; }
   BI.save = loadSave(); render();
 })();
