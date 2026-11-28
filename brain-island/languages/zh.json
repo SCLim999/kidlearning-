@@ -431,5 +431,9 @@
  "adm.children": "孩子",
  "adm.since": "加入日期",
  "hw.title": "老师布置的任务",
- "hw.from": "来自 {name}"
+ "hw.from": "来自 {name}",
+ "momo.back": "回 Momo",
+ "momo.bonus": "星星（+ Momo 加成）",
+ "momo.switched": "现在是 {nick} 在玩（和 Momo 同一个孩子）。",
+ "momo.linkNote": "在这里赢的星星也会变成 Momo 熊猫的竹子；Momo 里每 10 颗星星，也能帮这里开岛。"
 }

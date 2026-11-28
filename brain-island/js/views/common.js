@@ -10,7 +10,7 @@ function topBar(active) {
   return `<header class="top">
     <a class="logo" href="#/dashboard" aria-label="${T('app.name')}">${ollie(44)}<span>${T('app.name')}</span></a>
     <nav class="tabs" aria-label="${T('nav.label')}">${tabs.map(([id, e, k]) => `<a class="tab${active === id ? ' on' : ''}" href="#/${id}" ${active === id ? 'aria-current="page"' : ''}><span aria-hidden="true">${e}</span><b>${T(k)}</b></a>`).join('')}</nav>
-    <div class="top-r">${langSelect()}${cloudOn() ? `<a class="grown" href="#/account" aria-label="${T('nav.grownups')}" title="${T('nav.grownups')}">🔐</a>` : ''}<a class="me" href="#/profile" aria-label="${T('nav.profile')}"><span class="ava">${avatarHtml(30)}</span><b>${esc(p.nick)}</b></a></div>
+    <div class="top-r">${momoAll() ? `<a class="grown momo-link" href="../index.html" aria-label="${T('momo.back')}" title="${T('momo.back')}">🐼</a>` : ''}${langSelect()}${cloudOn() ? `<a class="grown" href="#/account" aria-label="${T('nav.grownups')}" title="${T('nav.grownups')}">🔐</a>` : ''}<a class="me" href="#/profile" aria-label="${T('nav.profile')}"><span class="ava">${avatarHtml(30)}</span><b>${esc(p.nick)}</b></a></div>
   </header>`;
 }
 function statChip(icon, val, label, cls) { return `<div class="chip ${cls || ''}"><span class="ci" aria-hidden="true">${icon}</span><b>${esc(val)}</b><small>${esc(label)}</small></div>`; }

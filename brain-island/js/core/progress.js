@@ -25,6 +25,7 @@ function recordResult(id, lvl, r) {
   for (const is of ISLANDS) { const tr = islandTrophy(is, s), had = s.trophies[is.id] || 0; if (tr > had) { for (let k = had + 1; k <= tr; k++) s.gems += TROPHY[k].gems; s.trophies[is.id] = tr; newTrophies.push({ id: is.id, t: tr }); } }
   checkBadges();
   save();
+  sendToMomo(stars);
   return { stars, best: Math.max(before, stars), newBest: stars > before, xp, gems: s.gems - gemsBefore, starGain: s.stars - beforeTotal,
     newIslands: ISLANDS.filter(i => islandOpen(i) && !openBefore.includes(i.id)).map(i => i.id), newBadges: s.badges.filter(b => !badgesBefore.includes(b)), newTrophies,
     levelUp: levelOf(s.xp) > levelOf(s.xp - xp) ? levelOf(s.xp) : 0 };

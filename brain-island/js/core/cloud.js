@@ -1,5 +1,5 @@
 /* Cloud: Supabase over plain fetch (no library). Same project as Momo, tables bi_* (supabase/schema.sql).
-   · Grown-ups sign in with an email code (or a pasted sign-in link). The session is kept in localStorage 'bi-sb'.
+   · Grown-ups sign in with an email code (or a pasted sign-in link). The session is kept in localStorage 'momo-sb', shared with Momo (one sign-in for both).
    · A child has no login: a parent links the explorer on this device to a child profile (save.link.sid). From then on
      every finished round goes into the outbox (localStorage 'bi-outbox') and is sent to bi_submit_result() — at once when
      online, later when not. The whole save is also kept in bi_progress so the child can continue on another device.
@@ -8,11 +8,13 @@ const CLOUD = { url: 'https://zfqswquszixbwjhtwbin.supabase.co', key: 'sb_publis
 const CL = { sb: null, profile: undefined, err: '', disabled: new Set(), assignments: null };
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const cloudOn = () => /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(CLOUD.url) && CLOUD.key.length > 20;
-function sbLoad() { try { const o = JSON.parse(lsGet('bi-sb') || 'null'); CL.sb = o && typeof o.at === 'string' && typeof o.rt === 'string' ? { at: o.at, rt: o.rt, exp: num(o.exp), email: String(o.email || '').slice(0, 120) } : null; } catch (e) { CL.sb = null; } }
-function sbSave() { CL.sb ? lsSet('bi-sb', JSON.stringify(CL.sb)) : (() => { try { localStorage.removeItem('bi-sb'); } catch (e) {} })(); }
+const SB_KEY = 'momo-sb'; // shared with Momo: one sign-in for both apps
+function sbLoad() { try { if (lsGet('bi-sb')) { if (!lsGet(SB_KEY)) lsSet(SB_KEY, lsGet('bi-sb')); try { localStorage.removeItem('bi-sb'); } catch (e) {} } const o = JSON.parse(lsGet(SB_KEY) || 'null'); CL.sb = o && typeof o.at === 'string' && typeof o.rt === 'string' ? { at: o.at, rt: o.rt, exp: num(o.exp), email: String(o.email || '').slice(0, 120) } : null; } catch (e) { CL.sb = null; } }
+function sbSave() { try { localStorage.removeItem('bi-sb'); } catch (e) {} CL.sb ? lsSet(SB_KEY, JSON.stringify(CL.sb)) : (() => { try { localStorage.removeItem(SB_KEY); } catch (e) {} })(); }
 function sbUid() { try { const p = JSON.parse(atob(CL.sb.at.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); return UUID_RE.test(p.sub) ? p.sub : null; } catch (e) { return null; } }
 function sbTake(j) { if (!j || !j.access_token) throw new Error('sign-in failed'); CL.sb = { at: j.access_token, rt: j.refresh_token, exp: Date.now() + (num(j.expires_in, 3600)) * 1000, email: String((j.user && j.user.email) || (CL.sb && CL.sb.email) || '').slice(0, 120) }; sbSave(); }
 async function sbFresh() {
+  sbLoad(); // Momo may have refreshed (and rotated) the shared session meanwhile
   if (!CL.sb || Date.now() < CL.sb.exp - 60e3) return;
   const r = await fetch(CLOUD.url + '/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: { apikey: CLOUD.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: CL.sb.rt }) });
   if (!r.ok) { CL.sb = null; CL.profile = undefined; sbSave(); throw new Error(t('cloud.expired')); } sbTake(await r.json());

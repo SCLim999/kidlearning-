@@ -12,10 +12,11 @@ function vDashboard() {
         <div class="xp"><span>${T('dash.xp')}</span>${bar(100 * (s.xp - span.lo) / (span.hi - span.lo), 'xpbar', t('dash.xpLabel', { a: s.xp - span.lo, b: span.hi - span.lo }))}<small>${T('dash.toNext', { n: span.hi - s.xp })}</small></div></div>
     </section>
     <section class="chips" aria-label="${T('dash.rewards')}">
-      ${statChip('⭐', s.stars, t('rew.stars'), 'c-star')}<a class="chip c-gem" href="#/myisland"><span class="ci" aria-hidden="true">💎</span><b>${s.gems}</b><small>${T('dash.spend')}</small></a>
+      ${statChip('⭐', s.stars + (momoBonus() ? ' + ' + momoBonus() : ''), momoBonus() ? t('momo.bonus') : t('rew.stars'), 'c-star')}<a class="chip c-gem" href="#/myisland"><span class="ci" aria-hidden="true">💎</span><b>${s.gems}</b><small>${T('dash.spend')}</small></a>
       <div class="chip c-energy"><span class="ci" aria-hidden="true">⚡</span><b>${en}</b><small>${T('rew.energy')}</small>${bar(en, 'enbar', t('rew.energy'))}</div>
       ${statChip('🏅', earned + ' / ' + BADGES.length, t('rew.badges'), 'c-badge')}
     </section>
+    ${s.momoKid ? `<p class="note momo-note">🐼 ${T('momo.linkNote')}</p>` : ''}
     <div class="dash-grid">
       <section class="card go-card" style="--ic:var(--is-${nx.id});--ics:var(--is-${nx.id}-soft)">
         ${speech(T('dash.goSay', { island: esc(t('island.' + nx.id + '.name')), guide: nx.guide }), ollie(70))}

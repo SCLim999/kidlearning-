@@ -1,5 +1,33 @@
 # Brain Island: development progress
 
+## Momo ↔ Brain Island bridge ✅ (branch `feature/momo-brain-bridge`)
+
+The contract between the two apps is described in `js/core/momo.js` and in Momo's `CLAUDE.md`.
+
+- **Back and forth.**
+  - Momo's 「更多好玩的」 has a 🧠 Brain Island card.
+  - Brain Island's top bar has a 🐼 button back to Momo.
+  - Momo's parent dashboard links to the Brain Island parent page.
+- **Same child.**
+  - Brain Island follows Momo's current child: nickname, avatar, and no first-run screen.
+  - Each Momo child has its own Brain Island save: the active one is in `brain-island.v1`, the others in `brain-island.k.<id>`.
+  - Switching child in Momo switches it here on the next visit or when the tab comes back.
+  - A nickname changed in Brain Island is kept.
+- **Shared rewards.**
+  - A finished round's stars go into `momo-bridge.v1`; Momo adds them as stars and bamboo for that child and counts them in `fromBI`.
+  - Every 10 stars earned in Momo (stars − fromBI, so nothing goes round in a circle) give 1 bonus star for opening islands here.
+- **One login.** Both apps keep the grown-up's session in `momo-sb`; an old `bi-sb` session is moved over. Each app reloads the key before refreshing, because the refresh token rotates.
+
+**Tested** by serving the whole site in one browser:
+- Momo's child becomes the explorer; the bonus shows.
+- A 3-star round reaches Momo as ⭐ +3 and 🎋 +3, with a toast.
+- Switching children works both ways.
+- A nickname changed here stays.
+- Signing in or out on one side applies to both; the old key is migrated.
+- Forged or broken inbox items are ignored.
+
+Momo's sync, tutor and learning-world tests and Brain Island's Phase 3 test still pass.
+
 ## Phase 4: Accounts, classes, reports ✅ (branch `feature/brain-island-accounts`)
 
 ### Done

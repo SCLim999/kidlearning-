@@ -312,3 +312,4 @@ ul.plain{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;g
 .hb-l{font-weight:700;overflow-wrap:anywhere;line-height:1.2}.hb-track{height:18px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}.hb-track i{display:block;height:100%;border-radius:99px}
 .hb-v{min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
 .chart .ch-t{font-size:14px}
+.momo-note{background:var(--soft);border-radius:var(--r-m);padding:8px 14px;margin:0}
