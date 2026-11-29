@@ -162,7 +162,11 @@
           const a = C[e], b = C[(e + 1) % 4], lo = Math.max(nz, Z.sea - 0.25), P = fpPoly(cam, [a, b, [b[0], b[1] - (z - lo), b[2]], [a[0], a[1] - (z - lo), a[2]]]); if (P && area(P) < 0) fill(P, mix(side(t), th.sky2, fog)); }
         const P = fpPoly(cam, C); if (P) fill(P, t.k === 'sea' ? mix(th.sea, th.sky2, fog * 0.6) : mix(top(t), th.sky2, fog), t.k === 'sea' ? null : 'rgba(0,0,0,.05)');
         const ob = visibleObj(t, now);
-        if (ob && t.x + ',' + t.y !== pl) { const v = cam.cam(t.x + 0.5, t.y + 0.5, z); if (v[2] > 0.25) { const [sx, sy] = cam.proj(v), sz = cam.f / v[2] * 0.95; if (sx > -sz && sx < W + sz) drawObj(t, ob, sx, sy, sz, now); } }
+        if (ob && t.x + ',' + t.y !== pl) { const v = cam.cam(t.x + 0.5, t.y + 0.5, z); if (v[2] > 0.25) { const key = ob.t === 'chest' || ob.t === 'guide', [sx, sy0] = cam.proj(v), sz = Math.min(cam.f / v[2] * 0.95, H * (key ? 0.5 : 0.38));
+          const sy = key ? Math.min(sy0, H - sz * 0.12) : sy0; // a chest or guide one step lower than the child stays fully on screen
+          // things right beside the child (trees, the landmark) would fill the screen and look blurry: cap their size and fade them
+          const fade = key ? 1 : Math.max(0.22, Math.min(1, (v[2] - 0.6) / 1.4)) * (Math.abs(sx - W / 2) > W * 0.3 && v[2] < 1.6 ? 0.6 : 1);
+          if (sx > -sz && sx < W + sz) { ctx.save(); ctx.globalAlpha = fade; drawObj(t, ob, sx, sy, sz, now); ctx.restore(); } } }
       }
       // what is right in front, so the child knows where they are looking
       const ft = frontTile(); if (ft && ft.k !== 'sea') { const v = cam.cam(ft.x + 0.5, ft.y + 0.5, zOf(ft)); if (v[2] > 0.1) { const [sx, sy] = cam.proj(v); ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(sx, sy, cam.f / v[2] * 0.3, cam.f / v[2] * 0.08, 0, 0, Math.PI * 2); ctx.stroke(); } }
