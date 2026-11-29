@@ -87,6 +87,7 @@ app.addEventListener('click',e=>{
     case 'brainisland':sTap();saveLocal();location.href='brain-island/';break;
     case 'world':sTap();if(WORLDS.some(x=>x.id===v))go({name:'world',w:v});break;
     case 'wch':sTap();view.ch=+v;render();break;
+    case 'whunt':startHunt(view.w,+v);break;
     case 'wnode':{const W=view.w,c=worldState(W).chs[view.ch!=null?view.ch:Math.max(0,worldState(W).chs.findIndex(x=>x.open&&!x.beaten))],n=c&&c.nodes[+v];if(!n)break;sTap();
       if(n.type==='w'){S.lang=n.lang;S.subj='lang';go({name:'topic',topic:n.id})}else go({name:'mtopic',game:n.id});break}
     case 'wboss':{const W=view.w,chs=worldState(W).chs,ci=view.ch!=null?view.ch:Math.max(0,chs.findIndex(x=>x.open&&!x.beaten));if(!chs[ci].allStarted){toast('每一站都开始以后，才能挑战知识魔王 🔒');break}sTap();startKBoss(W,ci);break}

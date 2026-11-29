@@ -36,7 +36,7 @@ function fixKid(k){const b=blank();
   k.tests=(Array.isArray(k.tests)?k.tests:[]).filter(x=>x&&DATE_RE.test(x.d)).slice(-30).map(x=>({d:x.d,s:num(x.s),n:num(x.n,10)}));
   const m=obj(k.mist);k.mist={w:cleanMap(m.w,v=>num(v),WKEY_RE),m:cleanMap(m.m,v=>num(v),/^[A-Za-z0-9_]{1,30}:[123]$/)};
   k.adv={done:cleanMap(obj(k.adv).done,v=>v?true:undefined,/^\d{1,3}$/)};
-  const rp=obj(k.rpg);k.rpg={boss:cleanMap(rp.boss,v=>Math.max(0,Math.min(20,num(v))),/^(en|ms|math|sci|cn):\d{1,2}$/),cdone:cleanMap(rp.cdone,v=>v?1:undefined,/^(house|zoo|plant|kampung|card)$/),
+  const rp=obj(k.rpg);const hunt=cleanMap(rp.hunt,v=>{v=obj(v);return DATE_RE.test(v.d)?{d:v.d,f:[...new Set((Array.isArray(v.f)?v.f:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<3))]}:undefined},/^(en|ms|math|sci|cn):\d{1,2}$/);k.rpg={hunt,boss:cleanMap(rp.boss,v=>Math.max(0,Math.min(20,num(v))),/^(en|ms|math|sci|cn):\d{1,2}$/),cdone:cleanMap(rp.cdone,v=>v?1:undefined,/^(house|zoo|plant|kampung|card)$/),
     made:(Array.isArray(rp.made)?rp.made:[]).filter(x=>x&&/^(house|zoo|plant|kampung|card)$/.test(x.k)).slice(0,20).map(x=>({k:x.k,t:num(x.t),txt:str(x.txt,400),art:str(x.art,200)}))};
   const sy=obj(k.story);k.story={done:cleanMap(sy.done,v=>v?1:undefined,/^c[1-9]$/),bag:[...new Set((Array.isArray(sy.bag)?sy.bag:[]).filter(x=>typeof x==='string'&&/^[a-z]{2,12}$/.test(x)))].slice(0,30)};
   const ms=obj(k.missions);k.missions={date:DATE_RE.test(ms.date)?ms.date:'',done:(Array.isArray(ms.done)?ms.done:[]).map(Number).filter(Number.isInteger).slice(0,10)};
