@@ -40,7 +40,8 @@ const BADGES = [
   { id: 'gold', icon: '🥇', rule: s => ISLANDS.some(is => islandTrophy(is, s) === 3) },
   { id: 'stylish', icon: '🎩', rule: s => s.owned.some(id => ACCESSORIES.some(a => a.id === id)) },
   { id: 'builder', icon: '🏝️', rule: s => s.myIsland.some(Boolean) },
-  { id: 'level5', icon: '🚀', rule: s => levelOf(s.xp) >= 5 }
+  { id: 'level5', icon: '🚀', rule: s => levelOf(s.xp) >= 5 },
+  { id: 'treasure', icon: '🗝️', rule: s => Object.values(s.hunts || {}).some(h => h.f && h.f.length >= 3) }
 ];
 const islandById = id => ISLANDS.find(x => x.id === id);
 const gameById = id => GAMES.find(x => x.id === id);

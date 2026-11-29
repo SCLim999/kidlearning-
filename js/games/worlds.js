@@ -67,6 +67,7 @@ function vWorld(){const W=WORLDS.find(x=>x.id===view.w)||WORLDS[0],st=worldState
     ${next>=0?`<g class="pin" aria-hidden="true"><rect x="${pts[next][0]-24}" y="${pts[next][1]-52}" width="48" height="20" rx="10"/><text x="${pts[next][0]}" y="${pts[next][1]-38}" text-anchor="middle" font-size="12">▶ 去这里</text></g>`:''}</svg>`;
   return bar('home')+`<div class="panel row" style="background:var(--w-land);color:#2A2F6B"><span style="font-size:52px">${W.e}</span><div style="flex:1;min-width:180px"><h1 style="font-size:28px">${W.zh}</h1><div style="font-weight:700">${W.sub} · 已掌握 ${st.mast} / ${st.total} 站 · 👑 ${st.crowns}</div></div><button class="btn" data-act="worlds">⬅ 学习世界</button></div>
   <div class="ltabs">${chs.map((x,i)=>`<button class="btn ${i===ci?'sun':''}" data-act="wch" data-v="${i}" ${x.open?'':'disabled'}>${x.open?'':'🔒 '}第 ${i+1} 章 <small>${x.lbl}${x.beaten?' 👑':''}</small></button>`).join('')}</div>
+  <div class="row" style="justify-content:center;margin:0 0 12px"><button class="btn sun big" data-act="whunt" data-v="${ci}">🧭 登岛寻宝（3D） <small style="font-size:15px">今天 ${huntRec(W.id+':'+ci).f.length} / 3 个宝箱</small></button></div>
   <div class="panel" style="padding:10px">${map}
    <div class="mlegend">${Object.entries(NSTATE).map(([k,v])=>`<span><i class="lg st-${k}"></i>${v[1]}</span>`).join('')}</div>
    <p class="zh" style="margin:8px 0 0;text-align:center">${c.beaten?'这一章完成了！可以再挑战魔王，或者去下一章 🎉':bossOpen?'每一站都开始了，可以挑战「'+esc(W.bossZh)+'」！':'还有 '+c.nodes.filter(n=>n.st==='ns').length+' 站没开始，每一站都玩过就能挑战知识魔王。'}</p></div>`}

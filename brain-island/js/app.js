@@ -5,7 +5,8 @@ function render() {
   if (!I18N.ready || !BI.save) return;
   const r = route();
   if (!BI.save.player && !['account', 'parent', 'teacher', 'admin'].includes(r.page)) { app.innerHTML = vOnboard(); return; } BI.lastPortrait = MAP_PORTRAIT();
-  app.innerHTML = r.page === 'account' ? vAccount() : r.page === 'parent' ? vParent(r.arg) : r.page === 'teacher' ? vTeacher(r.arg) : r.page === 'admin' ? vAdmin() : r.page === 'play' ? vPlay(r.arg) : r.page === 'map' ? vMap() : r.page === 'island' ? vIsland(r.arg) : r.page === 'myisland' ? vMyIsland() : r.page === 'badges' ? vBadges() : r.page === 'profile' ? vProfile() : vDashboard();
+  app.innerHTML = r.page === 'account' ? vAccount() : r.page === 'parent' ? vParent(r.arg) : r.page === 'teacher' ? vTeacher(r.arg) : r.page === 'admin' ? vAdmin() : r.page === 'explore' ? vExplore(r.arg) : r.page === 'play' ? vPlay(r.arg) : r.page === 'map' ? vMap() : r.page === 'island' ? vIsland(r.arg) : r.page === 'myisland' ? vMyIsland() : r.page === 'badges' ? vBadges() : r.page === 'profile' ? vProfile() : vDashboard();
+  if (r.page === 'explore') huntMount(); else huntUnmount();
 }
 function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
 app.addEventListener('click', e => {

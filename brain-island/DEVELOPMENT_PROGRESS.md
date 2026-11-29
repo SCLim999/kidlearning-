@@ -1,5 +1,13 @@
 # Brain Island: development progress
 
+## 3D treasure hunts ✅ (branch `feature/island-3d-hunt`)
+
+- **Shared engine** `../shared/island3d.js` + `.css` (`Island3D`), also used by Momo's 学习世界: a seeded island per child, island and day, drawn on a canvas in two switchable views — a bird's-eye isometric view (rotate a quarter turn, tap a tile to walk there) and first person. D-pad, arrow keys/WASD, Enter, V (view), Q/E (rotate).
+- **Route** `#/explore/<island>` (`js/views/explore.js`), opened from the 🧭 button on an island page. The island's guide talks first; 3 chests are buried and only show when the child is within 2 tiles; 💡 points to the nearest.
+- **Questions:** Math Island numbers and sums, Memory Forest "remember the pictures", Logic Kingdom patterns, the others a mix.
+- **Rewards:** each chest 💎 +2 and 5 XP; all three 💎 +5, 10 XP, a free decoration and the 🗝️ `treasure` badge (also in `supabase/seed.sql`). A new hunt every day: `save.hunts[island] = {d, f}`; the preferred view is `save.huntView`.
+- **Tested:** 390 × 844 zh and 1280 × 800 en/ms, both views, tap-to-walk, redraw keeps the position, all three chests, rewards, badge; no page errors, no horizontal scrolling.
+
 ## Momo ↔ Brain Island bridge ✅ (branch `feature/momo-brain-bridge`)
 
 The contract between the two apps is described in `js/core/momo.js` and in Momo's `CLAUDE.md`.
