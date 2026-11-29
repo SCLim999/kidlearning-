@@ -1,5 +1,9 @@
 # Brain Island: development progress
 
+## Screen stays on while playing ✅ (branch `feature/wake-lock`)
+
+- `../shared/wakelock.js` (`keepAwake`, shared with Momo) holds a screen wake lock on `#/play/…` and `#/explore/…`, so the device does not lock mid-game (young children then tap the lock screen's emergency call). Released on every other page; devices without the API behave as before.
+
 ## 3D treasure hunts ✅ (branch `feature/island-3d-hunt`)
 
 - **Shared engine** `../shared/island3d.js` + `.css` (`Island3D`), also used by Momo's 学习世界: a seeded island per child, island and day, drawn on a canvas in two switchable views — a bird's-eye isometric view (rotate a quarter turn, tap a tile to walk there) and first person. D-pad, arrow keys/WASD, Enter, V (view), Q/E (rotate).
