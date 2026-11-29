@@ -21,6 +21,7 @@ hosted on GitHub Pages: https://sclim999.github.io/kidlearning-/
   | `js/games/extras.js` | pet, match/bubble, adventure map, album, missions, duel |
   | `js/ui/views.js`, `js/ui/growth.js` | home, subject page with its tabs, topic page; growth, settings and other views |
   | `js/games/engine.js` | the shared game engine (`startGame`, `answer`, `vGame`…) |
+  | `shared/wakelock.js` | `keepAwake(on)`: Screen Wake Lock while playing (views game, end, duelplay, story, storytell, hunt, art, make; set in `render()`), so the screen doesn't lock mid-game and the child doesn't tap the lock screen's emergency call; asked again when the page comes back; shared with Brain Island (routes play, explore) |
   | `shared/island3d.js`, `shared/island3d.css` | the 3D island treasure-hunt engine (`Island3D`), shared with Brain Island |
   | `js/games/hunt3d.js` | 学习世界 3D 寻宝 (`startHunt`, `vHunt`, `huntQuestion`, `huntMount3d`) |
   | `js/games/story.js`, `worlds.js`, `art.js`, `review.js`, `malware.js`, `saycheck.js` | 彩虹岛历险记; 学习世界 + 创作工坊; 🎨 填色画画; 错题本, 小测, print, letter; 病毒猎人 ticket; 说说看 |
