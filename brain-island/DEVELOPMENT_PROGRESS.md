@@ -1,5 +1,9 @@
 # Brain Island: development progress
 
+## My Island zoom ✅ (branch `feature/myisland-zoom`)
+
+- 🏝️ My Island has ＋/－ buttons (1×, 1.5×, 2×, 3×; `MY_ZOOM`, kept in memory in `BI.my.zoom`). When zoomed, the island scrolls inside its card and `myMount()` (called after each draw of `#/myisland`) keeps the scroll position when a spot is tapped. At 1× the island may now grow to 760 px wide on big screens such as an iPad.
+
 ## Screen stays on while playing ✅ (branch `feature/wake-lock`)
 
 - `../shared/wakelock.js` (`keepAwake`, shared with Momo) holds a screen wake lock on `#/play/…` and `#/explore/…`, so the device does not lock mid-game (young children then tap the lock screen's emergency call). Released on every other page; devices without the API behave as before.

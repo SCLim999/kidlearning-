@@ -468,5 +468,8 @@
  "hunt.memEx": "对，刚才有{item}。",
  "hunt.intro1": "你好！我是{island}的向导 {guide}。",
  "badge.treasure.name": "寻宝高手",
- "badge.treasure.how": "一天内找到一座岛的三个宝箱"
+ "badge.treasure.how": "一天内找到一座岛的三个宝箱",
+ "my.zoom": "放大缩小",
+ "my.zoomIn": "放大",
+ "my.zoomOut": "缩小"
 }

@@ -468,5 +468,8 @@
  "hunt.memEx": "Yes — the {item} was there.",
  "hunt.intro1": "Hello! I’m {guide}, the guide of {island}.",
  "badge.treasure.name": "Treasure Hunter",
- "badge.treasure.how": "Find all three chests on an island in one day"
+ "badge.treasure.how": "Find all three chests on an island in one day",
+ "my.zoom": "Zoom",
+ "my.zoomIn": "Zoom in",
+ "my.zoomOut": "Zoom out"
 }
