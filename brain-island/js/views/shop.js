@@ -4,10 +4,30 @@ function avatarHtml(size, s) {
   s = s || BI.save; const w = s.wear, acc = sl => { const a = ACCESSORIES.find(x => x.id === w[sl]); return a ? `<span class="acc acc-${sl}" aria-hidden="true">${a.e}</span>` : ''; };
   return `<span class="avx" style="--sz:${size}px"><span class="ave">${esc(s.player.avatar)}</span>${acc('hat')}${acc('face')}${acc('hand')}</span>`;
 }
+const MY_ZOOM = [1, 1.5, 2, 3];
+/* after each draw of #/myisland: keep the zoomed island scrolled where the child left it (tapping a spot redraws the page) */
+function myMount() {
+  const box = document.querySelector('.isle-zoom'), my = BI.my; if (!box || !my) return;
+  if (my.zoom > 1) { if (my.sx == null) { my.sx = (box.scrollWidth - box.clientWidth) / 2; my.sy = (box.scrollHeight - box.clientHeight) / 2; } box.scrollLeft = my.sx; box.scrollTop = my.sy; }
+  document.documentElement.classList.toggle('bi-lock', !!my.full);
+  if (my.full) { const f = document.querySelector('.my-isle.full .zfull'); if (f && !document.activeElement.closest('.my-isle')) f.focus({ preventScroll: true }); }
+  box.addEventListener('scroll', () => { my.sx = box.scrollLeft; my.sy = box.scrollTop; }, { passive: true });
+}
+/* full screen: the island card covers the whole page (the picker opens inside it); where the browser allows, the page also
+   goes into real full screen (not on iPhone). Esc, ✕ or leaving the page ends it. */
+function myFull(on) {
+  const my = BI.my || (BI.my = { tab: 'decor', slot: -1 }), d = document, fsEl = d.fullscreenElement || d.webkitFullscreenElement;
+  my.full = !!on; my.sx = my.sy = null;
+  try { if (on && !fsEl) { const el = d.documentElement, rq = el.requestFullscreen || el.webkitRequestFullscreen; if (rq) { const pr = rq.call(el); if (pr && pr.catch) pr.catch(() => {}); } }
+    else if (!on && fsEl) { const ex = d.exitFullscreen || d.webkitExitFullscreen; if (ex) { const pr = ex.call(d); if (pr && pr.catch) pr.catch(() => {}); } } } catch (e) {}
+  if (!on) d.documentElement.classList.remove('bi-lock');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && BI.my && BI.my.full && route().page === 'myisland') { myFull(false); render(); } });
 function vMyIsland() {
   const s = BI.save, v = BI.my || (BI.my = { tab: 'decor', slot: -1 });
   const slotXY = i => { const r = Math.floor(i / 3), c = i % 3; return [150 + (c - r) * 48, 98 + (c + r) * 23]; };
-  const isle = `<svg viewBox="0 0 300 260" class="myisle" role="group" aria-label="${T('my.title')}">
+  const z = MY_ZOOM.includes(v.zoom) ? v.zoom : 1;
+  const isle = `<svg viewBox="0 0 300 260" class="myisle" style="--z:${z}" role="group" aria-label="${T('my.title')}">
     <ellipse cx="156" cy="196" rx="146" ry="46" class="i-shadow"/><ellipse cx="150" cy="168" rx="140" ry="62" class="i-side"/>
     <ellipse cx="150" cy="150" rx="140" ry="62" class="i-sand"/><ellipse cx="150" cy="146" rx="116" ry="50" class="i-grass-side"/><ellipse cx="150" cy="140" rx="116" ry="50" class="i-grass"/>
     ${s.myIsland.map((id, i) => { const [x, y] = slotXY(i), d = DECOR.find(q => q.id === id), on = v.slot === i;
@@ -24,9 +44,13 @@ function vMyIsland() {
       <small>${own ? (kind === 'acc' ? T(wearing ? 'my.wearing' : 'my.wear') : T('my.owned')) : `💎 ${it.price}${can ? '' : ' · ' + T('my.needMore', { n: it.price - s.gems })}`}</small></button>`; };
   return topBar('myisland') + `<main class="page my-page">
     <div class="my-head"><h1 class="page-h">🏝️ ${T('my.title')}</h1><span class="pill gems">💎 ${s.gems} ${T('rew.gems')}</span></div>
-    <div class="my-grid"><section class="card my-isle">${isle}<p class="note center">${T('my.tapSlot')}</p></section>
+    <div class="my-grid"><section class="card my-isle${v.full ? ' full' : ''}${v.full && v.slot >= 0 ? ' picking' : ''}${z > 1 ? ' z' : ''}"${v.full ? ` role="dialog" aria-modal="true" aria-label="${T('my.title')}"` : ''}><div class="zoom-bar" role="group" aria-label="${T('my.zoom')}">
+        <button class="zbtn" data-act="myzoom" data-v="-1" aria-label="${T('my.zoomOut')}" ${z <= 1 ? 'disabled' : ''}>－</button><span class="zval" aria-live="polite">${z}×</span>
+        <button class="zbtn" data-act="myzoom" data-v="1" aria-label="${T('my.zoomIn')}" ${z >= MY_ZOOM[MY_ZOOM.length - 1] ? 'disabled' : ''}>＋</button>
+        <button class="zbtn zfull" data-act="myfull" aria-label="${T(v.full ? 'my.exitFull' : 'my.full')}" title="${T(v.full ? 'my.exitFull' : 'my.full')}">${v.full ? '✕' : '⛶'}</button></div>
+      <div class="isle-zoom${z > 1 ? ' zoomed' : ''}">${isle}</div><p class="note center">${T('my.tapSlot')}</p>${v.full ? picker : ''}</section>
       <section class="card my-me"><div class="me-big">${avatarHtml(110)}</div><h2>${esc(s.player.nick)}</h2><p class="note">${T('my.meNote')}</p></section></div>
-    ${picker}
+    ${v.full ? '' : picker}
     <section aria-labelledby="shop-h"><div class="shop-head"><h2 id="shop-h" class="sec-h">💎 ${T('my.shop')}</h2>
       <div class="langsel seg" role="tablist">${[['decor', '🌴'], ['acc', '🎩']].map(([k, e]) => `<button class="lang${v.tab === k ? ' on' : ''}" role="tab" aria-selected="${v.tab === k}" data-act="mytab" data-v="${k}">${e} ${T('my.tab.' + k)}</button>`).join('')}</div></div>
       <p class="note">${T('my.earnHow')}</p>
@@ -42,6 +66,9 @@ function myAct(a, v) {
     case 'myplace': if (my.slot >= 0 && s.owned.includes(v) && DECOR.some(d => d.id === v)) { s.myIsland[my.slot] = v; const got = checkBadges(); save(); my.slot = -1; sfx('good'); render(); got.forEach(badgeToast); } return true;
     case 'myclear': if (my.slot >= 0) { s.myIsland[my.slot] = ''; save(); my.slot = -1; render(); } return true;
     case 'myclose': my.slot = -1; render(); return true;
+    case 'myfull': myFull(!my.full); sfx('tap'); render(); return true;
+    case 'myzoom': { const cur = MY_ZOOM.indexOf(my.zoom || 1), nx = MY_ZOOM[Math.max(0, Math.min(MY_ZOOM.length - 1, (cur < 0 ? 0 : cur) + Math.sign(+v || 0)))];
+      if (nx !== (my.zoom || 1)) { my.zoom = nx; my.sx = my.sy = null; sfx('tap'); render(); } return true; }
     case 'mybuy': { const it = ACCESSORIES.find(x => x.id === v) || DECOR.find(x => x.id === v); if (!it) return true;
       if (s.gems < it.price) { sfx('oops'); toast(t('my.needMore', { n: it.price - s.gems })); return true; }
       const got = buyThing(v); if (got) { sfx('win'); toast(t('my.bought', { item: t((ACCESSORIES.includes(it) ? 'acc.' : 'decor.') + it.id) })); if (ACCESSORIES.includes(it)) { s.wear[it.slot] = it.id; save(); } render(); got.forEach(badgeToast); } return true; }
