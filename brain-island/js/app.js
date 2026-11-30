@@ -7,7 +7,7 @@ function render() {
   if (!BI.save.player && !['account', 'parent', 'teacher', 'admin'].includes(r.page)) { app.innerHTML = vOnboard(); return; } BI.lastPortrait = MAP_PORTRAIT();
   app.innerHTML = r.page === 'account' ? vAccount() : r.page === 'parent' ? vParent(r.arg) : r.page === 'teacher' ? vTeacher(r.arg) : r.page === 'admin' ? vAdmin() : r.page === 'explore' ? vExplore(r.arg) : r.page === 'play' ? vPlay(r.arg) : r.page === 'map' ? vMap() : r.page === 'island' ? vIsland(r.arg) : r.page === 'myisland' ? vMyIsland() : r.page === 'badges' ? vBadges() : r.page === 'profile' ? vProfile() : vDashboard();
   if (r.page === 'explore') huntMount(); else huntUnmount();
-  if (r.page === 'myisland') myMount();
+  if (r.page === 'myisland') myMount(); else if (BI.my && BI.my.full) myFull(false);
   if (window.keepAwake) keepAwake(r.page === 'play' || r.page === 'explore'); // screen stays on while playing (../shared/wakelock.js)
 }
 function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }

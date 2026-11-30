@@ -2,7 +2,7 @@
 
 ## My Island zoom ✅ (branch `feature/myisland-zoom`)
 
-- 🏝️ My Island has ＋/－ buttons (1×, 1.5×, 2×, 3×; `MY_ZOOM`, kept in memory in `BI.my.zoom`). When zoomed, the island scrolls inside its card and `myMount()` (called after each draw of `#/myisland`) keeps the scroll position when a spot is tapped. At 1× the island may now grow to 760 px wide on big screens such as an iPad.
+- 🏝️ My Island has ＋/－ buttons (1×, 1.5×, 2×, 3×; `MY_ZOOM`, kept in memory in `BI.my.zoom`). When zoomed, the island scrolls inside its card and `myMount()` (called after each draw of `#/myisland`) keeps the scroll position when a spot is tapped. At 1× the island may now grow to 760 px wide on big screens such as an iPad. A ⛶ button opens full screen (`myFull`): the island card covers the page (`.my-isle.full`, page scroll locked with `html.bi-lock`), the browser's real full screen is asked for where allowed (not on iPhone), zoom still works, the decoration picker opens inside it with the island moved to the top, and ✕, Esc or leaving the page ends it.
 
 ## Screen stays on while playing ✅ (branch `feature/wake-lock`)
 
