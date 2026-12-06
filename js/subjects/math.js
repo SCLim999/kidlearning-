@@ -108,8 +108,8 @@ const MG={
     return{title:'一共有多少钱？',say:'一共有多少令吉？',html:h=>`<div>${ns.map(v=>`<span class="note n${v}">RM${v}</span>`).join('')}</div>${h?`<div class="hintbox">💡 ${ns.join(' + ')} = ?</div>`:''}`,ans:s,opts:numOpts(s,1,60,1,v=>'RM'+v),explain:`${ns.map(v=>'RM'+v).join(' + ')} = <b>RM${s}</b>`,sayAns:`一共${s}令吉`}}
    let cs;do{cs=Array.from({length:rnd(2,4)},()=>pick([10,20,50]))}while(sumOf(cs)>100);const s=sumOf(cs);
    return{title:'一共有多少钱？',say:'一共有多少仙？',html:h=>`<div>${cs.map(v=>`<span class="coin">${v}<small>sen</small></span>`).join('')}</div>${h?`<div class="hintbox">💡 ${cs.join(' + ')} = ?</div>`:''}`,ans:s,opts:numOpts(s,10,100,10,v=>v===100?'100 sen<br><small>= RM1</small>':v+' sen'),explain:`${cs.map(v=>v+' sen').join(' + ')} = <b>${s} sen</b>${s===100?'，也就是 RM1':''}`,sayAns:`一共${s}仙`}}},
- place3:{yr:2,zh:'1000 以内的数',e:'💯',hue:'#B5DCFF',d:'百位、十位、个位',l1:'数一数方块',l2:'这个数字代表多少',how:'一个数可以分成百位、十位、个位。🟦 大方块是 100，🟩 长条是 10，🟨 小方块是 1。345 = 3 个百 + 4 个十 + 5 个一。',
-  gen:L=>{if(L===1){const n=rnd(1,9)*100+rnd(0,9)*10+rnd(0,9),[h,t,o]=dg(n);const sw=[h*100+o*10+t,t*100+h*10+o,n+10,n-10,n+100,n-100].filter(x=>x>=100&&x<=999&&x!==n);
+ place3:{yr:2,zh:'1000 以内的整数',e:'💯',hue:'#B5DCFF',d:'数一数、读一读、数位和数值',l1:'数骨牌、纸星星，读数字',l2:'数线、算盘、数位和数值',l3:'更难的数线、四位算盘、850 和 805',how:'先看下面的 🎬 动画课。一个数从右边数起：个位、十位、百位、千位。每个数字都有自己的<b>数位</b>和<b>数值</b>：463 的 4 在百位，数值是 400。中间的 0 要读「零」，0 不管在哪一位，数值都是 0。',extra:()=>p1kLesson(),gen:L=>p1kGen(L),
+  gen0:L=>{if(L===1){const n=rnd(1,9)*100+rnd(0,9)*10+rnd(0,9),[h,t,o]=dg(n);const sw=[h*100+o*10+t,t*100+h*10+o,n+10,n-10,n+100,n-100].filter(x=>x>=100&&x<=999&&x!==n);
      const opts=shuffle([n,...shuffle([...new Set(sw)]).slice(0,3)]).map(v=>({v,l:String(v)}));
      return{title:'这些方块一共是多少？',say:'这些方块一共是多少？',html:hn=>blocks(n)+(hn?`<div class="hintbox">💡 ${h} 个百 + ${t} 个十 + ${o} 个一 = ${h*100} + ${t*10} + ${o}</div>`:''),ans:n,opts,
       explain:`${h} 个百、${t} 个十、${o} 个一：${h*100} + ${t*10} + ${o} = <b>${n}</b>`,sayAns:`一共是${n}`}}

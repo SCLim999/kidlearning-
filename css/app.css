@@ -575,3 +575,61 @@ h2{font-size:26px;margin-bottom:12px}
 /* 乘法表 1–12 game page */
 .ttpick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.ttpick .btn{min-width:52px;min-height:48px;padding:6px 10px;font-size:20px}
 .ttlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 16px;font-size:22px;font-weight:700;margin-bottom:12px}
+
+/* 1000 以内的整数 (place3): pictures, motion and the 🎬 动画课 */
+:root{--dm1:#FFD54F;--dm2:#5C6BC0;--dm3:#66BB6A;--dm4:#FF7043;--dm5:#AB7FD6;--dg1:#9C4DCC;--dg2:#3F7FD9;--dg3:#F57C00;--pvflat:#FFD54F;--pvline:#C99A1E}
+.p1k{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dom{display:flex;gap:4px;justify-content:center;align-items:flex-end;flex-wrap:nowrap;max-width:100%}
+.dcol{display:flex;flex-direction:column;align-items:center;gap:3px}
+.dcol i{display:block;width:22px;height:120px;border:2px solid #2A2F6B;border-radius:3px;background:repeating-linear-gradient(0deg,var(--c) 0 4px,rgba(0,0,0,.3) 4px 5px);transform-origin:bottom}
+.dcol b{display:block;font-size:11px;min-height:14px}
+.stars{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-end;max-width:520px}
+.sg{display:inline-flex;flex-direction:column;align-items:center;gap:2px}.sg small{font-size:13px;font-weight:800;color:var(--muted)}
+.hund{display:flex;flex-direction:column;padding:4px;border-radius:8px;background:color-mix(in srgb,var(--sky) 45%,transparent);border:2px solid var(--line)}
+.tens{font-size:9px;line-height:1.05;letter-spacing:-1px;white-space:nowrap}.sg>.tens{writing-mode:vertical-rl;font-size:12px;padding:3px 1px;border:2px dashed var(--line);border-radius:6px}
+.tens.s1{color:var(--dm3)}.tens.s2{color:var(--dg1)}.tens.s3{color:var(--dm4)}.tens.s4{color:var(--dg2)}.tens.s5{color:var(--dg3)}.one{font-size:20px;color:var(--dm4)}
+.nline{width:100%;max-width:440px;overflow:visible}
+.abacus{width:min(240px,70vw);height:auto}
+.dface{display:flex;justify-content:center;gap:4px}
+.dch{position:relative;display:inline-block;font-size:72px;font-weight:800;line-height:1;padding:20px 6px 4px;border-radius:16px}
+.dch.sm{font-size:34px;padding:2px 4px}
+.dch.g1{color:var(--dg1)}.dch.g2{color:var(--dg2)}.dch.g3{color:var(--dg3)}
+.dch.hi{background:color-mix(in srgb,var(--sun) 55%,transparent);box-shadow:0 0 0 3px var(--sun)}
+.eyes{position:absolute;top:2px;left:50%;transform:translateX(-50%);display:flex;gap:2px}
+.eyes b{position:relative;display:block;width:15px;height:15px;border-radius:50%;background:#fff;border:2px solid #2A2F6B;animation:p1kBlink 4s infinite}
+.eyes b::after{content:'';position:absolute;width:6px;height:6px;border-radius:50%;background:#2A2F6B;top:4px;left:4px}
+.pvt{border-collapse:separate;border-spacing:3px;margin:6px auto;font-size:17px}.pvt td,.pvt th{padding:4px 10px;border-radius:8px;text-align:center}
+.pvt td{background:color-mix(in srgb,var(--sky) 40%,var(--surface))}.pvt th{font-weight:800;color:var(--muted)}
+.bubbles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.nbub{display:inline-block;min-width:64px;padding:10px 12px;border-radius:999px;background:color-mix(in srgb,var(--mint) 45%,var(--surface));border:2px solid var(--line);font-size:26px;font-weight:800}
+.nbub.q,.pvc i.q{background:var(--sun);color:#2A2F6B}
+.zhnum{font-size:40px;font-weight:800;letter-spacing:2px}.zhnum em,.ones4 em,.readrows em{font-style:normal;color:var(--bad)}
+.zhopt{font-size:22px}
+.pvcards{display:flex;gap:8px;justify-content:center}.pvc{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pvc b{font-size:54px;line-height:1}.pvc i{display:inline-block;font-style:normal;font-weight:800;padding:6px 8px;border-radius:10px;background:color-mix(in srgb,var(--pink) 45%,var(--surface));border:2px solid var(--line)}
+.base{display:flex;flex-wrap:wrap;gap:3px;align-items:flex-end}
+.flat{display:inline-block;width:34px;height:34px;background:var(--pvflat);border:1.5px solid var(--pvline);background-image:linear-gradient(var(--pvline) 1px,transparent 1px),linear-gradient(90deg,var(--pvline) 1px,transparent 1px);background-size:3.4px 3.4px}
+.rod{display:inline-block;width:6px;height:34px;background:var(--pvflat);border:1.5px solid var(--pvline);background-image:linear-gradient(var(--pvline) 1px,transparent 1px);background-size:100% 3.4px}
+.cube{display:inline-block;width:7px;height:7px;background:var(--pvflat);border:1.5px solid var(--pvline)}
+.pvrows{display:flex;flex-direction:column;gap:8px;width:100%;max-width:440px}.pvrows>div{display:flex;align-items:center;gap:10px;font-size:18px}
+.readrows{display:flex;flex-direction:column;gap:8px}.readrows b{font-size:40px;margin-right:10px}
+.row2{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:center}
+.ones4{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.ones4>div{display:flex;flex-direction:column;align-items:center;padding:8px 12px;border-radius:14px;background:color-mix(in srgb,var(--mint) 35%,var(--surface))}
+.ones4 .n{font-size:36px;font-weight:800}.ones4 small{font-size:16px}
+.lesson .lesbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.lesdots{display:flex;gap:6px}.lesdots button{width:14px;height:14px;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--surface);cursor:pointer}.lesdots button.on{background:var(--sun)}
+.lesstage{min-height:220px;justify-content:center;padding:10px 0;overflow:hidden}
+.lestxt{font-size:19px;margin:8px 0}.lesnav{display:flex;flex-wrap:wrap;gap:8px}
+.p1k svg .pa{transform-box:fill-box;transform-origin:center}
+.p1k.an .pa{animation:p1kPop .45s both;animation-delay:var(--d,0s)}
+.p1k.an .pa.grow{animation-name:p1kGrow;animation-duration:.5s}
+.p1k.an .pa.drop{animation-name:p1kDrop;animation-duration:.8s}
+.p1k.an .pa.slide{animation-name:p1kSlide;animation-duration:.6s}
+.p1k.an .pa.swap{animation-name:p1kSwap;animation-duration:1s}
+@keyframes p1kPop{from{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.12)}to{opacity:1;transform:none}}
+@keyframes p1kGrow{from{transform:scaleY(0)}to{transform:none}}
+@keyframes p1kDrop{0%{opacity:0;transform:translateY(-40px)}60%{opacity:1;transform:translateY(4px)}80%{transform:translateY(-3px)}to{opacity:1;transform:none}}
+@keyframes p1kSlide{from{transform:translateY(var(--dy))}to{transform:none}}
+@keyframes p1kSwap{from{transform:translateX(var(--dx))}to{transform:none}}
+@keyframes p1kBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.p1k .pa,.p1k.an .pa,.eyes b{animation:none!important}}
