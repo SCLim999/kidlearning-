@@ -140,3 +140,44 @@
 .skin .sk-row{display:flex;align-items:center;gap:8px}
 .skin .sk-b{background:var(--sun);color:#2A2F6B;border:var(--bw) solid var(--edge);border-radius:var(--rb);box-shadow:var(--shb);padding:2px 12px;font-weight:800}
 .skin b{background:var(--surface);border-radius:999px;padding:2px 12px;font-size:17px}
+
+/* ---- four more 画风, drawn from reference pictures: 紫金星夜 plum, 黏土乐园 clay, 森林小屋 forest, 梦幻云朵 dream ---- */
+/* plum: deep-purple rounded panels on a mustard sky with soft stars; tile colours of the reference (gold, green, blue, pink, violet) */
+:is(:root,.skin)[data-skin="plum"]{
+  --bg:#EDB84C; --dot:#F8D27A; --surface:#FFF7E0; --ink:#3A1470; --muted:#6D4A9E; --edge:#3A1470;
+  --sun:#F2B63F; --pink:#E58BBE; --mint:#6CC48A; --sky:#5B9BE8; --line:#E8C77E; --good:#2E9E62; --bad:#E8553F; --soft:#FFEFC4;
+  --bw:3px; --rb:20px; --rp:30px; --shb:0 6px 0 #2A0E55; --shpress:0 1px 0 #2A0E55; --press:translateY(5px); --shp:0 10px 0 -2px rgba(58,20,112,.35);
+  --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='%23F8D27A' opacity='.75'%3E%3Cpath d='M40 30l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z'/%3E%3Cpath transform='translate(130 110) scale(.8)' d='M40 30l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z'/%3E%3Cpath transform='translate(150 10) scale(.5)' d='M40 30l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z'/%3E%3C/g%3E%3C/svg%3E") 0 0/220px 220px, var(--bg); color-scheme:light;
+}
+[data-skin="plum"] .bar,[data-skin="plum"] .hello{background:#3A1470;color:#fff;border-radius:22px;padding:8px 12px}
+[data-skin="plum"] :is(h1,h2){color:#3A1470}
+/* clay: sky-blue meadow with pastel hills, chunky clay buttons, navy lettering */
+:is(:root,.skin)[data-skin="clay"]{
+  --bg:#CDEBFC; --dot:#E6F5FF; --surface:#FFFFFF; --ink:#23358F; --muted:#5F70B5; --edge:#F0D98B;
+  --sun:#FFD95A; --pink:#FF9EA8; --mint:#9BE08A; --sky:#6FC3F5; --line:#D7ECFB; --good:#3BB56E; --bad:#F2706B; --soft:#EAF6FF;
+  --bw:0px; --rb:26px; --rp:36px;
+  --shb:0 10px 16px -8px rgba(60,80,170,.45), inset 0 -7px 0 rgba(35,53,143,.14), inset 0 6px 0 rgba(255,255,255,.75);
+  --shpress:0 3px 6px -3px rgba(60,80,170,.4), inset 0 -2px 0 rgba(35,53,143,.14), inset 0 3px 0 rgba(255,255,255,.75); --press:translateY(5px) scale(.99);
+  --shp:0 14px 26px -14px rgba(60,80,170,.4);
+  --paper:radial-gradient(ellipse 60% 22% at 12% 100%,#F7B8C4 0 98%,transparent 100%), radial-gradient(ellipse 55% 20% at 82% 100%,#FFC98A 0 98%,transparent 100%), radial-gradient(ellipse 80% 14% at 50% 104%,#B8E986 0 98%,transparent 100%), radial-gradient(ellipse 22% 5% at 80% 8%,#fff 0 98%,transparent 100%), linear-gradient(#BFE5FB,#E4F4FF 70%,#EAF8D9); background-attachment:fixed; color-scheme:light;
+}
+[data-skin="clay"] :is(.pill,.rchip,.rs,.qcard,.card){border:0}
+[data-skin="clay"] .btn.sky{color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.2)}
+/* forest: cartoon woodland, wooden-brown outlines, cream signboards, leafy green */
+:is(:root,.skin)[data-skin="forest"]{
+  --bg:#BFE8FF; --dot:#D9F2FF; --surface:#FFF8DF; --ink:#33200F; --muted:#7A5A38; --edge:#7A4A22;
+  --sun:#F7C531; --pink:#E9705F; --mint:#80CC4E; --sky:#4DA9EA; --line:#E7D5A0; --good:#2E9E4A; --bad:#D9483B; --soft:#F8EFCB;
+  --bw:3px; --rb:16px; --rp:24px; --shb:0 5px 0 #5B3512; --shpress:0 1px 0 #5B3512; --press:translateY(4px); --shp:0 6px 0 -1px rgba(91,53,18,.35);
+  --paper:radial-gradient(ellipse 70% 18% at 20% 100%,#5BAE3C 0 98%,transparent 100%), radial-gradient(ellipse 70% 16% at 85% 102%,#74C247 0 98%,transparent 100%), radial-gradient(ellipse 24% 6% at 75% 10%,#fff 0 98%,transparent 100%), radial-gradient(ellipse 18% 5% at 18% 22%,#fff 0 98%,transparent 100%), linear-gradient(#9ED8FA,#CDEEFF 55%,#DDF4B8); background-attachment:fixed; color-scheme:light;
+}
+[data-skin="forest"] :is(.btn,.topic,.opt,.item,.mcard){background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%)}
+/* dream: pastel cloud-land, rainbow glow and sparkles, glittery lavender shadows */
+:is(:root,.skin)[data-skin="dream"]{
+  --bg:#F2E9FF; --dot:#E4D4FA; --surface:#FFFFFF; --ink:#4A2A8C; --muted:#8466BC; --edge:#D9BFF4;
+  --sun:#FFE08A; --pink:#FF9BD0; --mint:#A6EBD4; --sky:#9CC8FF; --line:#E6D6FA; --good:#34B58A; --bad:#F2678A; --soft:#F8F1FF;
+  --bw:0px; --rb:28px; --rp:38px;
+  --shb:0 8px 16px rgba(150,100,220,.3), inset 0 -5px 0 rgba(120,80,190,.12), inset 0 4px 0 rgba(255,255,255,.9);
+  --shpress:0 3px 8px rgba(150,100,220,.28), inset 0 -2px 0 rgba(120,80,190,.12); --press:translateY(3px) scale(.98);
+  --shp:0 12px 30px rgba(150,100,220,.2);
+  --paper:radial-gradient(circle at 12% 12%,#fff 0 1.5%,transparent 2%), radial-gradient(circle at 88% 20%,#FFE9A8 0 1.2%,transparent 1.8%), radial-gradient(circle at 70% 8%,#fff 0 1%,transparent 1.5%), radial-gradient(ellipse 120% 60% at 50% -30%,transparent 62%,#FFB3C7 63% 66%,#FFE08A 67% 70%,#A6EBD4 71% 74%,#9CC8FF 75% 78%,transparent 79%), radial-gradient(ellipse 60% 18% at 15% 100%,#fff 0 98%,transparent 100%), radial-gradient(ellipse 60% 16% at 85% 102%,#FBE4FF 0 98%,transparent 100%), linear-gradient(#E8DBFF,#FBE9FF 60%,#FFF1F8); background-attachment:fixed; color-scheme:light;
+}

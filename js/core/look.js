@@ -21,4 +21,4 @@ function sceneDeco(){let d=document.getElementById('scenedeco');const on=LOOK&&[
   document.documentElement.dataset.scene=LOOK.scene.id;
   if(!d){d=document.createElement('div');d.id='scenedeco';d.setAttribute('aria-hidden','true');document.body.prepend(d)}
   if(d.dataset.s!==LOOK.scene.id){d.dataset.s=LOOK.scene.id;const pos=[[4,14],[88,10],[2,52],[90,48],[6,84],[86,86]];d.innerHTML=LOOK.scene.deco.map((e,i)=>`<span style="left:${pos[i][0]}%;top:${pos[i][1]}%;animation-delay:${-i*1.3}s">${e}</span>`).join('')}}
-const SKINS=[['story','📖','绘本'],['toy','🧱','积木'],['crayon','🖍️','蜡笔'],['pixel','👾','像素'],['ink','🖌️','水墨'],['candy','🍬','糖果'],['neon','🌌','星空霓虹'],['iso','🧊','立体'],['origami','🦢','折纸'],['glass','⛪','彩绘玻璃']];
+const SKINS=[['story','📖','绘本'],['toy','🧱','积木'],['crayon','🖍️','蜡笔'],['pixel','👾','像素'],['ink','🖌️','水墨'],['candy','🍬','糖果'],['neon','🌌','星空霓虹'],['iso','🧊','立体'],['origami','🦢','折纸'],['glass','⛪','彩绘玻璃'],['plum','🟣','紫金星夜'],['clay','🐶','黏土乐园'],['forest','🌳','森林小屋'],['dream','🦄','梦幻云朵']];
