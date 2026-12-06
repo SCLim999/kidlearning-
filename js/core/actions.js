@@ -8,6 +8,7 @@ app.addEventListener('click',e=>{
       if(view.newKid){const id='k'+Date.now();ALL.kids[id]=blank();ALL.cur=id;S=ALL.kids[id];S.avatar='🐰'}
       S.name=n;S.avatar=view.ava||S.avatar;touch();sGood();go({name:'home'});speak('Hello '+n,'en');break}
     case 'home':go({name:'home'});break;
+    case 'hwsay':{const m=pick(HW_CHEER);hwCheer(m,'happy');speak(m,'en');break}
     case 'growth':go({name:'growth'});break;
     case 'settings':needPin(()=>go({name:'settings'}));break;
     case 'subjpage':sTap();go({name:'subject'});break;

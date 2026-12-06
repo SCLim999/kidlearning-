@@ -50,5 +50,6 @@ function render(){
   if(v==='art')artMount();
   if(v==='hunt')huntMount3d();else huntUnmount3d();
   if(window.keepAwake)keepAwake(['game','end','duelplay','story','storytell','hunt','art','make'].includes(v)); // screen stays on while playing (shared/wakelock.js)
-  if(v==='home')setTimeout(maybeLetter,500);
+  if(v==='home'){setTimeout(maybeLetter,500);hwCheckBadges();hwTick()}
+  if(v==='end')hwEnd();
 }

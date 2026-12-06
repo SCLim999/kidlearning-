@@ -52,17 +52,9 @@ function flower(last){const P='M200 200 C150 172 98 118 112 66 C122 30 160 14 18
     ${petals}<circle cx="200" cy="200" r="58" fill="var(--hib-deep)"/>${dots}
     <g class="petal" role="button" tabindex="0" data-act="pet" aria-label="去 Momo 的家"><circle cx="200" cy="200" r="44" fill="#fff" stroke="var(--hib-deep)" stroke-width="3"/><g transform="translate(160 158)">${panda(80)}</g></g></svg>`}
 function vHome(){
-  const d=S.days[dk()]||{stars:0};const g=S.goal;const pct=Math.min(1,d.stars/g);const C=2*Math.PI*40;
-  const st=streak();const last=curSubj();
-  const hello=happyNow()<35?['Momo 肚子饿了！学习赚竹子来喂它吧 🎋','Momo is hungry!']:d.stars>=g?['今天的目标完成啦！再玩一会儿也可以哦。','Goal done! 好棒！']:d.stars>0?['继续加油，还差 '+(g-d.stars)+' 颗星！','Keep going!']:['今天想学什么呢？点一个科目吧！','What shall we learn today?'];
-  return bar('home')+`
-  <div class="panel hello"><button class="momobtn" data-act="pet" aria-label="去 Momo 的家">${pandaDressed(84)}</button><div class="bubble">Hi ${esc(S.name)}! ${hello[0]}<small>${esc(hello[1])}</small></div>
-    <div class="ring" title="今天的星星"><svg width="96" height="96"><circle cx="48" cy="48" r="40" fill="none" stroke="var(--soft)" stroke-width="12"/>
-      <circle cx="48" cy="48" r="40" fill="none" stroke="var(--sun)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg><b>${d.stars}/${g}</b></div></div>
-  ${`<p class="zh" style="text-align:center;margin:-6px 0 14px"><span class="mstar">⭐ 今天 ${d.stars} / ${g}　</span>${st>0?'🔥 连续学习 '+st+' 天':''}${S.limit?'　⏱️ 今天 '+Math.round(todaySecs()/60)+' / '+(S.limit+((S.days[dk()]||{}).extra||0))+' 分钟':''}</p>`}
-  <h2 style="font-size:28px;margin:4px 0 12px;text-align:center">今天学什么？👇</h2>
-  ${flower(last)}
-  <p class="zh" style="text-align:center;margin:-6px 0 16px">点一片花瓣开始学习 🌺</p>
+  const last=curSubj();
+  const lim=S.limit?`<p class="zh" style="text-align:center;margin:0 0 12px">⏱️ 今天 ${Math.round(todaySecs()/60)} / ${S.limit+((S.days[dk()]||{}).extra||0)} 分钟</p>`:'';
+  return bar('home')+hwHome(last)+lim+`
   <div class="panel more"><h2>更多好玩的 🎈</h2><div class="feats" style="margin:0">${[['brainisland','🧠','Brain Island','六个岛 · 动脑小游戏'],['worlds','🗺️','学习世界','5 个世界 · 知识魔王'],['art','🎨','填色画画','记忆 · 方向 · 对称'],['tutor','🧑‍🏫','Momo 小老师',tutorSummary()],['mbti','🔮','性格小侦探',S.mbti&&MBT[S.mbti.type]?MBT[S.mbti.type][1]:'24 题 · 认识自己'],['story','📖','彩虹岛历险',STORY.filter(c=>stDone()[c.id]).length+' / 7 颗知识星'],['map','🗺️','冒险地图',Math.min(advNext(),STATIONS.length)+' / '+STATIONS.length+' 站'],['album','📚','卡片册',cardCount()+' 张卡片'],['missions','🏠','生活任务','今天 '+missionState().done.length+' / 3'],['duel','⚔️','亲子对战','两人一起玩'],['world','🌍','环游世界','52 个国家'],['malware','🛡️','病毒猎人',mhTicket()?'⏱️ 还可以玩':MH_COST+' 🎋 玩 '+MH_MIN+' 分钟'],['mist','📒','错题本',(mistWords().length+mistGames().length)?(mistWords().length+mistGames().reduce((a,x)=>a+x.n,0))+' 题要重做':'没有错题 🎉'],['test','📝','每周小测',(()=>{const wk=weekKeys(0),t=(S.tests||[]).filter(x=>wk.includes(x.d));return t.length?'本周 '+Math.max(...t.map(x=>x.s))+' / 10':'本周还没测'})()]].map(([a,e,t,x])=>`<button class="btn feat" data-act="${a}"><span class="fe">${e}</span><b>${t}</b><span class="fs">${x}</span></button>`).join('')}</div></div>`}
 /* 英文/国文 topic page: tabs for 一年级 / 二年级 / 课本 / 图解词典 / 学校词表; the dictionary is split into themes */
 const LTABS=[['y1','📗 一年级',t=>!t.yr&&!t.custom&&!t.book&&!t.bm],['y2','📘 二年级',t=>t.yr===2],['bm','📕 课本',t=>t.bm],['book','📙 图解词典',t=>t.book],['my','📝 学校词表',t=>t.custom]];
