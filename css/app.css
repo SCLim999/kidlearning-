@@ -725,3 +725,5 @@ h2{font-size:26px;margin-bottom:12px}
 @keyframes hwFall{to{transform:translate(var(--dx),105vh) rotate(720deg)}}
 @media (prefers-reduced-motion: reduce){.hwmomo,.hworb,.hwstar,.hwcloud,.hwrain,.hwbadge.on,.hwcheer{animation:none!important}.hwcard,.hwbub,.hwart b,.hwart em,.hwbar i{transition:none}.hwcard:hover,.hwcard:hover .hwart b,.hwcard:hover .hwart em{transform:none}.hwcheer{transform:translateX(-50%)}}
 @media(max-width:520px){.hwbanner{grid-template-columns:1fr;grid-template-areas:"momo" "talk" "clock";justify-items:center;text-align:center}.hwbub{text-align:center}.hwbub::before{display:none}.hwtalk{width:100%}.hwclock{width:100%}}
+
+.hwart svg{transition:transform .25s}.hwcard:hover .hwart svg{transform:scale(1.1) rotate(-5deg)}@media (prefers-reduced-motion: reduce){.hwart svg{transition:none}.hwcard:hover .hwart svg{transform:none}}

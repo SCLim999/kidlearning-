@@ -21,13 +21,7 @@
   --paper:radial-gradient(ellipse 60% 40% at 0% 0%,#FFE9D2,transparent 70%), radial-gradient(ellipse 55% 35% at 100% 100%,#E4F4E2,transparent 70%), var(--bg);
   color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"])[data-skin="story"]{
-  --bg:#211F3D; --dot:#2A2850; --surface:#302E58; --ink:#F4F0FF; --muted:#B9B3DE; --edge:#4A4680;
-  --sun:#E6C25E; --pink:#DB8AA0; --mint:#6FC49E; --sky:#5E97D2; --line:#3D3A6A; --good:#4FC98A; --bad:#F08A8A; --soft:#2A2850;
-  --s-en:#6FA6DA; --s-ms:#DB8AA0; --s-math:#E6C25E; --s-sci:#6FC49E; --s-cn:#E99A79; --s-world:#9F8EE0;
-  --w-sea:#2E5F86; --w-land:#5E9A55; --w-sand:#B89D63; --w-side:#8D7647; --w-landside:#467A40; --w-path:#A88C5E; --hib:#D9677A; --hib-deep:#A4495C; --hib-vein:#B85869;
-  --clay-drop:rgba(0,0,0,.5); --clay-dark:rgba(0,0,0,.24); --clay-light:rgba(255,255,255,.2);
-  --paper:radial-gradient(ellipse 60% 40% at 0% 0%,#2E2B58,transparent 70%), var(--bg); color-scheme:dark}}
+/* 绘本 is always bright (no system dark mode): the child's screen stays a happy daytime world */
 :root[data-theme="dark"][data-skin="story"]{
   --bg:#211F3D; --dot:#2A2850; --surface:#302E58; --ink:#F4F0FF; --muted:#B9B3DE; --edge:#4A4680;
   --sun:#E6C25E; --pink:#DB8AA0; --mint:#6FC49E; --sky:#5E97D2; --line:#3D3A6A; --good:#4FC98A; --bad:#F08A8A; --soft:#2A2850;
@@ -184,8 +178,8 @@
 
 /* ---- bright world for every page (default 绘本 skin, light mode): sky paper, drifting clouds, Fredoka headings, lifted cards ---- */
 :is(:root,.skin)[data-skin="story"]{--font:'Nunito','Baloo 2','PingFang SC',system-ui,sans-serif;--fh:'Fredoka','Baloo 2','PingFang SC',system-ui,sans-serif}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"])[data-skin="story"]{
-  --paper:radial-gradient(ellipse 120% 40% at 50% -18%,transparent 66%,rgba(255,158,173,.35) 67% 70%,rgba(255,217,90,.4) 71% 74%,rgba(141,227,177,.4) 75% 78%,rgba(101,199,247,.4) 79% 82%,transparent 83%),linear-gradient(#CDEEFF 0,#E9F8FF 220px,#FFF9EA 520px,#FFF9EA 100%)}}
+[data-skin="story"]{
+  --paper:radial-gradient(ellipse 120% 40% at 50% -18%,transparent 66%,rgba(255,158,173,.35) 67% 70%,rgba(255,217,90,.4) 71% 74%,rgba(141,227,177,.4) 75% 78%,rgba(101,199,247,.4) 79% 82%,transparent 83%),linear-gradient(#CDEEFF 0,#E9F8FF 220px,#FFF9EA 520px,#FFF9EA 100%)}
 :root[data-theme="light"][data-skin="story"]{--paper:radial-gradient(ellipse 120% 40% at 50% -18%,transparent 66%,rgba(255,158,173,.35) 67% 70%,rgba(255,217,90,.4) 71% 74%,rgba(141,227,177,.4) 75% 78%,rgba(101,199,247,.4) 79% 82%,transparent 83%),linear-gradient(#CDEEFF 0,#E9F8FF 220px,#FFF9EA 520px,#FFF9EA 100%)}
 [data-skin="story"] :is(h1,h2,h3,.btn,.pill,.mode b,.topic h3){font-family:var(--fh,inherit)}
 [data-skin="story"] :is(.topic,.mode,.item,.mcard,.feat,.panel.row){transition:transform .18s,box-shadow .18s}
@@ -195,6 +189,9 @@
 html:not([data-scene]) [data-skin="story"] #app::before,html:not([data-scene])[data-skin="story"] body::before{content:'';position:fixed;left:0;top:0;width:100%;height:150px;pointer-events:none;z-index:0;
   background:radial-gradient(ellipse 60px 22px at 12% 40px,#fff 0 98%,transparent 100%),radial-gradient(ellipse 42px 16px at 17% 52px,#fff 0 98%,transparent 100%),radial-gradient(ellipse 70px 24px at 78% 80px,#fff 0 98%,transparent 100%),radial-gradient(ellipse 46px 16px at 84% 94px,#fff 0 98%,transparent 100%);opacity:.8;animation:hwSky 40s ease-in-out infinite alternate}
 @keyframes hwSky{to{transform:translateX(40px)}}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"])[data-skin="story"] body::before{display:none}}
 :root[data-theme="dark"][data-skin="story"] body::before{display:none}
 @media (prefers-reduced-motion: reduce){html[data-skin="story"] body::before{animation:none}}
+
+html[data-scene][data-skin="plum"]{--scene-tint:transparent}
+/* keep every token of 绘本 light even when the device is in dark mode */
+:is(:root,.skin)[data-skin="story"]{--st-grey:#D9DCE6;--ms-ns:#D9DCE6;--ms-learn:#FFB38A;--ms-prac:#7CC4FF;--ms-mast:#4CC98A;--custom:#FFE9A8;--fb-ok:#DDF6E8;--fb-okline:#4CC98A;--fb-try:#FFF2CF;--fb-tryline:#E9B85B}
