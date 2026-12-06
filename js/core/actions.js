@@ -158,6 +158,8 @@ app.addEventListener('click',e=>{
     case 'again':G&&G.station!=null?startStation(G.station):isMG(view.mode)?startMath(G.game,G.level):view.mode==='kboss'?startKBoss(view.world,view.ch):view.mode==='mist'?startMist():view.mode==='tutor'?startTutor():view.mode==='test'?startTest():startGame(view.mode);break;
     case 'subj':S.subj=v||'math';touch();sTap();render();speak({sci:'我们来学科学！',cn:'我们来学华文！'}[S.subj]||'我们来学数学！','zh');break;
     case 'mtopic':sTap();go({name:'mtopic',game:v});break;
+    case 'ttab':{const n=+v;if(n>=1&&n<=12){TTAB=n;sTap();render()}break}
+    case 'ttsay':speak(Array.from({length:12},(_,i)=>`${i+1}乘${TTAB}等于${(i+1)*TTAB}`).join('，'),'zh');break;
     case 'mplay':startMath(view.game,+v);break;
     case 'mhint':cur().hint=true;render();break;
     case 'fs':fsOff=!!fsEl();fsSet(!fsEl());break;

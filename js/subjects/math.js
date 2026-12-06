@@ -132,6 +132,13 @@ const MG={
    const k=pick([2,3,4,5,10]),m=rnd(1,10),ans=k*m;
    return{title:`${m} × ${k} = ?`,say:`${m}乘${k}等于多少？`,html:h=>h?`<div class="hintbox">💡 ${k} 个 ${k} 个数：${Array.from({length:m},(_,i)=>k*(i+1)).map((v,i)=>i===m-1?'?':v).join('、')}</div>`:'',ans,
     opts:nearOpts(ans,0,100,[k,1,2]),explain:`${m} 个 ${k}：${Array.from({length:m},(_,i)=>k*(i+1)).join('、')}，所以 ${m} × ${k} = <b>${ans}</b>`,sayAns:`${m}乘${k}等于${ans}`}}},
+ times:{yr:2,zh:'乘法表 1–12',e:'🔢',hue:'#FFE08A',d:'背熟 1 到 12 的乘法表',l1:'乘法表 1–5 和 10',l2:'乘法表 6–12',l3:'1–12 全部，还有 ? × 7 = 56',how:'乘法表就是「几个几」：3 × 4 就是 3 个 4，4、8、12，等于 12。先选一个表，按 🔊 一起念，再来答题。小秘诀：乘法前后交换答案一样，3 × 4 = 4 × 3。',extra:()=>timesTable(),
+  gen:L=>{const k=L===1?pick([1,2,3,4,5,10]):L===2?rnd(6,12):rnd(2,12),m=rnd(1,L===1?10:12),p=k*m,skip=n=>Array.from({length:n},(_,i)=>k*(i+1));
+   if(L===3&&Math.random()<0.4){const left=Math.random()<0.5,t=left?`? × ${k} = ${p}`:`${k} × ? = ${p}`;
+    return{title:t,say:left?`几乘${k}等于${p}？`:`${k}乘几等于${p}？`,html:h=>h?`<div class="hintbox">💡 ${k} 个 ${k} 个数，数到 ${p}：${skip(Math.min(m,12)).join('、')}</div>`:'',ans:m,opts:nearOpts(m,1,12,[1,2,3]),
+     explain:`${left?m+' × '+k:k+' × '+m} = ${p}，所以 ? 是 <b>${m}</b>`,sayAns:`${left?m+'乘'+k:k+'乘'+m}等于${p}`}}
+   return{title:`${m} × ${k} = ?`,say:`${m}乘${k}等于多少？`,html:h=>h?`<div class="hintbox">💡 ${k} 个 ${k} 个数：${skip(m).map((v,i)=>i===m-1?'?':v).join('、')}</div>`:'',ans:p,
+    opts:nearOpts(p,0,144,[k,m,1,10]),explain:`${m} 个 ${k}：${skip(m).join('、')}，所以 ${m} × ${k} = <b>${p}</b>`,sayAns:`${m}乘${k}等于${p}`}}},
  div:{yr:2,fig:'divide',zh:'除法',e:'➗',hue:'#FFB3B3',d:'平分给大家',l1:'看图：平分',l2:'除法 ÷ 2、3、4、5、10',how:'除法就是平分：每个人分到一样多。12 个分给 3 个人，每人 4 个，写成 12 ÷ 3 = 4。想乘法也可以：3 × ? = 12。',
   gen:L=>{if(L===1){const pp=rnd(2,4),each=rnd(1,5),tot=pp*each,e=pick(['🍬','🍪','🍓','⭐','🎈']);
      return{title:`${tot} 个${e}平分给 ${pp} 个人，每人几个？`,say:`${tot}个，平分给${pp}个人，每人分到几个？`,html:h=>(h?`<div class="eq">${Array.from({length:pp},(_,i)=>`<span class="grp">${PEOPLE[i]} ${objs(each,e)}</span>`).join('')}</div><div class="hintbox">💡 一个一个轮流分，每人分到一样多</div>`:`<div>${objs(tot,e,{row:6})}</div><div style="font-size:44px">${PEOPLE.slice(0,pp).join(' ')}</div>`),ans:each,
@@ -172,3 +179,10 @@ const mathCards=()=>byYear(Object.entries(MG),gameCard);
 function mathPanel(){const rows=Object.entries(MG).map(([k,g])=>{const r=S.math[k]||{c:0,w:0},t=r.c+r.w,acc=t?Math.round(r.c*100/t):0;
   return `<div style="font-weight:700">${g.e} ${g.zh}${g.yr===2?' <span class="zh" style="font-size:13px">二年级</span>':''}</div><div class="mrow"><div class="meter"><i style="width:${acc}%;background:var(--sun)"></i></div>${t?'答对 '+r.c+' 题 · '+acc+'%':'还没玩过'}</div>`}).join('');
   return `<div class="panel"><h2>数学 🔢</h2><div class="zh" style="font-size:14px;margin:-6px 0 10px">黄色条＝第一次就答对的比例</div><div class="bars2">${rows}</div></div>`}
+
+/* 乘法表 1–12 game page: pick a table, see it and hear it read aloud */
+let TTAB=2;
+function timesTable(){const k=TTAB;
+  return `<div class="panel" style="margin-top:18px"><h2>📋 乘法表</h2><div class="ttpick">${Array.from({length:12},(_,i)=>`<button class="btn ${i+1===k?'sun':''}" data-act="ttab" data-v="${i+1}" aria-pressed="${i+1===k}">${i+1}</button>`).join('')}</div>
+  <div class="ttlist">${Array.from({length:12},(_,i)=>`<div>${i+1} × ${k} = <b>${(i+1)*k}</b></div>`).join('')}</div>
+  <button class="btn" data-act="ttsay">🔊 一起念 ${k} 的乘法表</button></div>`}

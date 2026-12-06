@@ -571,3 +571,7 @@ h2{font-size:26px;margin-bottom:12px}
 @media (prefers-reduced-motion: reduce){.dpad .dir.glow{animation:none}.acol.on{transform:none}}
 .artwrap.dirw figure{max-width:300px}
 @media (max-width:560px){.artwrap.dirw figure{max-width:250px;flex-basis:160px}.dchip{min-width:38px;height:40px;font-size:20px}.dpad{margin-top:10px}}
+
+/* 乘法表 1–12 game page */
+.ttpick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.ttpick .btn{min-width:52px;min-height:48px;padding:6px 10px;font-size:20px}
+.ttlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 16px;font-size:22px;font-weight:700;margin-bottom:12px}
