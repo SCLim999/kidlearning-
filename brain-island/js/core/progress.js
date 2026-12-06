@@ -7,7 +7,7 @@
    · history keeps the last 200 rounds (game, level, first-try right, total, seconds, day) for the Phase 4 reports. */
 const LEVELS = ['easy', 'medium', 'hard'];
 function starsFor(correct, total) { const r = total ? correct / total : 0; return r >= 0.9 ? 3 : r >= 0.7 ? 2 : 1; }
-function levelOpen(id, lvl) { const g = BI.save.games[id]; if (lvl === 'easy') return true; const prev = LEVELS[LEVELS.indexOf(lvl) - 1]; return !!g && g.best[prev] > 0; }
+function levelOpen(id, lvl) { const g = BI.save.games[id]; if (lvl === 'easy') return true; if (ISLANDS.some(is => FREE_ISLANDS.includes(is.id) && is.games.includes(id))) return true; const prev = LEVELS[LEVELS.indexOf(lvl) - 1]; return !!g && g.best[prev] > 0; }
 function recordResult(id, lvl, r) {
   const s = BI.save, g = s.games[id] || (s.games[id] = { plays: 0, best: { easy: 0, medium: 0, hard: 0 } });
   const stars = clamp(r.stars || starsFor(r.correct, r.total), 1, 3), before = g.best[lvl] || 0, beforeTotal = s.stars;

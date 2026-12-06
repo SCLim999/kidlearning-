@@ -72,7 +72,7 @@ function stScene(){const c=STORY[ST.ch],s=c.sc[ST.i],a=s[2];
   if(typeof a==='object'&&!stBag().includes(a.use))stGive(a.use)}
 function stGive(k){if(!isObj(k))return;S.story=S.story||{done:{},bag:[]};if(!S.story.bag.includes(k))S.story.bag.push(k);touch()}
 function stText(t){return t.replace(/\{n\}/g,S.name||'你')}
-function startStory(ch){if(overLimit()){showRest();return}if(ch>0&&!stDone()[STORY[ch-1].id])return;
+function startStory(ch){if(overLimit()){showRest();return}if(!STORY[ch])return;
   ST={ch,i:0,t0:Date.now(),ok:0,n:0};stScene();go({name:'story'});const tx=stText(STORY[ch].sc[0][1]);setTimeout(()=>speak(tx,'zh'),300)}
 function stAnswer(i,el){const q=ST.q;if(ST.solved)return;const ok=q.opts[i].v===q.ans;
   if(ok){ST.solved=true;if(!q.use){ST.n++;if(!ST.missed){ST.ok++;q.wq?recordWord(q.w,true,q.lang):recordMath(q.g,true)}}
@@ -88,7 +88,7 @@ function stArt(art){try{return [...new Intl.Segmenter('zh',{granularity:'graphem
 function vStoryMap(){const d=stDone(),bag=stBag(),n=STORY.filter(c=>d[c.id]).length;
   return bar('home')+`<div class="panel row" style="background:var(--s-en)"><span style="font-size:64px">📖</span><div style="flex:1;min-width:200px"><h1 style="font-size:32px">彩虹岛历险记</h1><div style="font-weight:700">找回 ${n} / 7 颗知识星</div></div><button class="btn" data-act="home">⬅ 回家</button></div>
   <div class="panel row"><span style="font-size:52px">🐢</span><div class="sttext" style="flex:1;min-width:200px">龟爷爷说：「调皮的灰灰怪偷走了彩虹群岛的七颗知识星，岛上的颜色全都变灰了！${esc(S.name||'小朋友')}，请你和 Momo 一起出发，用学过的知识帮朋友们过难关，再把颜色涂回去吧！」</div><button class="btn round" data-act="stread" data-v="intro" aria-label="读出来">🔊</button></div>
-  <div class="stmap">${STORY.map((c,i)=>{const lock=i>0&&!d[STORY[i-1].id];return `<button class="topic stisle ${d[c.id]?'':'grey'}" style="background:${c.hue}" data-act="stch" data-v="${i}" ${lock?'disabled':''}>
+  <div class="stmap">${STORY.map((c,i)=>{const lock=false;return `<button class="topic stisle ${d[c.id]?'':'grey'}" style="background:${c.hue}" data-act="stch" data-v="${i}" ${lock?'disabled':''}>
     <div class="ic">${lock?'🔒':c.e}</div><h3>${i+1}. ${esc(c.zh)}</h3><div class="t2">${c.fr} ${esc(c.frn)} · ${c.sub}</div><div class="cnt">${d[c.id]?c.star+' 已找回 · 再玩一次':lock?'先完成上一个岛':'▶ 出发！'}</div></button>`}).join('')}</div>
   <div class="panel"><h2>🎒 我的背包</h2>${bag.length?`<div class="bag">${bag.map(k=>`<span class="pill" title="${SOBJ[k][2]}">${SOBJ[k][0]} ${SOBJ[k][1]}</span>`).join('')}</div>`:'<p class="zh" style="margin:0">还没有宝物，去冒险找宝物吧！</p>'}
    ${bag.length>=3?`<button class="btn sun big" data-act="sttell" style="margin-top:12px">🎭 用宝物讲故事</button>`:`<p class="zh" style="margin:8px 0 0">集齐 3 样宝物，就可以用宝物讲自己的故事。</p>`}</div>

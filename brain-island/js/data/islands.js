@@ -1,10 +1,12 @@
 /* The world: six islands, their games and badges. Names and descriptions are i18n keys (island.<id>.name …), never text.
-   unlock = total stars needed to open the island (Math Island and Memory Forest are open from the start).
+   unlock = total stars needed to open the island (Math Island, Memory Forest and Logic Island are open from the start; Logic Island's games also have all three levels open, see FREE_ISLANDS).
    pos = where the island sits on the map: L for the wide (landscape) map 1180×620, P for the tall (portrait) map 600×1040. */
+/* islands whose games let the child pick any level straight away (levelOpen) */
+const FREE_ISLANDS = ['logic'];
 const ISLANDS = [
   { id: 'math', icon: '🔢', guide: '🦊', unlock: 0, skill: 'skill.math', games: ['numberQuest', 'mathAdventure'], decor: 'tower', L: [140, 430], P: [170, 920] },
   { id: 'memory', icon: '🧠', guide: '🐘', unlock: 0, skill: 'skill.memory', games: ['memoryFlip', 'sequenceHero'], decor: 'forest', L: [320, 190], P: [430, 760] },
-  { id: 'logic', icon: '🧩', guide: '🦉', unlock: 6, skill: 'skill.logic', games: ['patternDetective', 'logicBridge'], decor: 'castle', L: [500, 430], P: [170, 590] },
+  { id: 'logic', icon: '🧩', guide: '🦉', unlock: 0, skill: 'skill.logic', games: ['patternDetective', 'logicBridge'], decor: 'castle', L: [500, 430], P: [170, 590] },
   { id: 'visual', icon: '🔷', guide: '🐙', unlock: 12, skill: 'skill.visual', games: ['shapeMaster', 'puzzleExplorer'], decor: 'pyramids', L: [680, 190], P: [430, 420] },
   { id: 'focus', icon: '🔍', guide: '🦅', unlock: 18, skill: 'skill.focus', games: ['hiddenTreasure', 'colorRush'], decor: 'lighthouse', L: [860, 430], P: [170, 250] },
   { id: 'creative', icon: '🎨', guide: '🦜', unlock: 24, skill: 'skill.creative', games: ['storyBuilder', 'designIsland'], decor: 'rainbow', L: [1040, 190], P: [430, 95] }
