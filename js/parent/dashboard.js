@@ -47,6 +47,7 @@ function vAdmin(){const ids=Object.keys(ALL.kids),id=ALL.kids[view.kid]?view.kid
   <div class="panel"><h2>${esc(k.avatar)} ${esc(k.name)} 的总览</h2><div class="stats">
     ${tile(A.days,'📅 学习天数')}${tile(A.mins,'⏱️ 总共分钟')}${tile('⭐ '+k.stars,'星星')}${tile(A.acc==null?'–':A.acc+'%','🎯 第一次就答对')}${(K0=>tile(K0.en.words.mast+' / '+K0.ms.words.mast,'🏅 已掌握的英文 / 国文词'))(knowledge(k))}${tile(A.last?fmtK(dk(A.last)):'–','🕒 最近一次')}</div></div>
   ${vAnalytics(k)}
+  ${vMbtiPanel(k)}
   <div class="panel"><h2>重点发现 🔍</h2>${sum.length?`<div class="ins"><div><h3>💪 强项</h3>${A.strong.length?`<ul>${A.strong.map(x=>`<li>${esc(x.name)} — <b>${x.acc}%</b> <span class="zh">（${x.n} 题）</span></li>`).join('')}</ul>`:'<p class="zh" style="margin:0">再多玩一点就看得出来</p>'}</div>
     <div><h3>🧩 需要帮忙</h3>${A.weak.length?`<ul>${A.weak.map(x=>`<li>${esc(x.name)} — <b>${x.acc}%</b> <span class="zh">（${x.n} 题）</span></li>`).join('')}</ul>`:'<p class="zh" style="margin:0">目前没有明显的弱项 👍</p>'}</div>
     <div><h3>❤️ 兴趣</h3><ul>${A.bySubj.filter(x=>SUBCOL[x.s]).slice(0,2).map(x=>`<li>最常选 ${SNAME[x.s]}（${x.n} 次）</li>`).join('')}${A.fav.slice(0,2).map(x=>`<li>喜欢玩 ${esc(x.name)}（${x.n} 次）</li>`).join('')}</ul></div></div>

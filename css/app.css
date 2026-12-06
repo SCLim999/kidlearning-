@@ -647,3 +647,16 @@ h2{font-size:26px;margin-bottom:12px}
 .hgrid{border-collapse:separate;border-spacing:2px;font-size:11px;font-weight:700}.hgrid td{padding:3px 1px;text-align:center;border-radius:4px;background:color-mix(in srgb,var(--sky) 40%,var(--surface));min-width:30px}.hgrid td.k{background:#E8643C;color:#fff}
 .jars{display:flex;gap:26px;justify-content:center;align-items:flex-end}.jarw{display:flex;flex-direction:column;align-items:center;gap:4px}.jarw b{font-size:20px}.jar{width:92px;height:auto}.stk{width:92px;height:auto}
 .rrow{display:flex;align-items:center;gap:10px;font-size:22px;padding:6px 10px;border-radius:12px;background:color-mix(in srgb,var(--mint) 30%,var(--surface));flex-wrap:wrap}.rrow .rn{font-size:34px;font-weight:800;letter-spacing:2px}.rrow .rn u{color:var(--bad);text-decoration:none;border-bottom:4px solid var(--bad)}.rrow .rt{font-size:34px;color:var(--good)}.rrow em{font-style:normal;font-size:16px;background:var(--sun);color:#2A2F6B;padding:2px 8px;border-radius:8px;font-weight:700}
+
+/* 🔮 性格小侦探 */
+.mbstage{max-width:720px;margin:0 auto}
+.mbopts{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}@media (min-width:640px){.mbopts{grid-template-columns:1fr 1fr}}
+.mbcard{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:150px;padding:16px 12px;text-align:center;white-space:normal}
+.mbcard.a{background:color-mix(in srgb,var(--sky) 40%,var(--surface))}.mbcard.b{background:color-mix(in srgb,var(--pink) 40%,var(--surface))}
+.mbe{font-size:56px;line-height:1}.mbt{font-size:21px;font-weight:800;line-height:1.3}
+.mbres{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.mbbig{font-size:92px;line-height:1}.mbcode{display:inline-block;font-weight:800;letter-spacing:4px;background:var(--surface);padding:2px 12px;border-radius:999px;margin:4px 0}
+.mbdim{margin:12px 0}.mbdl{display:flex;justify-content:space-between;font-size:16px}.mbbar{display:flex;height:16px;border-radius:999px;overflow:hidden;border:2px solid var(--line);margin:4px 0}
+.mbbar .mba{background:var(--dm2,#5C6BC0)}.mbbar .mbb{background:var(--dm4,#FF7043)}.mbdn{font-size:15px}
+.mbgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}.mbgrid>div{background:color-mix(in srgb,var(--mint) 25%,var(--surface));border-radius:14px;padding:10px 14px}.mbgrid h3{margin:0 0 6px;font-size:18px}.mbgrid p,.mbgrid ul{margin:0;font-size:17px}.mbgrid ul{padding-left:20px}
+.mbwarn{font-size:15px;color:var(--muted);background:var(--fb-try);border-radius:12px;padding:10px 14px}.mbnote{margin:0 0 6px}
+.mbletters{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.mbl{background:color-mix(in srgb,var(--sky) 25%,var(--surface));border-radius:14px;padding:10px 14px}.mbl h4{margin:0 0 6px;font-size:18px}.mbl p{margin:4px 0;font-size:16px}

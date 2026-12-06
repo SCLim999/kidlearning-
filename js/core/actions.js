@@ -83,6 +83,15 @@ app.addEventListener('click',e=>{
     case 'malware':sTap();openMalware();break;
     case 'mist':sTap();go({name:'mist'});break;
     case 'tutor':sTap();go({name:'tutor'});break;
+    case 'mbti':sTap();MB.step=MB.step==='q'?'intro':MB.step;go({name:'mbti'});break;
+    case 'mbstart':mbStart(v);break;
+    case 'mbans':mbAnswer(+v);break;
+    case 'mbback':mbBack();break;
+    case 'mbsay':mbSay();break;
+    case 'mbquit':if(MB.i>0&&!confirm('要离开吗？这次的答案不会保存。'))return;MB.step='intro';render();break;
+    case 'mbparent':MB.showParent=!MB.showParent;render();break;
+    case 'mbshow':MB.step='res';MB.type=S.mbti.type;MB.sc=S.mbti.sc;MB.showParent=false;render();break;
+    case 'mbspeak':if(S.mbti&&MBT[S.mbti.type])speak(`${S.name||'你'}，你是${MBT[S.mbti.type][1]}！${MBT[S.mbti.type][2]}`,'zh');break;
     case 'worlds':sTap();go({name:'worlds'});break;
     case 'brainisland':sTap();saveLocal();location.href='brain-island/';break;
     case 'world':sTap();if(WORLDS.some(x=>x.id===v))go({name:'world',w:v});break;

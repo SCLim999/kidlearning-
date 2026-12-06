@@ -26,6 +26,7 @@ hosted on GitHub Pages: https://sclim999.github.io/kidlearning-/
   | `js/games/hunt3d.js` | 学习世界 3D 寻宝 (`startHunt`, `vHunt`, `huntQuestion`, `huntMount3d`) |
   | `js/games/story.js`, `worlds.js`, `art.js`, `review.js`, `malware.js`, `saycheck.js` | 彩虹岛历险记; 学习世界 + 创作工坊; 🎨 填色画画; 错题本, 小测, print, letter; 病毒猎人 ticket; 说说看 |
   | `js/learning/tutor.js` | Momo 小老师 |
+| `js/learning/mbti.js` | 🔮 性格小侦探: kid-friendly MBTI-style quiz (24 either/or scene questions `MBQ`, 4 dimensions `MBDIM`, 16 types `MBT` with animal nicknames, role names and famous people `MBX`, per-letter learning/communication/growth notes `MBL` from the Myers-Briggs summary sheet); `mbStart(by)` kid or parent answers, state in memory `MB`, result in `S.mbti {d,type,sc,by,hist}` (sanitized in `fixKid`, +3 ⭐ the first time); `vMbti` (intro / question / result with a 「给家长看」 page), `vMbtiPanel(k)` in the parent dashboard; entry card `mbti` in 「更多好玩的」. Always framed as for fun, not a diagnosis. |
   | `js/analytics/analytics.js` | learning analytics (`knowledge`, `retention`, `trends`, `nextSteps`, `vAnalytics`) |
   | `js/parent/dashboard.js`, `pin.js`, `wordlists.js` | 家长后台, parent PIN, 学校词表 |
   | `js/core/actions.js` | the delegated click/key handlers, `render()` call, start-up |

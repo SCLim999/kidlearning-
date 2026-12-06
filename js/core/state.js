@@ -1,6 +1,6 @@
 /* ---------------- state ---------------- */
 const KEY='momo-learn.v1';
-function blank(){return{v:1,name:'',avatar:'🐼',lang:'en',showZh:true,sound:true,goal:10,stars:0,days:{},words:{},sessions:[],math:{},sci:{},cn:{},world:{},subj:'lang',bamboo:0,bambooInit:1,adv:{done:{}},missions:{date:'',done:[]},limit:0,custom:[],autoLook:true,mist:{w:{},m:{}},tests:[],letterWk:'',pet:{owned:[],wear:{},bg:'sky',fed:0,happy:60},skin:'story',story:{done:{},bag:[]},lv:{},rpg:{boss:{},made:[],cdone:{}},updatedAt:0}}
+function blank(){return{v:1,name:'',avatar:'🐼',lang:'en',showZh:true,sound:true,goal:10,stars:0,days:{},words:{},sessions:[],math:{},sci:{},cn:{},world:{},subj:'lang',bamboo:0,bambooInit:1,adv:{done:{}},missions:{date:'',done:[]},limit:0,custom:[],autoLook:true,mist:{w:{},m:{}},tests:[],letterWk:'',pet:{owned:[],wear:{},bg:'sky',fed:0,happy:60},skin:'story',story:{done:{},bag:[]},mbti:null,lv:{},rpg:{boss:{},made:[],cdone:{}},updatedAt:0}}
 /* Saves can come from a backup file someone else made, so every field is checked and coerced here:
    numbers become numbers, ids/dates must match a pattern, text is length-limited (and still escaped when shown). */
 const num=(v,d)=>{v=+v;return Number.isFinite(v)?v:(d||0)},str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
@@ -38,6 +38,7 @@ function fixKid(k){const b=blank();
   k.adv={done:cleanMap(obj(k.adv).done,v=>v?true:undefined,/^\d{1,3}$/)};
   const rp=obj(k.rpg);const hunt=cleanMap(rp.hunt,v=>{v=obj(v);return DATE_RE.test(v.d)?{d:v.d,f:[...new Set((Array.isArray(v.f)?v.f:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<3))]}:undefined},/^(en|ms|math|sci|cn):\d{1,2}$/);k.rpg={hunt,boss:cleanMap(rp.boss,v=>Math.max(0,Math.min(20,num(v))),/^(en|ms|math|sci|cn):\d{1,2}$/),cdone:cleanMap(rp.cdone,v=>v?1:undefined,/^(house|zoo|plant|kampung|card)$/),
     made:(Array.isArray(rp.made)?rp.made:[]).filter(x=>x&&/^(house|zoo|plant|kampung|card)$/.test(x.k)).slice(0,20).map(x=>({k:x.k,t:num(x.t),txt:str(x.txt,400),art:str(x.art,200)}))};
+  {const mb=obj(k.mbti),TY=/^[EI][SN][TF][JP]$/;k.mbti=TY.test(mb.type)&&DATE_RE.test(mb.d)?{d:mb.d,type:mb.type,by:mb.by==='parent'?'parent':'kid',sc:Object.fromEntries('EISNTFJP'.split('').map(c=>[c,Math.max(0,Math.min(6,Math.round(num(obj(mb.sc)[c]))))])),hist:(Array.isArray(mb.hist)?mb.hist:[]).filter(h=>h&&TY.test(h.type)&&DATE_RE.test(h.d)).map(h=>({d:h.d,type:h.type,by:h.by==='parent'?'parent':'kid'})).slice(-10)}:null}
   const sy=obj(k.story);k.story={done:cleanMap(sy.done,v=>v?1:undefined,/^c[1-9]$/),bag:[...new Set((Array.isArray(sy.bag)?sy.bag:[]).filter(x=>typeof x==='string'&&/^[a-z]{2,12}$/.test(x)))].slice(0,30)};
   const ms=obj(k.missions);k.missions={date:DATE_RE.test(ms.date)?ms.date:'',done:(Array.isArray(ms.done)?ms.done:[]).map(Number).filter(Number.isInteger).slice(0,10)};
   const pt=obj(k.pet),pid=v=>/^[a-z-]{1,20}$/.test(v)?v:null;k.pet={owned:(Array.isArray(pt.owned)?pt.owned:[]).map(pid).filter(Boolean),wear:cleanMap(pt.wear,v=>pid(v),/^[a-z]{1,10}$/),bg:pid(pt.bg)||'sky',fed:num(pt.fed),happy:num(pt.happy,60)};
