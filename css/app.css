@@ -660,3 +660,4 @@ h2{font-size:26px;margin-bottom:12px}
 .mbgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}.mbgrid>div{background:color-mix(in srgb,var(--mint) 25%,var(--surface));border-radius:14px;padding:10px 14px}.mbgrid h3{margin:0 0 6px;font-size:18px}.mbgrid p,.mbgrid ul{margin:0;font-size:17px}.mbgrid ul{padding-left:20px}
 .mbwarn{font-size:15px;color:var(--muted);background:var(--fb-try);border-radius:12px;padding:10px 14px}.mbnote{margin:0 0 6px}
 .mbletters{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.mbl{background:color-mix(in srgb,var(--sky) 25%,var(--surface));border-radius:14px;padding:10px 14px}.mbl h4{margin:0 0 6px;font-size:18px}.mbl p{margin:4px 0;font-size:16px}
+.mbsw{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}

@@ -69,10 +69,10 @@ const MBL={
  F:['重感情 F','在和谐、被鼓励的环境里学得最好；和老师、同学的关系很重要。','先肯定、先说谢谢，再提要求；说说这件事对别人的影响。','怕冲突，可能为了和气不说真话：教他礼貌地说出自己的想法。'],
  J:['有计划 J','喜欢先计划、早点完成，笔记整齐，一次专心做一件事。','准时、按计划，有清楚的时间表；少给「惊喜」。','计划被打乱会不舒服：偶尔练习「换个方法也可以」。'],
  P:['爱自由 P','喜欢自由、有弹性，会同时做几件事，有「最后一刻」的冲劲。','把事情当成可以选择的选项，说话轻松有趣，多给一点时间。','容易拖延、赶不及：把大功课分成小目标，每个目标有小期限。']};
-let MB={step:'intro',i:0,ans:[],flip:[],by:'kid',order:[],showParent:false};
+let MB={step:'intro',i:0,ans:[],flip:[],by:'kid',order:[],showParent:false,pv:'short'};
 const mbThem=(txt,by)=>by==='parent'?String(txt).replace(/你们/g,'孩子们').replace(/你/g,'孩子'):txt;
 function mbOrder(){/* interleave: E/I, S/N, T/F, J/P, E/I … (questions are stored in that order already) */return MBQ.map((q,i)=>i)}
-function mbStart(by){if(overLimit()){showRest();return}MB={step:'q',i:0,ans:[],flip:MBQ.map(()=>Math.random()<.5),by:by==='parent'?'parent':'kid',order:mbOrder(),showParent:false};go({name:'mbti'});mbSay()}
+function mbStart(by){if(overLimit()){showRest();return}MB={step:'q',i:0,ans:[],flip:MBQ.map(()=>Math.random()<.5),by:by==='parent'?'parent':'kid',order:mbOrder(),showParent:false,pv:MB.pv||'short'};go({name:'mbti'});mbSay()}
 function mbSay(){const qi=MB.order[MB.i];if(qi==null)return;const q=MBQ[qi],o=MB.flip[MB.i]?[q[3],q[2]]:[q[2],q[3]];speak(mbThem(q[1],MB.by)+'。'+mbThem(o[0][1],MB.by)+'。还是。'+mbThem(o[1][1],MB.by),'zh')}
 function mbAnswer(side){const qi=MB.order[MB.i];if(qi==null)return;const q=MBQ[qi],flip=MB.flip[MB.i],pickFirst=(side===0)!==flip;/* side 0 = left card */
   MB.ans[MB.i]=pickFirst?0:1;sTap();
@@ -88,7 +88,20 @@ function mbBar(sc,d,by){const a=sc[d.a],b=sc[d.b],n=a+b,pa=Math.round(a*100/n),t
   return`<div class="mbdim"><div class="mbdl"><span>${d.e[0]} <b>${d.zh[0]}</b> ${d.a}</span><span>${d.b} <b>${d.zh[1]}</b> ${d.e[1]}</span></div>
   <div class="mbbar"><i class="mba" style="width:${pa}%"></i><i class="mbb" style="width:${100-pa}%"></i></div>
   <div class="mbdn zh">${tie?'两边都很像！':`比较像「${a>b?d.zh[0]:d.zh[1]}」：${a>b?d.say[0]:d.say[1]}`}</div></div>`}
-function mbParentHtml(type,sc,by,d){const t=MBT[type];
+const MBW='<p class="mbwarn">⚠️ 这个小测验是好玩的「偏好小侦探」，不是诊断，也不能决定孩子将来是什么样的人。孩子的性格还在长大，结果会改变，请当成聊天的话题，不要用来给孩子贴标签。</p>';
+/* 精简版 / 详细版 switch for the parent page (remembered in memory for this visit) */
+function mbParentHtml(type,sc,by,d){const full=MB.pv==='full',t=MBT[type];
+  const sw=`<div class="mbsw" role="group" aria-label="家长页版本"><button class="btn ${full?'':'sun'}" data-act="mbpv" data-v="short" aria-pressed="${!full}">精简版（1 分钟）</button><button class="btn ${full?'sun':''}" data-act="mbpv" data-v="full" aria-pressed="${full}">详细版</button></div>`;
+  if(full)return mbParentFull(type,sc,by,d).replace('</h2>','</h2>'+sw);
+  const lean=MBDIM.map(x=>{const a=sc[x.a],b=sc[x.b];return`<span class="pill">${x.e[a>=b?0:1]} ${a===b?x.zh[0]+'／'+x.zh[1]:a>b?x.zh[0]:x.zh[1]}</span>`}).join('');
+  return`<div class="panel mbparent"><h2>👨‍👩‍👧 给家长看：孩子的「${esc(type)}」${t[1]}</h2>${sw}
+  <p class="zh mbnote">${by==='parent'?'这次是家长根据平时的观察来选的。':'这次是孩子自己选的。'}${esc(t[2])}</p>
+  <div class="bag" style="margin:8px 0">${lean}</div>
+  <div class="mbgrid"><div><h3>🌟 优点</h3><ul>${t[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div><h3>📚 怎样学</h3><p>${t[4]}</p></div>
+   <div><h3>💬 家长小提示</h3><p>${t[5]}</p></div></div>
+  <p class="zh" style="font-size:14px;margin:10px 0 0">想知道四个字母的意思、沟通方法和名人，请按「详细版」。</p>${MBW}</div>`}
+function mbParentFull(type,sc,by,d){const t=MBT[type];
   return`<div class="panel mbparent"><h2>👨‍👩‍👧 给家长看：认识孩子的「${esc(type)}」</h2>
   <p class="zh mbnote">${by==='parent'?'这次是家长根据平时对孩子的观察来选的。':'这次是孩子自己选的。'}可以让家长和孩子各做一次，再一起看看有什么不一样，很有趣。</p>
   ${MBDIM.map(x=>mbBar(sc,x,by)).join('')}
