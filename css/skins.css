@@ -8,11 +8,11 @@
 /* 绘本 storybook (default since the visual redesign, docs/storybook-design.md): warm pastel paper, no hard outlines, clay buttons
    (soft drop + inner dark bottom + inner light top), pastel subject colours; night storybook in dark mode */
 :is(:root,.skin)[data-skin="story"]{
-  --bg:#FFF6E8; --dot:#F6E6CC; --surface:#FFFFFF; --ink:#2A2F6B; --muted:#6E6890; --edge:#E6D3B3;
-  --sun:#FFDE85; --pink:#F8A9BA; --mint:#9FE0BF; --sky:#7FBDF0; --line:#F0DFC4; --good:#3FB57A; --bad:#F07C7C; --soft:#FFF1DC;
-  --s-en:#A3CEF6; --s-ms:#F8A9BA; --s-math:#FFDE85; --s-sci:#9FE0BF; --s-cn:#FFB894; --s-world:#C9B9F3;
+  --bg:#FFF9EA; --dot:#F6E6CC; --surface:#FFFFFF; --ink:#24336B; --muted:#6E6890; --edge:#E6D3B3;
+  --sun:#FFD95A; --pink:#FF9EAD; --mint:#8DE3B1; --sky:#65C7F7; --line:#F0DFC4; --good:#3FB57A; --bad:#F07C7C; --soft:#FFF1DC;
+  --s-en:#9BDAFB; --s-ms:#FFB3BF; --s-math:#FFE27A; --s-sci:#A5EBC0; --s-cn:#D3C6F8; --s-world:#FFC9A3;
   --w-sea:#A9DDF2; --w-land:#BDE59E; --w-sand:#F7E1AE; --w-side:#E2C384; --w-landside:#8FC573; --w-path:#E9C98E;
-  --hib:#F2737F; --hib-deep:#C94C5C; --hib-vein:#D85B6B; --stamen:#FFDE85;
+  --hib:#F2737F; --hib-deep:#C94C5C; --hib-vein:#D85B6B; --stamen:#FFD95A;
   --clay-drop:rgba(96,62,40,.28); --clay-dark:rgba(70,44,28,.13); --clay-light:rgba(255,255,255,.62);
   --bw:0px; --rb:22px; --rp:30px;
   --shb:0 10px 18px -8px var(--clay-drop), inset 0 -6px 0 var(--clay-dark), inset 0 5px 0 var(--clay-light);
@@ -181,3 +181,20 @@
   --shp:0 12px 30px rgba(150,100,220,.2);
   --paper:radial-gradient(circle at 12% 12%,#fff 0 1.5%,transparent 2%), radial-gradient(circle at 88% 20%,#FFE9A8 0 1.2%,transparent 1.8%), radial-gradient(circle at 70% 8%,#fff 0 1%,transparent 1.5%), radial-gradient(ellipse 120% 60% at 50% -30%,transparent 62%,#FFB3C7 63% 66%,#FFE08A 67% 70%,#A6EBD4 71% 74%,#9CC8FF 75% 78%,transparent 79%), radial-gradient(ellipse 60% 18% at 15% 100%,#fff 0 98%,transparent 100%), radial-gradient(ellipse 60% 16% at 85% 102%,#FBE4FF 0 98%,transparent 100%), linear-gradient(#E8DBFF,#FBE9FF 60%,#FFF1F8); background-attachment:fixed; color-scheme:light;
 }
+
+/* ---- bright world for every page (default 绘本 skin, light mode): sky paper, drifting clouds, Fredoka headings, lifted cards ---- */
+:is(:root,.skin)[data-skin="story"]{--font:'Nunito','Baloo 2','PingFang SC',system-ui,sans-serif;--fh:'Fredoka','Baloo 2','PingFang SC',system-ui,sans-serif}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"])[data-skin="story"]{
+  --paper:radial-gradient(ellipse 120% 40% at 50% -18%,transparent 66%,rgba(255,158,173,.35) 67% 70%,rgba(255,217,90,.4) 71% 74%,rgba(141,227,177,.4) 75% 78%,rgba(101,199,247,.4) 79% 82%,transparent 83%),linear-gradient(#CDEEFF 0,#E9F8FF 220px,#FFF9EA 520px,#FFF9EA 100%)}}
+:root[data-theme="light"][data-skin="story"]{--paper:radial-gradient(ellipse 120% 40% at 50% -18%,transparent 66%,rgba(255,158,173,.35) 67% 70%,rgba(255,217,90,.4) 71% 74%,rgba(141,227,177,.4) 75% 78%,rgba(101,199,247,.4) 79% 82%,transparent 83%),linear-gradient(#CDEEFF 0,#E9F8FF 220px,#FFF9EA 520px,#FFF9EA 100%)}
+[data-skin="story"] :is(h1,h2,h3,.btn,.pill,.mode b,.topic h3){font-family:var(--fh,inherit)}
+[data-skin="story"] :is(.topic,.mode,.item,.mcard,.feat,.panel.row){transition:transform .18s,box-shadow .18s}
+@media (hover:hover){[data-skin="story"] :is(.topic,.mode,.feat):hover{transform:translateY(-5px)}}
+[data-skin="story"] .subhead{background-image:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,0) 60%)}
+[data-skin="story"] .panel{box-shadow:0 8px 0 rgba(36,51,107,.07),var(--shp)}
+html:not([data-scene]) [data-skin="story"] #app::before,html:not([data-scene])[data-skin="story"] body::before{content:'';position:fixed;left:0;top:0;width:100%;height:150px;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 60px 22px at 12% 40px,#fff 0 98%,transparent 100%),radial-gradient(ellipse 42px 16px at 17% 52px,#fff 0 98%,transparent 100%),radial-gradient(ellipse 70px 24px at 78% 80px,#fff 0 98%,transparent 100%),radial-gradient(ellipse 46px 16px at 84% 94px,#fff 0 98%,transparent 100%);opacity:.8;animation:hwSky 40s ease-in-out infinite alternate}
+@keyframes hwSky{to{transform:translateX(40px)}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"])[data-skin="story"] body::before{display:none}}
+:root[data-theme="dark"][data-skin="story"] body::before{display:none}
+@media (prefers-reduced-motion: reduce){html[data-skin="story"] body::before{animation:none}}
