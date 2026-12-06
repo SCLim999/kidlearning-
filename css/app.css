@@ -633,3 +633,12 @@ h2{font-size:26px;margin-bottom:12px}
 @keyframes p1kSwap{from{transform:translateX(var(--dx))}to{transform:none}}
 @keyframes p1kBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 @media (prefers-reduced-motion:reduce){.p1k .pa,.p1k.an .pa,.eyes b{animation:none!important}}
+
+/* 比较数目、排列数目、数列 (cmp3, skip3) */
+.cmprow{display:flex;align-items:flex-end;gap:10px;padding:6px 4px;border-bottom:2px dashed var(--line);width:100%}.cmpn{font-size:22px;min-width:52px}
+.cmpt td.hot{background:var(--sun);color:#2A2F6B;font-weight:800;animation:p1kHot 1s ease-in-out 3}.cmpt th:first-child{font-size:20px}
+@keyframes p1kHot{50%{transform:scale(1.18)}}
+.bags{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:flex-end}.bags>div{display:flex;flex-direction:column;align-items:center;gap:2px}.bags small{font-size:17px;font-weight:800;padding:2px 8px;border-radius:8px;background:color-mix(in srgb,var(--sun) 50%,var(--surface))}.bags em{font-style:normal;font-size:14px;font-weight:800;color:var(--good);min-height:18px}
+.p1k.an .pa.draw{stroke-dasharray:1;animation-name:p1kDraw;animation-duration:.5s}
+@keyframes p1kDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.cmpt td.hot{animation:none!important}}
