@@ -84,9 +84,10 @@ function mbFinish(){const sc=mbScore(MB.ans),type=mbType(sc,MB.ans),d=dk(),first
   S.mbti={d,type,sc,by:MB.by,hist:[...((S.mbti&&S.mbti.hist)||[]),{d,type,by:MB.by}].slice(-10)};
   if(first)addStars(3);touch();MB.step='res';MB.showParent=false;MB.type=type;MB.sc=sc;sGood();render();
   const t=MBT[type];speak(`${S.name||'你'}，你是${t[1]}！${t[2]}`,'zh')}
-function mbBar(sc,d,by){const a=sc[d.a],b=sc[d.b],n=a+b,pa=Math.round(a*100/n),tie=a===b;
-  return`<div class="mbdim"><div class="mbdl"><span>${d.e[0]} <b>${d.zh[0]}</b> ${d.a}</span><span>${d.b} <b>${d.zh[1]}</b> ${d.e[1]}</span></div>
-  <div class="mbbar"><i class="mba" style="width:${pa}%"></i><i class="mbb" style="width:${100-pa}%"></i></div>
+function mbBar(sc,d,by){const a=sc[d.a],b=sc[d.b],n=Math.max(1,a+b),pa=Math.round(a*100/n),tie=a===b,wa=a>b,wb=b>a;
+  const side=(e,zh,l,c,pc,win)=>`<span class="mbside${win?' win':''}"><span class="mbe">${e}</span><b>${l} ${zh}</b><small>${pc}%${win?' ✔':''}</small></span>`;
+  return`<div class="mbdim"><div class="mbdl">${side(d.e[0],d.zh[0],d.a,a,pa,wa)}${side(d.e[1],d.zh[1],d.b,b,100-pa,wb)}</div>
+  <div class="mbbar" role="img" aria-label="${d.zh[0]} ${a} / ${d.zh[1]} ${b}">${a?`<i class="mba${wa?' win':''}" style="flex:${a}"><span>${a}</span></i>`:''}${b?`<i class="mbb${wb?' win':''}" style="flex:${b}"><span>${b}</span></i>`:''}</div>
   <div class="mbdn zh">${tie?'两边都很像！':`比较像「${a>b?d.zh[0]:d.zh[1]}」：${a>b?d.say[0]:d.say[1]}`}</div></div>`}
 const MBW='<p class="mbwarn">⚠️ 这个小测验是好玩的「偏好小侦探」，不是诊断，也不能决定孩子将来是什么样的人。孩子的性格还在长大，结果会改变，请当成聊天的话题，不要用来给孩子贴标签。</p>';
 /* 精简版 / 详细版 switch for the parent page (remembered in memory for this visit) */
