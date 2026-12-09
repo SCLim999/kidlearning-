@@ -82,6 +82,7 @@ app.addEventListener('click',e=>{
     case 'snapuse':{const x=snaps()[+v];if(x)applyRestore(normalize(x.data),x.day+' 的快照');break}
     case 'world':S.subj='world';touch();sTap();go({name:'subject'});speak('我们去环游世界！','zh');break;
     case 'malware':sTap();openMalware();break;
+    case 'fishing':sTap();openFishing();break;
     case 'mist':sTap();go({name:'mist'});break;
     case 'tutor':sTap();go({name:'tutor'});break;
     case 'mbti':sTap();MB.step=MB.step==='q'?'intro':MB.step;go({name:'mbti'});break;
@@ -203,10 +204,12 @@ render();
 /* stars won in Brain Island: show them now, and pick up new ones when coming back to this tab */
 function bridgeToast(n){if(n)setTimeout(()=>toast('🧠 Brain Island：⭐ +'+n+'　🎋 +'+n),500)}
 bridgeToast(BRIDGE_GOT);
-function bridgeCheck(){const n=applyBridge();if(n||ALL.kids[ALL.cur]!==S){S=ALL.kids[ALL.cur];touch();bridgeToast(n);if(!['game','duelplay'].includes(view.name))render()}}
+function fishToast(n){if(n)setTimeout(()=>toast('🎣 Momo 钓鱼乐：⭐ +'+n+'　🎋 +'+n),900)}
+{const f=applyFish();if(f){fishToast(f);render()}}
+function bridgeCheck(){const n=applyBridge(),f=applyFish();fishToast(f);if(n||f||ALL.kids[ALL.cur]!==S){S=ALL.kids[ALL.cur];touch();bridgeToast(n);if(!['game','duelplay'].includes(view.name))render()}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)bridgeCheck()});
 window.addEventListener('pageshow',e=>{if(e.persisted)bridgeCheck()});
-window.addEventListener('storage',e=>{if(e.key==='momo-bridge.v1'&&e.newValue&&e.newValue.length>12)bridgeCheck()});
+window.addEventListener('storage',e=>{if((e.key==='momo-bridge.v1'||e.key==='momo-fish-inbox')&&e.newValue&&e.newValue.length>12)bridgeCheck()});
 setTimeout(initCloud,0);
 setTimeout(initSync,0);
 /* offline: cache the app on GitHub Pages (needs https, or localhost for testing) */
