@@ -1,7 +1,7 @@
 /* ---------- 家长后台 parent dashboard (PIN only) ---------- */
-const SNAME={en:'🔤 英文',ms:'🇲🇾 国文',math:'🔢 数学',sci:'🔬 科学',cn:'🀄 华文',world:'🌍 环游世界',map:'🗺️ 冒险地图',mist:'📒 错题本',test:'📝 小测',duel:'⚔️ 对战',other:'其他'};
-const SUBCOL={en:'var(--s-en)',ms:'var(--s-ms)',math:'var(--s-math)',sci:'var(--s-sci)',cn:'var(--s-cn)',world:'var(--s-world)'};
-function sessSubj(r){const t=r.topic||'';if(/^(math|sci|cn|world):/.test(t))return t.split(':')[0];if(t.startsWith('boss:')||t.startsWith('kboss:'))return 'map';if(t==='mist'||t==='test'||t==='duel'||t==='tutor')return t;if(r.lang==='en'||r.lang==='ms')return r.lang;return 'other'}
+const SNAME={en:'🔤 英文',ms:'🇲🇾 国文',math:'🔢 数学',sci:'🔬 科学',cn:'🀄 华文',world:'🌍 环游世界',comp:'💻 电脑',map:'🗺️ 冒险地图',mist:'📒 错题本',test:'📝 小测',duel:'⚔️ 对战',other:'其他'};
+const SUBCOL={en:'var(--s-en)',ms:'var(--s-ms)',math:'var(--s-math)',sci:'var(--s-sci)',cn:'var(--s-cn)',world:'var(--s-world)',comp:'var(--s-comp)'};
+function sessSubj(r){const t=r.topic||'';if(/^(math|sci|cn|world|comp):/.test(t))return t.split(':')[0];if(t.startsWith('boss:')||t.startsWith('kboss:'))return 'map';if(t==='mist'||t==='test'||t==='duel'||t==='tutor')return t;if(r.lang==='en'||r.lang==='ms')return r.lang;return 'other'}
 const pct=(c,t)=>t?Math.round(c*100/t):null;
 function kidWeek(k,off){const ks=weekKeys(off);let stars=0,mins=0,c=0,w=0,days=0;ks.forEach(d=>{const r=k.days[d];if(!r)return;if(r.stars>0||r.secs>0)days++;stars+=r.stars||0;mins+=r.secs?Math.round(r.secs/60):(r.mins||0);c+=r.correct||0;w+=r.wrong||0});return{ks,stars,mins,acc:pct(c,c+w),days}}
 function adminStats(k){const A={};
@@ -9,19 +9,19 @@ function adminStats(k){const A={};
   const tc=dv.reduce((a,d)=>a+(d.correct||0),0),tw=dv.reduce((a,d)=>a+(d.wrong||0),0);A.acc=pct(tc,tc+tw);A.answers=tc+tw;
   const last=k.sessions.reduce((a,r)=>Math.max(a,r.t),0);A.last=last?new Date(last):null;
   // per subject accuracy
-  A.subj=['en','ms','math','sci','cn','world'].map(s=>{let c=0,w=0,tried=0,mast=0;
+  A.subj=['en','ms','math','sci','cn','world','comp'].map(s=>{let c=0,w=0,tried=0,mast=0;
     if(s==='en'||s==='ms')Object.entries(k.words).forEach(([key,r])=>{if(key.startsWith(s+':')){c+=r.c;w+=r.w;if(r.c+r.w)tried++;if(r.c>=MASTER)mast++}});
     else Object.values(k[s]||{}).forEach(r=>{c+=r.c;w+=r.w});return{s,c,w,n:c+w,acc:pct(c,c+w),tried,mast}});
   // items for strengths / weaknesses: word topics (per language) and each game
   const items=[];const tp={};Object.entries(k.words).forEach(([key,r])=>{const [l,t]=key.split(':');const id=l+':'+t;(tp[id]=tp[id]||{l,t,c:0,w:0});tp[id].c+=r.c;tp[id].w+=r.w});
   Object.values(tp).forEach(x=>{const t=T(x.t);if(t)items.push({name:SNAME[x.l]+' · '+t.zh,c:x.c,w:x.w})});
-  ['math','sci','cn','world'].forEach(s=>Object.entries(k[s]||{}).forEach(([g,r])=>{const gm=GAME(g);if(gm)items.push({name:SNAME[s]+' · '+gm.zh,c:r.c,w:r.w})}));
+  ['math','sci','cn','world','comp'].forEach(s=>Object.entries(k[s]||{}).forEach(([g,r])=>{const gm=GAME(g);if(gm)items.push({name:SNAME[s]+' · '+gm.zh,c:r.c,w:r.w})}));
   items.forEach(x=>{x.n=x.c+x.w;x.acc=pct(x.c,x.n)});const enough=items.filter(x=>x.n>=6);
   A.strong=enough.filter(x=>x.acc>=80).sort((a,b)=>b.acc-a.acc||b.n-a.n).slice(0,4);A.weak=enough.filter(x=>x.acc<80).sort((a,b)=>a.acc-b.acc).slice(0,4);
   // interests: what the child chooses to play, and when
   const ss=k.sessions;A.plays=ss.length;const by={};ss.forEach(r=>{const s=sessSubj(r);by[s]=by[s]||{n:0,sec:0};by[s].n++;by[s].sec+=r.sec||0});
   A.bySubj=Object.entries(by).map(([s,v])=>({s,n:v.n,sec:v.sec})).sort((a,b)=>b.n-a.n);
-  const mc={};ss.forEach(r=>{const m=MODES[r.mode];if(m&&!['math','sci','review','boss'].includes(r.mode)){mc[r.mode]=(mc[r.mode]||0)+1}else if(/^(math|sci|cn|world):/.test(r.topic)){const g=GAME(r.topic.split(':')[1]);if(g){const key='g:'+r.topic.split(':')[1];mc[key]=(mc[key]||0)+1}}});
+  const mc={};ss.forEach(r=>{const m=MODES[r.mode];if(m&&!['math','sci','review','boss'].includes(r.mode)){mc[r.mode]=(mc[r.mode]||0)+1}else if(/^(math|sci|cn|world|comp):/.test(r.topic)){const g=GAME(r.topic.split(':')[1]);if(g){const key='g:'+r.topic.split(':')[1];mc[key]=(mc[key]||0)+1}}});
   A.fav=Object.entries(mc).map(([k2,n])=>{const g=k2.startsWith('g:')&&GAME(k2.slice(2));return{name:g?g.e+' '+g.zh:MODES[k2].e+' '+MODES[k2].zh,n}}).sort((a,b)=>b.n-a.n).slice(0,5);
   const hb=[['🌅 早上','5–12 点',5,12],['☀️ 下午','12–18 点',12,18],['🌙 晚上','18–22 点',18,22],['🦉 很晚','22 点以后',22,29]];
   A.hours=hb.map(([n,d,a,b])=>({n,d,c:ss.filter(r=>{let h=new Date(r.t).getHours();if(h<5)h+=24;return h>=a&&h<b}).length}));
@@ -60,5 +60,5 @@ function vAdmin(){const ids=Object.keys(ALL.kids),id=ALL.kids[view.kid]?view.kid
   <div class="panel"><h2>通常什么时候学习 🕒</h2>${A.hours.map(h=>abar(h.n,h.d,h.c,maxH,h.c+' 次')).join('')}</div>
   <div class="panel"><h2>最难的词 🧱</h2>${A.hard.length?`<div class="chips">${A.hard.map(x=>`<span class="chip">${LANGS[x.l].flag} ${ico(x.w)} ${esc(x.w[x.l])} <span class="zh">${esc(x.w.zh)} · 错 ${x.r.w} 对 ${x.r.c}</span></span>`).join('')}</div>`:'<p class="zh" style="margin:0">没有特别难的词 👍</p>'}
     <p class="zh" style="font-size:14px;margin:10px 0 0">📒 错题本里还有 ${A.mist} 题。${A.tests.length?'最近小测：'+A.tests.map(t=>t.s+'/'+t.n).join('、'):'还没做过每周小测。'}</p></div></div>`}
-function adminText(id){const k=ALL.kids[id]||S,A=adminStats(k),K=knowledge(k),R=retention(k),NS=nextSteps(k,K,R);return `📊 ${k.name} 的学习摘要（${fmtK(dk())}）\n知识掌握：`+['en','ms','math','sci','cn','world'].map(s2=>SNAME[s2].replace(/^\S+ /,'')+' '+K[s2].cnt.mast+'/'+K[s2].kps.length).join('、')+`\n复习保持率：${R.rate==null?'–':R.rate+'%'}\n下一步：`+NS.map(x=>x.t).join('；')+`\n学习天数：${A.days} 天，共 ${A.mins} 分钟，⭐ ${k.stars}\n第一次就答对：${A.acc==null?'–':A.acc+'%'}\n已掌握的词：英文 ${K.en.words.mast}、国文 ${K.ms.words.mast}\n`+adminSummary(k,A).join('\n')+`\n各科正确率：`+A.subj.filter(x=>x.n).map(x=>SNAME[x.s].replace(/^\S+ /,'')+' '+x.acc+'%').join('、')}
+function adminText(id){const k=ALL.kids[id]||S,A=adminStats(k),K=knowledge(k),R=retention(k),NS=nextSteps(k,K,R);return `📊 ${k.name} 的学习摘要（${fmtK(dk())}）\n知识掌握：`+['en','ms','math','sci','cn','world','comp'].map(s2=>SNAME[s2].replace(/^\S+ /,'')+' '+K[s2].cnt.mast+'/'+K[s2].kps.length).join('、')+`\n复习保持率：${R.rate==null?'–':R.rate+'%'}\n下一步：`+NS.map(x=>x.t).join('；')+`\n学习天数：${A.days} 天，共 ${A.mins} 分钟，⭐ ${k.stars}\n第一次就答对：${A.acc==null?'–':A.acc+'%'}\n已掌握的词：英文 ${K.en.words.mast}、国文 ${K.ms.words.mast}\n`+adminSummary(k,A).join('\n')+`\n各科正确率：`+A.subj.filter(x=>x.n).map(x=>SNAME[x.s].replace(/^\S+ /,'')+' '+x.acc+'%').join('、')}
 function openAdmin(){if(!ALL.pin){if(!confirm('家长后台只有家长能看。请先设定一个 4 位数的家长密码。'))return;setPin();if(!ALL.pin)return;go({name:'admin',kid:ALL.cur});return}needPin(()=>go({name:'admin',kid:ALL.cur}))}

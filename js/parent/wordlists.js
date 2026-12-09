@@ -46,10 +46,11 @@ function render(){
   syncCustom();
   const v=view.name;
   const inGame=LOOK&&['game','end','duelplay'].includes(view.name),sk=inGame?LOOK.skin:S.skin;document.documentElement.dataset.skin=SKINS.some(s=>s[0]===sk)?sk:'story';sceneDeco();
-  app.innerHTML=v==='setup'?vSetup():v==='home'?vHome():v==='subject'?vSubject():v==='topic'?vTopic():v==='game'?vGame():v==='end'?vEnd():v==='growth'?vGrowth():v==='map'?vMap():v==='album'?vAlbum():v==='missions'?vMissions():v==='duel'?vDuelSetup():v==='duelplay'?vDuel():v==='pet'?vPet():v==='mtopic'?vMTopic():v==='kids'?vKids():v==='custom'?vCustom():v==='mist'?vMist():v==='test'?vTest():v==='print'?vPrint():v==='admin'?vAdmin():v==='story'?vStory():v==='worlds'?vWorlds():v==='world'?vWorld():v==='create'?vCreate():v==='make'?vMake():v==='hunt'?vHunt():v==='art'?vArt():v==='tutor'?vTutor():v==='mbti'?vMbti():v==='storytell'?vStoryTell():vSettings();
+  app.innerHTML=v==='setup'?vSetup():v==='home'?vHome():v==='subject'?vSubject():v==='topic'?vTopic():v==='game'?vGame():v==='end'?vEnd():v==='growth'?vGrowth():v==='map'?vMap():v==='album'?vAlbum():v==='missions'?vMissions():v==='duel'?vDuelSetup():v==='duelplay'?vDuel():v==='pet'?vPet():v==='mtopic'?vMTopic():v==='kids'?vKids():v==='custom'?vCustom():v==='mist'?vMist():v==='test'?vTest():v==='print'?vPrint():v==='admin'?vAdmin():v==='story'?vStory():v==='worlds'?vWorlds():v==='world'?vWorld():v==='create'?vCreate():v==='make'?vMake():v==='hunt'?vHunt():v==='art'?vArt():v==='pclab'?vPcLab():v==='tutor'?vTutor():v==='mbti'?vMbti():v==='storytell'?vStoryTell():vSettings();
   if(v==='art')artMount();
+  if(v==='pclab')pcMount();else pcStop();
   if(v==='hunt')huntMount3d();else huntUnmount3d();
-  if(window.keepAwake)keepAwake(['game','end','duelplay','story','storytell','hunt','art','make'].includes(v)); // screen stays on while playing (shared/wakelock.js)
+  if(window.keepAwake)keepAwake(['game','end','duelplay','story','storytell','hunt','art','make','pclab'].includes(v)); // screen stays on while playing (shared/wakelock.js)
   if(v==='home'){setTimeout(maybeLetter,500);hwCheckBadges();hwTick()}
   if(v==='end')hwEnd();
 }

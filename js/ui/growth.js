@@ -71,7 +71,7 @@ function vGrowth(){
   ${cnPanel()}
   ${worldPanel()}
   <div class="panel"><h2>我的贴纸本 🎁</h2><div class="stickers">${STICKERS.map(s=>`<div class="sticker ${S.stars>=s.n?'':'lock'}"><span class="e">${s.e}</span>${S.stars>=s.n?s.zh:'⭐ '+s.n}</div>`).join('')}</div></div>
-  <div class="panel"><h2>最近玩了什么</h2>${recent.length?`<ul class="list">${recent.map(r=>{const mg=/^(math|sci|cn|world):/.test(r.topic)&&GAME(r.topic.split(':')[1]);const t=T(r.topic)||(mg?{icon:mg.e,zh:mg.zh}:null),m=MODES[r.mode],dt=new Date(r.t);
+  <div class="panel"><h2>最近玩了什么</h2>${recent.length?`<ul class="list">${recent.map(r=>{const mg=/^(math|sci|cn|world|comp):/.test(r.topic)&&GAME(r.topic.split(':')[1]);const t=T(r.topic)||(mg?{icon:mg.e,zh:mg.zh}:null),m=MODES[r.mode],dt=new Date(r.t);
     return `<li><span style="font-size:28px">${t?t.icon:'📘'}</span><span style="flex:1"><b>${t?t.zh+' · ':''}${m?m.zh:''}</b> <span class="zh">${LANGS[r.lang]?LANGS[r.lang].flag+' '+LANGS[r.lang].zh:''}</span></span>
     <span>${r.score==null?'📖 学完':r.score+'/'+r.total}</span><span class="zh" style="font-size:14px">${dt.getMonth()+1}/${dt.getDate()} ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}</span></li>`}).join('')}</ul>`:'<p class="zh" style="margin:0">还没有记录，去玩第一个游戏吧！</p>'}</div>`}
 

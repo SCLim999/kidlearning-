@@ -1,7 +1,7 @@
 /* ---------- the shared question-game engine for 数学 / 科学 / 华文 / 环游世界 ----------
    GKIND/GAME look a game up across MG, SG, CG, WG; genL/genSet build rounds without repeats; recordMath keeps
    results (also per level in S.lv); startMath/vMath run a round; vMTopic is a game's page with its levels and figure. */
-const GKIND=g=>MG[g]?'math':SG[g]?'sci':CG[g]?'cn':WG[g]?'world':null, GAME=g=>MG[g]||SG[g]||CG[g]||WG[g];
+const GKIND=g=>MG[g]?'math':SG[g]?'sci':CG[g]?'cn':WG[g]?'world':PG[g]?'comp':null, GAME=g=>MG[g]||SG[g]||CG[g]||WG[g]||PG[g];
 // One card and one year grouping for every subject page, so all subjects look the same
 function gameCard([k,g]){const r=(S[GKIND(k)]||{})[k]||{c:0,w:0};
   return `<button class="topic" style="background:${g.hue}" data-act="mtopic" data-v="${k}"><div class="ic">${g.e}</div><h3>${g.zh}</h3><div class="t2">${g.d}</div><div class="foot"><div class="cnt">${r.c?'✅ 答对 '+r.c+' 题':'还没玩过'}</div></div></button>`}
@@ -10,8 +10,8 @@ const byYear=(all,card)=>groups([['📗 一年级',all.filter(([,g])=>!g.yr)],['
 const LVN=['','容易','中等','困难'];
 // 困难: games without their own l3 mix 容易 and 中等 questions
 const genL=(g,l)=>l<3||g.l3?g.gen(l):g.gen(rnd(1,2));
-const isMG=m=>m==='math'||m==='sci'||m==='cn'||m==='world';
-function recordMath(g,ok,lvl){if(lvl>=1&&lvl<=3){const L=S.lv||(S.lv={}),k=g+':'+lvl,r2=L[k]||(L[k]={c:0,w:0});ok?r2.c++:r2.w++}const kind=GKIND(g);const store=S[kind]||(S[kind]={});const r=store[g]||(store[g]={c:0,w:0});const d=dayRec();if(ok){r.c++;d.correct++;const f={math:'mc',sci:'sc',cn:'cc',world:'wc'}[kind];d[f]=(d[f]||0)+1;addStars(1)}else{r.w++;d.wrong++}touch()}
+const isMG=m=>m==='math'||m==='sci'||m==='cn'||m==='world'||m==='comp';
+function recordMath(g,ok,lvl){if(lvl>=1&&lvl<=3){const L=S.lv||(S.lv={}),k=g+':'+lvl,r2=L[k]||(L[k]={c:0,w:0});ok?r2.c++:r2.w++}const kind=GKIND(g);const store=S[kind]||(S[kind]={});const r=store[g]||(store[g]={c:0,w:0});const d=dayRec();if(ok){r.c++;d.correct++;const f={math:'mc',sci:'sc',cn:'cc',world:'wc',comp:'pc'}[kind];d[f]=(d[f]||0)+1;addStars(1)}else{r.w++;d.wrong++}touch()}
 /* no repeated questions: each slot takes the least-recently-seen of up to 60 candidates
    (this round's picks count as most recent), so a round has no repeats when the bank is big enough,
    repeats in small banks are spread out, and the next round avoids what was just asked. History kept in memory. */
