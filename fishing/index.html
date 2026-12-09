@@ -1604,7 +1604,7 @@ var iv=setInterval(tick,1000);tick()})();</script>
       pop(x, y - 40, "✔ " + mqT("yes") + " " + tag.t, "#8bf5a8", 26);
       splash(x, SEA_Y, 26, "#ffd6e7"); fanfare();
       MQ.sayAt = Date.now();
-      mqSpeak(q.k === "w" ? q.a : (lang === "en" ? q.a : q.a), q.k === "w" ? q.lang : "zh", true);
+      mqSpeak(q.a, q.k === "w" ? q.lang : "zh", true);
       MQ.cur = null; MQ.wait = 1.4;
       for (const o of items) o.mq = null;
       const box = document.getElementById("mq"); if (box) box.querySelector(".mq-n").textContent = "✔ " + MQ.n;
