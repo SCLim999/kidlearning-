@@ -50,7 +50,7 @@ function recLevel(g){const L=S.lv||{};for(const l of [1,2]){const r=L[g+':'+l];i
 function recWhy(g){const l=recLevel(g);return l===1?'（先从容易开始，答对多了就升级）':l===2?'（容易的已经答对很多了 👍）':'（容易和中等都很厉害了！🚀）'}
 const KINDZH={math:'数学',sci:'科学',cn:'华文',world:'环游世界',comp:'电脑',en:'英文',ms:'国文'};
 function tutorAnalyse(){const items=[];
-  for(const kind of ['math','sci','cn','world','comp'])Object.entries(S[kind]||{}).forEach(([g,r])=>{const gm=GAME(g),n=r.c+r.w;if(!gm||n<4)return;
+  for(const kind of ['math','sci','cn','world','comp'])Object.entries(S[kind]||{}).forEach(([g,r])=>{const gm=GAME(g),n=r.c+r.w;if(!gm||gm.play||n<4)return;
     const mist=Object.entries(S.mist.m).filter(([k])=>k.split(':')[0]===g).reduce((a,[,v])=>a+v,0);
     items.push({type:'g',id:g,name:gm.zh,e:gm.e,kind,n,acc:r.c/n,mist,weak:0})});
   const per={};Object.entries(S.words).forEach(([key,r])=>{const [lang,t]=key.split(':');const tp=T(t);if(!tp)return;const k=lang+':'+t,x=per[k]||(per[k]={type:'w',lang,id:t,name:tp.zh,e:tp.icon,kind:lang,c:0,w:0,weak:0,mist:0});x.c+=r.c;x.w+=r.w;if(r.w>r.c)x.weak++});

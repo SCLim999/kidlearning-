@@ -123,4 +123,4 @@ const PG={
   gen:L=>{const [n,st]=pick(L===1?PCSTEP.slice(0,3):PCSTEP);return qNext(st,n,n)}},
  pattern:{yr:2,zh:'找规律',e:'🧩',hue:'#C8E6A0',d:'下一个是什么？',l1:'两个一组',l2:'三个一组',l3:'四个一组、中间缺一个',how:'看看哪几个一直重复，就是「规律」。找到一组，就知道下一个是什么。',
   gen:L=>pcPattern(L)}};
-const pcCards=()=>byYear(Object.entries(PG),gameCard);
+const pcCards=()=>{const all=Object.entries(PG);return groups([['🖐️ 动手玩（鼠标 · 键盘 · 编程）',all.filter(([,g])=>g.play)],['📗 一年级',all.filter(([,g])=>!g.play&&!g.yr)],['📘 二年级',all.filter(([,g])=>!g.play&&g.yr===2)]],gameCard)};

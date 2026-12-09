@@ -2,6 +2,7 @@
 app.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
   if(/^art/.test(a)&&artAct(a,v))return;
+  if(/^pc/.test(a)&&pcAct(a,v))return;
   switch(a){
     case 'ava':view.ava=v;view.nm=(document.getElementById('nm')||{}).value;sTap();render();break;
     case 'start':{const n=(document.getElementById('nm').value||'').trim();if(!n){toast('先写下你的名字哦 ✏️');return}
@@ -127,7 +128,7 @@ app.addEventListener('click',e=>{
     case 'tutorgo':sTap();startTutor();break;
     case 'tlang':tutorLangSet(v);render();sayTutor(view.name==='game'&&G&&G.qs[G.i]&&G.qs[G.i].tutor||'hi');break;
     case 'tsay':sayTutor(v);break;
-    case 'tpractice':{sTap();const [kind,a,b2]=v.split(':');if(kind==='g'&&GAME(a))startMath(a,recLevel(a));else if(kind==='w'&&(a==='en'||a==='ms')&&T(b2)){S.lang=a;S.subj='lang';go({name:'topic',topic:b2})}break}
+    case 'tpractice':{sTap();const [kind,a,b2]=v.split(':');if(kind==='g'&&GAME(a))GAME(a).play?pcStart(a,recLevel(a)):startMath(a,recLevel(a));else if(kind==='w'&&(a==='en'||a==='ms')&&T(b2)){S.lang=a;S.subj='lang';go({name:'topic',topic:b2})}break}
     case 'mistplay':startMist();break;
     case 'mistgame':{const [g,l]=v.split(':');startMath(g,+l);break}
     case 'test':sTap();go({name:'test'});break;
@@ -175,7 +176,7 @@ app.addEventListener('click',e=>{
     case 'p1k':p1kAct(v);break;
     case 'ttab':{const n=+v;if(n>=1&&n<=12){TTAB=n;sTap();render()}break}
     case 'ttsay':speak(Array.from({length:12},(_,i)=>`${i+1}乘${TTAB}等于${(i+1)*TTAB}`).join('，'),'zh');break;
-    case 'mplay':startMath(view.game,+v);break;
+    case 'mplay':GAME(view.game).play?pcStart(view.game,+v):startMath(view.game,+v);break;
     case 'mhint':cur().hint=true;render();break;
     case 'fs':fsOff=!!fsEl();fsSet(!fsEl());break;
     case 'back':G.station!=null?go({name:'map'}):isMG(G.mode)?go({name:'mtopic',game:G.game}):G.mode==='kboss'?go({name:'world',w:G.world,ch:G.ch}):G.mode==='mist'||G.mode==='test'||G.mode==='tutor'?go({name:G.mode}):G.topic==='review'?go({name:'subject'}):go({name:'topic',topic:G.topic});break;
