@@ -19,7 +19,7 @@ with a learning layer for Momo. Opened from Momo's 「更多好玩的」 → �
   fish near the hook line carry answer bubbles (always 1 right + 2 wrong, slowed down; hazards, power-ups, coins and
   struggle-sized fish never carry one). Landing the right fish = +150 points and the next question; a wrong one says
   「不是 … 哦」, two wrong make the right fish glow. Questions come from Momo (`momo-fish-pack`: Year 1 English and BM
-  words with an emoji picture, add / subtract / count at the child's level); opened on its own it uses simple sums.
+  words with an emoji picture, add / subtract / count and 华文 characters (picture + pinyin + word) at the child's level); opened on its own it uses simple sums.
   Every first answer goes straight into `momo-fish-inbox` {list:[{id,kid,t,r|secs}]}, with the seconds played, so
   nothing is lost when the time runs out; Momo's `applyFish()` records them (stars come from `recordWord` / `recordMath`).
   The results screen shows 「答对 n 题 · 第一次就答对 f 题 → Momo ⭐ +f」.
