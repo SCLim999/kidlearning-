@@ -41,7 +41,7 @@ function mergeRec(a,b){if(!a)return b;if(!b)return a;const r={c:mx(a.c,b.c),w:mx
 const mergeMap=(a,b,f)=>{const o=Object.assign({},a||{});Object.entries(b||{}).forEach(([k,v])=>{o[k]=k in o?f(o[k],v):v});return o};
 function mergeKid(a,b){const newer=(b.updatedAt||0)>(a.updatedAt||0)?b:a,k=Object.assign({},newer);
   k.stars=mx(a.stars,b.stars);k.fromBI=mx(a.fromBI,b.fromBI);k.words=mergeMap(a.words,b.words,mergeRec);k.lv=mergeMap(a.lv,b.lv,mergeRec);
-  for(const s of ['math','sci','cn','world'])k[s]=mergeMap(a[s],b[s],mergeRec);
+  for(const s of ['math','sci','cn','world','comp'])k[s]=mergeMap(a[s],b[s],mergeRec);
   k.days=mergeMap(a.days,b.days,(x,y)=>{const d=Object.assign({},x);Object.entries(y).forEach(([f,v])=>{d[f]=mx(d[f],v)});return d});
   const seen=new Set();k.sessions=[...(a.sessions||[]),...(b.sessions||[])].filter(r=>{const key=r.t+'|'+r.topic+'|'+r.mode;if(seen.has(key))return false;seen.add(key);return true}).sort((x,y)=>x.t-y.t).slice(-300);
   const tk=new Set();k.tests=[...(a.tests||[]),...(b.tests||[])].filter(t=>{const key=t.d+'|'+t.s+'|'+t.n;if(tk.has(key))return false;tk.add(key);return true}).slice(-30);

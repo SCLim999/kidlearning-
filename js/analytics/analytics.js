@@ -20,7 +20,7 @@ function topicKP(k,t,lang,today){const ws=t.words.filter(w=>w[lang]);const cnt={
 function knowledge(k){const today=dk(),subj={};
   for(const lang of ['en','ms']){const kps=BASE.filter(t=>!t.only||t.only===lang).map(t=>topicKP(k,t,lang,today));
     const words={ns:0,learn:0,prac:0,mast:0};kps.forEach(x=>MSTATE.forEach(([s])=>words[s]+=x.cnt[s]));subj[lang]={kps,words}}
-  for(const kind of ['math','sci','cn','world']){const bank={math:MG,sci:SG,cn:CG,world:WG}[kind];
+  for(const kind of ['math','sci','cn','world','comp']){const bank={math:MG,sci:SG,cn:CG,world:WG,comp:PG}[kind];
     subj[kind]={kps:Object.keys(bank).map(g=>{const gm=bank[g],s=gameState(k,g);return {type:'g',id:g,name:gm.zh,e:gm.e,st:s.st,n:s.n,acc:s.acc,score:MSCORE[s.st]/3,yr:gm.yr||1}})}}
   Object.values(subj).forEach(x=>{x.cnt={ns:0,learn:0,prac:0,mast:0};x.kps.forEach(p=>x.cnt[p.st]++);const st=x.kps.filter(p=>p.st!=='ns');x.started=st.length;x.score=st.length?st.reduce((a,p)=>a+p.score,0)/st.length:null});
   return subj}
@@ -53,7 +53,7 @@ function vAnalytics(k){const K=knowledge(k),R=retention(k),Tr=trends(k),steps=ne
   const weakSubj=Object.entries(K).filter(([,x])=>x.started>=2&&x.score!=null).sort((a,b)=>a[1].score-b[1].score)[0];
   const weakKP=Object.entries(K).flatMap(([s,x])=>x.kps.map(p=>Object.assign({s},p))).filter(p=>p.n>=4&&(p.st==='learn'||(p.acc!=null&&p.acc<0.7))).sort((a,b)=>(a.acc||0)-(b.acc||0)).slice(0,6);
   return `<div class="panel"><h2>知识掌握 🧠</h2><p class="zh" style="font-size:14px;margin:-6px 0 10px">星星和答题数不等于学会。这里看每个知识点（单词主题、游戏）掌握到哪一步：${MSTATE.map(([s,z,e])=>`${msChip(s)} <small>${e}</small>`).join(' ')}</p>
-    ${['en','ms','math','sci','cn','world'].map(subjRow).join('')}
+    ${['en','ms','math','sci','cn','world','comp'].map(subjRow).join('')}
     <p class="zh" style="font-size:13px;margin:10px 0 0">单词：答对 3 次算掌握，到期没复习就回到「练习中」。游戏：容易和中等都答过 8 题以上、答对 85% 以上才算掌握。</p></div>
   <div class="panel"><h2>薄弱环节 🧩</h2>${weakSubj?`<p style="margin:0 0 8px">最需要加强的科目：<b>${SNAME[weakSubj[0]]}</b>（掌握度 ${Math.round(weakSubj[1].score*100)}%）</p>`:''}
     ${weakKP.length?weakKP.map(p=>`<div class="kprow">${msChip(p.st)}<span>${esc(p.e)} ${esc(p.name)} <small class="zh">${SNAME[p.s].replace(/^\S+ /,'')}</small></span><small class="zh">${p.n} 题 · 答对 ${Math.round((p.acc||0)*100)}%</small></div>`).join(''):'<p class="zh" style="margin:0">目前没有明显的薄弱环节 👍</p>'}</div>

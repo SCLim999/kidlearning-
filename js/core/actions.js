@@ -81,6 +81,7 @@ app.addEventListener('click',e=>{
     case 'sbdel':if(confirm('要删除云端的全部学习记录、云端备份和这个登入账号吗？\n这台设备上的资料会保留。删除以后不能复原。')){cloudDeleteAll().then(()=>sbSignOut()).then(()=>{view.sb={msg:'云端资料已经删除。'};render()}).catch(e=>{view.sb=Object.assign({},view.sb,{msg:'删除失败：'+e.message});render()})}break;
     case 'snapuse':{const x=snaps()[+v];if(x)applyRestore(normalize(x.data),x.day+' 的快照');break}
     case 'world':S.subj='world';touch();sTap();go({name:'subject'});speak('我们去环游世界！','zh');break;
+    case 'comp':S.subj='comp';touch();sTap();go({name:'subject'});speak('我们来学电脑！','zh');break;
     case 'malware':sTap();openMalware();break;
     case 'fishing':sTap();openFishing();break;
     case 'mist':sTap();go({name:'mist'});break;

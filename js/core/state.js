@@ -1,6 +1,6 @@
 /* ---------------- state ---------------- */
 const KEY='momo-learn.v1';
-function blank(){return{v:1,name:'',avatar:'🐼',lang:'en',showZh:true,sound:true,goal:10,stars:0,days:{},words:{},sessions:[],math:{},sci:{},cn:{},world:{},subj:'lang',bamboo:0,bambooInit:1,adv:{done:{}},missions:{date:'',done:[]},limit:0,custom:[],autoLook:true,mist:{w:{},m:{}},tests:[],letterWk:'',pet:{owned:[],wear:{},bg:'sky',fed:0,happy:60},skin:'story',story:{done:{},bag:[]},mbti:null,lv:{},rpg:{boss:{},made:[],cdone:{}},updatedAt:0}}
+function blank(){return{v:1,name:'',avatar:'🐼',lang:'en',showZh:true,sound:true,goal:10,stars:0,days:{},words:{},sessions:[],math:{},sci:{},cn:{},world:{},comp:{},subj:'lang',bamboo:0,bambooInit:1,adv:{done:{}},missions:{date:'',done:[]},limit:0,custom:[],autoLook:true,mist:{w:{},m:{}},tests:[],letterWk:'',pet:{owned:[],wear:{},bg:'sky',fed:0,happy:60},skin:'story',story:{done:{},bag:[]},mbti:null,lv:{},rpg:{boss:{},made:[],cdone:{}},updatedAt:0}}
 /* Saves can come from a backup file someone else made, so every field is checked and coerced here:
    numbers become numbers, ids/dates must match a pattern, text is length-limited (and still escaped when shown). */
 const num=(v,d)=>{v=+v;return Number.isFinite(v)?v:(d||0)},str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
@@ -27,11 +27,11 @@ function pinHash(pin,salt){if(!salt){const u=new Uint8Array(8);crypto.getRandomV
 function hashOk(stored,val){const m=PINH_RE.test(stored||'')&&stored.split(':');return !!m&&pinHash(val,m[1])===stored}
 function pinOk(pin){return hashOk(ALL.pin,pin)}
 function fixKid(k){const b=blank();
-  k.name=str(k.name,16);k.avatar=AVAS.includes(k.avatar)?k.avatar:'🐼';k.lang=k.lang==='ms'?'ms':'en';k.subj=['lang','math','sci','cn','world'].includes(k.subj)?k.subj:'lang';
+  k.name=str(k.name,16);k.avatar=AVAS.includes(k.avatar)?k.avatar:'🐼';k.lang=k.lang==='ms'?'ms':'en';k.subj=['lang','math','sci','cn','world','comp'].includes(k.subj)?k.subj:'lang';
   k.showZh=k.showZh!==false;k.autoLook=k.autoLook!==false;k.sound=k.sound!==false;k.goal=[5,10,15,20].includes(+k.goal)?+k.goal:10;k.limit=[0,15,20,30].includes(+k.limit)?+k.limit:0;
   k.stars=Math.max(0,num(k.stars));k.fromBI=Math.min(k.stars,Math.max(0,num(k.fromBI)));k.bamboo=Math.max(0,num(k.bamboo));k.updatedAt=num(k.updatedAt);k.skin=str(k.skin,20);k.letterWk=DATE_RE.test(k.letterWk)?k.letterWk:'';
   k.days=cleanMap(k.days,d=>{d=obj(d);const r={};['stars','correct','wrong','mins','secs','rec','mc','sc','cc','wc','extra','say','mh'].forEach(f=>{if(d[f]!=null)r[f]=num(d[f])});r.stars=r.stars||0;r.correct=r.correct||0;r.wrong=r.wrong||0;r.mins=r.mins||0;return r},DATE_RE);
-  k.words=cleanMap(k.words,cw,WKEY_RE);k.lv=cleanMap(k.lv,cw,/^[A-Za-z0-9_]{1,30}:[123]$/);['math','sci','cn','world'].forEach(f=>{k[f]=cleanMap(k[f],cw,ID_RE)});
+  k.words=cleanMap(k.words,cw,WKEY_RE);k.lv=cleanMap(k.lv,cw,/^[A-Za-z0-9_]{1,30}:[123]$/);['math','sci','cn','world','comp'].forEach(f=>{k[f]=cleanMap(k[f],cw,ID_RE)});
   k.sessions=(Array.isArray(k.sessions)?k.sessions:[]).filter(x=>x&&typeof x==='object').slice(-300).map(x=>{const r={t:num(x.t),topic:str(x.topic,60),mode:str(x.mode,20),lang:str(x.lang,4),score:x.score==null?null:num(x.score),total:num(x.total)};if(x.sec!=null)r.sec=num(x.sec);return r});
   k.tests=(Array.isArray(k.tests)?k.tests:[]).filter(x=>x&&DATE_RE.test(x.d)).slice(-30).map(x=>({d:x.d,s:num(x.s),n:num(x.n,10)}));
   const m=obj(k.mist);k.mist={w:cleanMap(m.w,v=>num(v),WKEY_RE),m:cleanMap(m.m,v=>num(v),/^[A-Za-z0-9_]{1,30}:[123]$/)};
