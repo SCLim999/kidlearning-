@@ -423,6 +423,8 @@ h2{font-size:26px;margin-bottom:12px}
 .avas button.on{background:var(--sun);transform:scale(1.08)}
 
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;font-weight:700;z-index:50;max-width:90vw;text-align:center}
+/* Momo's cheer bubble (.hwcheer) sits at the bottom too: lift a toast above it so a new badge message is not hidden behind it */
+body:has(.hwcheer) .toast,.hwcheer~.toast{bottom:calc(124px + env(safe-area-inset-bottom,0px))}
 .pop{position:fixed;pointer-events:none;font-size:34px;z-index:60;animation:pop 1s ease-out forwards}
 @keyframes pop{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--dx),-160px) scale(1.2);opacity:0}}
 .wiggle{animation:wig 1.2s ease-in-out infinite}
@@ -719,7 +721,7 @@ h2{font-size:26px;margin-bottom:12px}
 .hwflower{background:linear-gradient(180deg,#fff,var(--hw-cream));border-radius:28px;padding:8px;margin-bottom:18px}
 .hwconf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:90}
 .hwconf i{position:absolute;top:-12px;width:10px;height:14px;border-radius:3px;animation:hwFall 2s linear forwards}
-.hwcheer{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#fff;color:#24336B;border-radius:999px;padding:6px 20px 6px 8px;font:800 20px 'Fredoka','Nunito',sans-serif;box-shadow:0 8px 0 rgba(36,51,107,.16),0 14px 30px -10px rgba(36,51,107,.5);z-index:91;animation:hwPop .45s both,hwFade .5s 2.6s reverse forwards}
+.hwcheer{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#fff;color:#24336B;border-radius:999px;padding:6px 20px 6px 8px;font:800 20px 'Fredoka','Nunito',sans-serif;box-shadow:0 8px 0 rgba(36,51,107,.16),0 14px 30px -10px rgba(36,51,107,.5);z-index:91;animation:hwPop .45s both,hwFade .5s 2.6s reverse forwards}
 @keyframes hwBob{50%{transform:translateY(-8px)}}@keyframes hwSpin{to{transform:rotate(360deg)}}@keyframes hwTw{50%{transform:scale(1.4);opacity:.3}}
 @keyframes hwDrift{to{transform:translateX(26px)}}@keyframes hwFade{from{opacity:0}to{opacity:1}}@keyframes hwPop{from{transform:scale(.7);opacity:0}70%{transform:scale(1.06)}to{transform:scale(1);opacity:1}}
 @keyframes hwFall{to{transform:translate(var(--dx),105vh) rotate(720deg)}}
