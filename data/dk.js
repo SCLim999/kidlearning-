@@ -102,7 +102,7 @@ for(const k in I)ICO['dk'+k]=I[k]})();
 /* sentence templates (run when a sentence is asked, so names from topics.js are available by then) */
 const DKS={
  my:{en:w=>(/s$/.test(w.en)?'These are my ':'This is my ')+w.en+'.',ms:w=>'Ini '+w.ms+' saya.',zh:w=>'这是我的'+w.zh+'。'},
- these:{en:w=>w.p!=='one'&&(/s$/.test(w.en)||w.p==='pl')?'These are '+w.en+'.':w.p==='mass'?'This is '+w.en+'.':'This is '+art(w.en)+w.en+'.',ms:w=>'Ini '+w.ms+'.',zh:w=>'这是'+w.zh+'。'},
+ these:{en:w=>w.p==='mass'?'This is '+w.en+'.':w.p!=='one'&&(/s$/.test(w.en)||w.p==='pl')?'These are '+w.en+'.':'This is '+art(w.en)+w.en+'.',ms:w=>'Ini '+w.ms+'.',zh:w=>'这是'+w.zh+'。'},
  wear:{en:w=>w.p==='this'?'This is '+art(w.en)+w.en+'.':'I wear '+(/s$/.test(w.en)?'':art(w.en))+w.en+'.',ms:w=>w.p==='this'?'Ini '+w.ms+'.':'Saya pakai '+w.ms+'.',zh:w=>w.p==='this'?'这是'+w.zh+'。':'我穿'+w.zh+'。'},
  feel:{en:w=>w.p==='v'?'I '+w.en+'.':'I feel '+w.en+'.',ms:w=>w.p==='v'?'Saya '+w.ms+'.':'Saya rasa '+w.ms+'.',zh:w=>w.p==='v'?'我'+w.zh+'了。':'我觉得'+w.zh+'。'},
  meal:{en:w=>w.p==='meal'?'It is time for '+w.en+'.':'This is '+art(w.en)+w.en+'.',ms:w=>w.p==='meal'?'Masa untuk '+w.ms+'.':'Ini '+w.ms+'.',zh:w=>w.p==='meal'?'吃'+w.zh+'的时间到了。':'这是'+w.zh+'。'},
