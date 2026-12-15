@@ -55,5 +55,5 @@ function worldPanel(){const st=S.world||{};const rows=Object.entries(WG).map(([k
   return `<div class="panel"><h2>环游世界 🌍</h2><div class="zh" style="font-size:14px;margin:-6px 0 10px">蓝色条＝第一次就答对的比例</div><div class="bars2">${rows}</div></div>`}
 const sciCards=()=>byYear(Object.entries(SG),gameCard);
 function sciPanel(){const st=S.sci||{};const rows=Object.entries(SG).map(([k,g])=>{const r=st[k]||{c:0,w:0},t=r.c+r.w,acc=t?Math.round(r.c*100/t):0;
-  return `<div style="font-weight:700">${g.e} ${g.zh}${g.yr===2?' <span class="zh" style="font-size:13px">二年级</span>':''}</div><div class="mrow"><div class="meter"><i style="width:${acc}%;background:var(--mint)"></i></div>${t?'答对 '+r.c+' 题 · '+acc+'%':'还没玩过'}</div>`}).join('');
+  return `<div style="font-weight:700">${g.e} ${g.zh}${g.yr?' <span class="zh" style="font-size:13px">'+(g.yr===3?'三':'二')+'年级</span>':''}</div><div class="mrow"><div class="meter"><i style="width:${acc}%;background:var(--mint)"></i></div>${t?'答对 '+r.c+' 题 · '+acc+'%':'还没玩过'}</div>`}).join('');
   return `<div class="panel"><h2>科学 🔬</h2><div class="zh" style="font-size:14px;margin:-6px 0 10px">绿色条＝第一次就答对的比例</div><div class="bars2">${rows}</div></div>`}

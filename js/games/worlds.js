@@ -14,10 +14,10 @@ const WORLDS=[
 const chunk=(xs,max)=>{const n=Math.ceil(xs.length/max)||1,size=Math.ceil(xs.length/n),out=[];for(let i=0;i<xs.length;i+=size)out.push(xs.slice(i,i+size));return out};
 function worldChapters(w){
   if(w==='en'||w==='ms'){const ts=BASE.filter(t=>!t.only||t.only===w);
-    return [...chunk(ts.filter(t=>!t.yr&&!t.book&&!t.bm),6).map(x=>['一年级',x]),...chunk(ts.filter(t=>t.yr===2),8).map(x=>['二年级',x]),...chunk(ts.filter(t=>t.bm),7).map(x=>['课本',x])]
+    return [...chunk(ts.filter(t=>!t.yr&&!t.book&&!t.bm),6).map(x=>['一年级',x]),...chunk(ts.filter(t=>t.yr===2),8).map(x=>['二年级',x]),...chunk(ts.filter(t=>t.bm),7).map(x=>['课本',x]),...chunk(ts.filter(t=>t.yr===3),8).map(x=>['三年级',x])]
       .map(([lbl,ts2])=>({lbl,nodes:ts2.map(t=>({type:'w',id:t.id,lang:w,name:t.zh,e:t.icon}))}))}
   const bank={math:MG,sci:SG,cn:CG}[w],ids=Object.keys(bank);
-  return [...chunk(ids.filter(g=>!bank[g].yr),7).map(x=>['一年级',x]),...chunk(ids.filter(g=>bank[g].yr),7).map(x=>['二年级',x])]
+  return [...chunk(ids.filter(g=>!bank[g].yr),7).map(x=>['一年级',x]),...chunk(ids.filter(g=>bank[g].yr===2),7).map(x=>['二年级',x]),...chunk(ids.filter(g=>bank[g].yr===3),7).map(x=>['三年级',x])]
     .map(([lbl,gs])=>({lbl,nodes:gs.map(g=>({type:'g',id:g,name:bank[g].zh,e:bank[g].e}))}))}
 function rpg(){return S.rpg||(S.rpg={boss:{},made:[],cdone:{}})}
 function worldState(w){const K=knowledge(S),kp=n=>(K[n.type==='w'?n.lang:w].kps.find(p=>p.id===n.id)||{st:'ns'});
