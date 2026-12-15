@@ -11,6 +11,8 @@ app.addEventListener('click',e=>{
     case 'home':go({name:'home'});break;
     case 'hwsay':{const m=pick(HW_CHEER);hwCheer(m,'happy');speak(m,'en');break}
     case 'growth':go({name:'growth'});break;
+    case 'games':sTap();go({name:'games'});break;
+    case 'collect':sTap();go({name:'collect'});break;
     case 'settings':needPin(()=>go({name:'settings'}));break;
     case 'subjpage':sTap();go({name:'subject'});break;
     case 'pick':{const x=SUBJS.find(y=>y.k===v&&!y.extra);if(!x)return;if(v==='en'||v==='ms'){S.subj='lang';S.lang=v}else S.subj=v;touch();sTap();go({name:'subject'});speak(v==='en'?'English':v==='ms'?'Bahasa Melayu':'我们来学'+x.zh+'！',v==='en'||v==='ms'?v:'zh');break}
