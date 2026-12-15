@@ -6,7 +6,7 @@ const GKIND=g=>MG[g]?'math':SG[g]?'sci':CG[g]?'cn':WG[g]?'world':PG[g]?'comp':nu
 function gameCard([k,g]){const r=(S[GKIND(k)]||{})[k]||{c:0,w:0};
   return `<button class="topic" style="background:${g.hue}" data-act="mtopic" data-v="${k}"><div class="ic">${g.e}</div><h3>${g.zh}</h3><div class="t2">${g.d}</div><div class="foot"><div class="cnt">${r.c?'✅ 答对 '+r.c+' 题':'还没玩过'}</div></div></button>`}
 const groups=(gs,card)=>gs.filter(([,xs])=>xs.length).map(([h,xs])=>`<h2 class="ghead">${h}</h2>`+xs.map(card).join('')).join('');
-const byYear=(all,card)=>groups([['📗 一年级',all.filter(([,g])=>!g.yr)],['📘 二年级',all.filter(([,g])=>g.yr===2)]],card);
+const byYear=(all,card)=>groups([['📗 一年级',all.filter(([,g])=>!g.yr)],['📘 二年级',all.filter(([,g])=>g.yr===2)],['📙 三年级',all.filter(([,g])=>g.yr===3)]],card);
 const LVN=['','容易','中等','困难'];
 // 困难: games without their own l3 mix 容易 and 中等 questions
 const genL=(g,l)=>l<3||g.l3?g.gen(l):g.gen(rnd(1,2));

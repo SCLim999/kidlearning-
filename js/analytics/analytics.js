@@ -16,7 +16,7 @@ function gameState(k,g){const kind=GKIND(g),r=(k[kind]||{})[g];const n=r?r.c+r.w
 function topicKP(k,t,lang,today){const ws=t.words.filter(w=>w[lang]);const cnt={ns:0,learn:0,prac:0,mast:0};let c=0,wr=0;
   ws.forEach(w=>{const r=k.words[wkey(lang,w)];cnt[wordState(r,today)]++;if(r){c+=r.c;wr+=r.w}});const N=ws.length||1;
   const st=cnt.ns===ws.length?'ns':cnt.mast>=0.8*N?'mast':cnt.prac+cnt.mast>=0.5*N?'prac':'learn';
-  return {type:'w',id:t.id,lang,name:t.zh,e:t.icon,st,cnt,N:ws.length,n:c+wr,acc:c+wr?c/(c+wr):null,score:(cnt.learn+2*cnt.prac+3*cnt.mast)/(3*N),yr:t.yr?2:t.bm?3:t.book?4:1}}
+  return {type:'w',id:t.id,lang,name:t.zh,e:t.icon,st,cnt,N:ws.length,n:c+wr,acc:c+wr?c/(c+wr):null,score:(cnt.learn+2*cnt.prac+3*cnt.mast)/(3*N),yr:t.yr===3?5:t.yr?2:t.bm?3:t.book?4:1}}
 function knowledge(k){const today=dk(),subj={};
   for(const lang of ['en','ms']){const kps=BASE.filter(t=>!t.only||t.only===lang).map(t=>topicKP(k,t,lang,today));
     const words={ns:0,learn:0,prac:0,mast:0};kps.forEach(x=>MSTATE.forEach(([s])=>words[s]+=x.cnt[s]));subj[lang]={kps,words}}

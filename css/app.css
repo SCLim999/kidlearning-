@@ -772,3 +772,6 @@ body:has(.hwcheer) .toast,.hwcheer~.toast{bottom:calc(124px + env(safe-area-inse
 .pcend{text-align:center}
 @media (max-width:420px){.mz td{width:42px;height:42px;font-size:26px}.pcitem{width:76px;min-height:80px}.pcitem span{font-size:38px}.pckb button{height:46px;font-size:18px}.pcdrop{font-size:24px}}
 @media (prefers-reduced-motion: reduce){.pccov,.pcfish,.pcdrop{transition:none}}
+/* 三年级 fractions drawn stacked (js/subjects/year3.js) */
+.y3fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1;font-weight:800;font-size:26px;vertical-align:middle}
+.y3fr i{display:block;width:100%;min-width:22px;border-top:3px solid currentColor;margin:3px 0}
