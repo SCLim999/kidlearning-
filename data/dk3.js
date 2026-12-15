@@ -9,7 +9,7 @@ const O='#2A2F6B',RD='#E53935';
 const tx=(e,x,y,s)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`;
 const wd=(t,x,y,s,c)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-weight="900" fill="${c||O}">${t}</text>`;
 const st=s=>s===0?'':s||L;
-const P=(d,c,s)=>`<path d="${d}" fill="${c}" ${st(s)}/>`;
+const P=(d,c,s)=>`<path d="${d}" ${String(c).startsWith('fill=')?c:`fill="${c}"`} ${st(s)}/>`;
 const S=(d,s)=>`<path d="${d}" ${N} ${s||L}/>`;
 const K=(d,c,w)=>`<path d="${d}" ${N} stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const Rc=(x,y,w,h,c,rx,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"${rx?` rx="${rx}"`:''} fill="${c}" ${st(s)}/>`;
