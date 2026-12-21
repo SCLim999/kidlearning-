@@ -4,11 +4,11 @@
 
 ## 截图
 
-<p align="center"><img src="docs/desktop.png" alt="电脑上的首页：大红花选科目" width="720"></p>
+<p align="center"><img src="docs/desktop.png" alt="电脑上的首页：六个学习世界" width="720"></p>
 
 <table>
 <tr>
-<td align="center"><img src="docs/home.png" alt="首页：点大红花的花瓣选科目" width="200"><br>首页：点花瓣选科目</td>
+<td align="center"><img src="docs/home.png" alt="首页：Momo 和六个学习世界" width="200"><br>首页：选一个世界去探险</td>
 <td align="center"><img src="docs/english.png" alt="英文页：一年级、二年级、课本、图解词典分组" width="200"><br>英文：按年级和课本分组</td>
 <td align="center"><img src="docs/word-game.png" alt="听音选图游戏" width="200"><br>听一听，选对的图</td>
 </tr>

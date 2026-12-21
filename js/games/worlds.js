@@ -34,11 +34,12 @@ const NSTARS={ns:0,learn:1,prac:2,mast:3};
 function mapStars(x,y,n){return [0,1,2].map(i=>`<path transform="translate(${x-15+i*10-4.5},${y-4.5}) scale(.18)" d="M25 4l6.5 13.3 14.6 2.1-10.6 10.3 2.5 14.6L25 37.4 12 44.3l2.5-14.6L3.9 19.4l14.6-2.1z" class="wstar${i<n?' on':''}"/>`).join('')}
 const NSTATE={ns:['○','未开始'],learn:['●','学习中'],prac:['★','练习中'],mast:['✓','已掌握']};
 function vWorlds(){
-  return bar('home')+`<div class="panel row" style="background:var(--w-sea);color:#2A2F6B"><span style="font-size:60px">🗺️</span><div style="flex:1;min-width:200px"><h1 style="font-size:32px">学习世界</h1><div style="font-weight:700">每个科目是一个世界。走完一个章节的每一站，就可以挑战知识魔王！</div></div><button class="btn" data-act="home">⬅ 回家</button></div>
-  <div class="worlds">${WORLDS.map(W=>{const s=worldState(W.id);return `<button class="topic world" data-act="world" data-v="${W.id}" style="background:var(--w-land)"><div class="ic">${W.e}</div><h3>${W.zh}</h3><div class="t2">${W.sub}</div>
-    <div class="foot"><div class="meter"><i style="width:${s.mast*100/(s.total||1)}%"></i></div><div class="cnt">已掌握 ${s.mast} / ${s.total} 站 · 👑 ${s.crowns} / ${s.chs.length}</div></div></button>`}).join('')}
-    <button class="topic world" data-act="create" style="background:var(--s-cn)"><div class="ic">🎨</div><h3>创作工坊</h3><div class="t2">用学过的知识创造东西</div><div class="foot"><div class="cnt">${rpg().made.length} 件作品</div></div></button></div>
-  <div class="panel"><p style="margin:0">🌙 学了一阵子就休息一下吧，地图不会跑掉。这里不会因为每天登录送奖励，只奖励真的学会和完成挑战。</p></div>`}
+  return bar('worlds')+`<div class="k2"><section class="k2band t-worlds"><span class="k2bart">${k2Scene('math',150)}</span><div><h1>学习世界</h1><p>每个科目是一个世界。走完一个章节的每一站，就可以挑战知识魔王！</p></div><button class="btn big k2back" data-act="home">⬅ 回家</button></section>
+  <div class="k2cards">${WORLDS.map(W=>{const s=worldState(W.id),x=K2SUB.find(y=>y.k===W.id)||{};return `<button class="k2card t-${W.id}" data-act="world" data-v="${W.id}" aria-label="${W.zh}"><span class="k2art">${k2Scene(W.id)}</span><h3>${W.zh}</h3><span class="k2en">${W.sub}</span>
+    ${k2Bar(s.mast,s.total||1)}<small class="k2pt">已掌握 ${s.mast} / ${s.total} 站 · 👑 ${s.crowns} / ${s.chs.length}</small><span class="k2stars" aria-hidden="true">${s.chs.map(c=>c.beaten?'👑':c.open?'⭐':'🔒').join('')}</span><span class="k2go">进入 ▶</span></button>`}).join('')}
+    <a class="k2card t-world" href="world/index.html" aria-label="3D 地球 World Explorer"><span class="k2art">${k2Scene('world')}</span><h3>3D 地球</h3><span class="k2en">World Explorer</span><p>转地球、看 52 个国家（这里玩的不算星星）</p><span class="k2go">打开 ▶</span></a>
+    <button class="k2card t-create" data-act="create" aria-label="创作工坊"><span class="k2art">${k2Scene('create')}</span><h3>创作工坊</h3><span class="k2en">Creative Workshop</span><p>用学过的知识创造东西</p><small class="k2pt">${rpg().made.length} 件作品</small><span class="k2go">去创作 ▶</span></button></div>
+  <div class="panel k2note"><p style="margin:0">🌙 学了一阵子就休息一下吧，地图不会跑掉。这里不会因为每天登录送奖励，只奖励真的学会和完成挑战。</p></div></div>`}
 function vWorld(){const W=WORLDS.find(x=>x.id===view.w)||WORLDS[0],st=worldState(W.id),chs=st.chs;
   let ci=view.ch!=null&&chs[view.ch]?view.ch:Math.max(0,chs.findIndex(c=>c.open&&!c.beaten));if(!chs[ci].open)ci=0;const c=chs[ci];
   const pts=ROUTE.slice(0,c.nodes.length),next=c.nodes.findIndex(n=>n.st!=='mast'&&n.st!=='prac'),seed=W.id.length*1.7+ci*2.1;

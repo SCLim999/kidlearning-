@@ -44,7 +44,7 @@ function coach(text,mood,btns){return `<div class="coach">${pandaDressed(52,mood
 const CB={say:(l)=>`<button class="btn round sky" data-act="sayCur" aria-label="${l||'听一听'}">🔊</button>`,hint:a=>`<button class="btn round" data-act="${a||'hint'}" aria-label="提示">💡</button>`,clear:`<button class="btn round" data-act="clear" aria-label="重来">↺</button>`};
 function qCoach(q,ask,btns){
   if(q.done){const first=!q.missed&&!q.hinted,lg=q.lang||G.lang;if(!q.cheer){const c=pick(CHEER);q.cheer=q.m==='math'?c[2]:c[lg==='en'?0:1]+' '+c[2]}
-    return coach(comboBadge()+(first?esc(q.cheer):'答对了！下次会更快哦 💪'),G.combo>=3?'party':'happy',btns&&btns.done)}
+    return coach(comboBadge()+(first?esc(q.cheer):'答对了！下次会更快哦 💪'),G.combo>=3?'celebrate':first?'excited':'encourage',btns&&btns.done)}
   if(q.tutor)return coach('差一点点！看看下面的提示，再试一次 💪','cheer',btns&&btns.open)
   if(q.hint||q.hinted)return coach(ask+'<small>💡 看看提示，再想一想</small>','teach',btns&&btns.open);
   return coach(ask,'think',btns&&btns.open)}
